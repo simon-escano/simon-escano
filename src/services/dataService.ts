@@ -3,7 +3,7 @@
  * `npm run sync-vault`) to the PortfolioData types the pages use.
  *
  * Selection and order:
- * - projects: those with a `rating`, highest first (the vault's portfolio ranking)
+ * - projects: those with a `rating`, highest first (the vault's portfolio ranking; see projectSelection.ts)
  * - achievements: those with a `featured` position, in that order
  * - experience: newest first; credentials: education, then certifications newest first
  * - skills: only rated items (the pages draw 1–10 bars)
@@ -22,6 +22,7 @@ import {
   MetricItem,
 } from '@/types/data';
 import type { VaultExport, VaultImage, VaultLink, VaultPeriod, VaultProject } from '@/types/vault';
+import { shownProjects } from '@/services/projectSelection';
 
 const FALLBACK_IMAGE = '/images/Escano_Business-Profile-Image_Transparent.png';
 
@@ -121,10 +122,7 @@ export function adaptVault(vault: VaultExport): PortfolioData {
     hobbies: p?.hobbies ?? [],
   };
 
-  const projects: Project[] = vault.projects
-    .filter((x) => x.rating != null)
-    .sort((a, b) => b.rating! - a.rating!)
-    .map((x) => ({
+  const projects: Project[] = shownProjects(vault.projects).map((x) => ({
       id: x.slug,
       title: x.title,
       one_liner: x.one_liner ?? '',
