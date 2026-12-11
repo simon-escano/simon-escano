@@ -56,6 +56,8 @@ const HEAD_MARKER = '<!-- vault-head -->';
 const HEAD_START = '<!-- vault-head:start -->';
 const HEAD_END = '<!-- vault-head:end -->';
 const DESCRIPTION_MAX = 160;
+/** The link-preview card (a design asset kept in public/, not in the vault); the build fails if the file is missing. */
+const SHARE_IMAGE = { path: '/og-image.jpg', type: 'image/jpeg', width: 1200, height: 630, alt: 'Simon Escaño, Backend & AI Engineer' };
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 interface HeadProfile {
@@ -122,7 +124,8 @@ function headRoutes(): HeadRoute[] {
 /**
  * <title>, description, canonical, Open Graph, Twitter and JSON-LD tags for one page, from the vault profile:
  * title = "<page> | <display_name>" ("<display_name> | <headline>" on home; og:title on home is "<name> | <headline>"),
- * JSON-LD description = `seo_description` (else `philosophy`), image = the profile's cover image (else its first),
+ * JSON-LD description = `seo_description` (else `philosophy`), og/twitter image = public/og-image.jpg (SHARE_IMAGE),
+ * JSON-LD image = the profile's cover image (else its first),
  * canonical and og:url = the page's canonical address, description = the route's.
  */
 function headHtml(route: HeadRoute): string {
@@ -136,9 +139,13 @@ function headHtml(route: HeadRoute): string {
   const socialTitle = route.page ? title : `${p.name} | ${p.headline}`;
   const siteDescription = p.seo_description ?? p.philosophy ?? p.headline;
   const url = route.canonical === '/' ? SITE_URL : `${SITE_URL}${route.canonical}`;
-  const img = p.images.find((i) => i.cover) ?? p.images[0];
-  const image = img ? `${SITE_URL}${img.src}` : undefined;
-  const imageType = img && /\.(webp|png|jpe?g|gif)$/i.exec(img.src)?.[1].toLowerCase().replace('jpg', 'jpeg');
+  if (!fs.existsSync(path.resolve(__dirname, 'public', SHARE_IMAGE.path.slice(1)))) {
+    throw new Error(`vault-head: share image public${SHARE_IMAGE.path} is missing`);
+  }
+  const shareImage = `${SITE_URL}${SHARE_IMAGE.path}`;
+  // structured data keeps the vault profile photo: schema.org's Person image is a photo of the person
+  const photo = p.images.find((i) => i.cover) ?? p.images[0];
+  const image = photo ? `${SITE_URL}${photo.src}` : undefined;
   const keywords = [p.name, p.headline, ...titles.filter((t) => t !== p.headline), p.location].filter(Boolean);
   const person = {
     '@context': 'https://schema.org',
@@ -168,14 +175,16 @@ function headHtml(route: HeadRoute): string {
     meta('property', 'og:title', socialTitle),
     meta('property', 'og:description', route.description),
     meta('property', 'og:url', url),
-    meta('property', 'og:image', image),
-    meta('property', 'og:image:type', imageType ? `image/${imageType}` : undefined),
-    meta('property', 'og:image:alt', image ? img.alt ?? p.name : undefined),
-    // a portrait headshot: the small square card, not the 2:1 large image that would crop it
-    meta('name', 'twitter:card', 'summary'),
+    meta('property', 'og:image', shareImage),
+    meta('property', 'og:image:type', SHARE_IMAGE.type),
+    meta('property', 'og:image:width', String(SHARE_IMAGE.width)),
+    meta('property', 'og:image:height', String(SHARE_IMAGE.height)),
+    meta('property', 'og:image:alt', SHARE_IMAGE.alt),
+    meta('name', 'twitter:card', 'summary_large_image'),
     meta('name', 'twitter:title', socialTitle),
     meta('name', 'twitter:description', route.description),
-    meta('name', 'twitter:image', image),
+    meta('name', 'twitter:image', shareImage),
+    meta('name', 'twitter:image:alt', SHARE_IMAGE.alt),
     '',
     '  <script type="application/ld+json">',
     // "<" escaped so no vault text can close the script tag
