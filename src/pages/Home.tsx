@@ -107,22 +107,10 @@ export const Home: React.FC = () => {
     return () => window.removeEventListener('mousemove', handleGlobalMouseMove);
   }, []);
 
-  const awardImageMap: Record<number, string> = {
-    0: '/images/Achievements/champion-swiss-innovation-prize-stemiflow.jpg',
-    1: '/images/Achievements/champion-disruptorx-2026-pixcell.jpg',
-    2: '/images/Achievements/runner-up-taiwan-dsp-competition-lupuslens.png',
-    3: '/images/Achievements/finalist-ai-ready-asean-kaagapai.png',
-    4: '/images/Achievements/coauthor-icmhi-japan-conference.png',
-    5: '/images/Achievements/coauthor-philippine-computing-science-congress.jpg',
-    6: '/images/Achievements/champion-pitch-perfect-2025-pixcell.jpg',
-    7: '/images/Achievements/runner-up-dict-philippine-startup-challenge.jpg',
-    8: '/images/Achievements/first-prize-huawei-ict-competition-agiila.jpg',
-  };
-
-  // All 9 achievements split into 2 rows for AccordionGallery
-  const allAccordionAwards = achievements.map((a, idx) => ({
+  // All featured achievements split into 2 rows for AccordionGallery; each image comes from the vault
+  const allAccordionAwards = achievements.map((a) => ({
     id: a.id,
-    image: awardImageMap[idx] || allProjects[idx % allProjects.length]?.gallery[0] || '/images/Escano_Business-Profile-Image_Transparent.png',
+    image: a.image || '/images/Escano_Business-Profile-Image_Transparent.png',
     label: a.title.split('|')[0]?.trim() || a.title,
     fullTitle: a.title,
     description: a.description,

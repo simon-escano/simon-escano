@@ -118,6 +118,8 @@ export const ProjectDetail: React.FC = () => {
     );
   }
 
+  const resultItems = [project.results.performance, project.results.scale, project.results.utility].filter((r) => r.text);
+
   const activeImageSrc =
     project.gallery[activeImageIndex] ||
     project.gallery[0] ||
@@ -233,10 +235,12 @@ export const ProjectDetail: React.FC = () => {
 
         {/* Hero Header */}
         <div className="space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-cobalt/10 border border-brand-cobalt/30 text-brand-cobalt dark:text-blue-400 text-xs font-mono">
-            <GitPullRequest className="w-3.5 h-3.5 text-brand-orange" />
-            <span>Role: {project.contributions}</span>
-          </div>
+          {project.contributions && (
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-cobalt/10 border border-brand-cobalt/30 text-brand-cobalt dark:text-blue-400 text-xs font-mono">
+              <GitPullRequest className="w-3.5 h-3.5 text-brand-orange" />
+              <span>Role: {project.contributions}</span>
+            </div>
+          )}
 
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-slate-900 dark:text-white">
             {project.title}
@@ -458,14 +462,15 @@ export const ProjectDetail: React.FC = () => {
           </div>
         </div>
 
-        {/* Results & Metrics */}
+        {/* Results & Metrics (only the results a project has) */}
+        {resultItems.length > 0 && (
         <div className="p-8 rounded-3xl bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 shadow-sm space-y-6">
           <h2 className="font-display text-2xl sm:text-3xl font-medium text-slate-900 dark:text-white">
             Measured Results & Outcomes
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2">
-            {[project.results.performance, project.results.scale, project.results.utility].map((r, idx) => {
+            {resultItems.map((r, idx) => {
               const iconKey = (r.icon || '').toLowerCase();
               return (
                 <div
@@ -493,6 +498,7 @@ export const ProjectDetail: React.FC = () => {
             })}
           </div>
         </div>
+        )}
 
         {/* Next / Previous Project Navigation (Clean text/arrow links without bg/stroke/padding) */}
         <div className="flex items-center justify-between pt-8 border-t border-slate-200 dark:border-white/10 gap-4">

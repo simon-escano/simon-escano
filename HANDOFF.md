@@ -43,7 +43,9 @@ All UI enhancements, layout refinements, interactive Captcha, transparent Chroma
 - **Serverless**:
   - `functions/api/contact.ts` — Cloudflare Pages Function handling POST requests with input validation and Turnstile verification.
 - **Data**:
-  - `src/data/data.json` (single canonical data source).
+  - `src/data/vault.json`: the career-vault's public export, the site's only data source. Refresh it with `npm run sync-vault` (runs `build-public` in `../career-vault` or `$VAULT_DIR`, copies `vault.json` here and images to `public/vault/images/`), then commit both: Cloudflare Pages can't reach the vault.
+  - `src/services/dataService.ts` adapts it to the `PortfolioData` types. Projects shown = those with a `rating` (highest first); awards = achievements with a `featured` position. Edit content in the vault, not here.
+  - `src/data/data.json` and `public/images/` are the old copies, kept for now and no longer read.
 - **Design System & Components**:
   - `src/components/reactbits/` — ColorBends, DotField, ProfileCard, CardSwap, AccordionGallery, ChromaGrid, LogoLoop, Magnet, CountUp, CurvedLoop, GradientText, ScrambledText, ShinyText, StrokeText, SpecularButton, BorderGlow, CurvedInput, MagicBento.
   - `src/components/common/` — `RatingBars.tsx` (10-bar horizontal skill widget), `ArchitectureDiagram.tsx` (interactive Mermaid with zoom/pan controls).
