@@ -2727,9 +2727,13 @@
       ],
       "images": [
         {
-          "src": "/vault/images/achievements/2025-dict-philippine-startup-challenge/02.webp",
-          "caption": "CIT-U College of Computer Studies announcement: 1st Runner-Up, Team Simon Says (PixCell), 22 November 2025",
+          "src": "/vault/images/achievements/2025-dict-philippine-startup-challenge/03.webp",
+          "caption": "On stage as 1st Runner-Up, Philippine Startup Challenge X Central Visayas, 22 November 2025 (cropped from the CCS announcement)",
           "cover": true
+        },
+        {
+          "src": "/vault/images/achievements/2025-dict-philippine-startup-challenge/02.webp",
+          "caption": "CIT-U College of Computer Studies announcement: 1st Runner-Up, Team Simon Says (PixCell), 22 November 2025"
         },
         {
           "src": "/vault/images/achievements/2025-dict-philippine-startup-challenge/01.webp",
@@ -3033,12 +3037,12 @@
       "images": [
         {
           "src": "/vault/images/achievements/2026-stust-dsp-creative-design-contest/01.webp",
-          "caption": "Contest results: 3rd Award, International Group, entry E-046",
-          "cover": true
+          "caption": "Contest results: 3rd Award, International Group, entry E-046"
         },
         {
           "src": "/vault/images/achievements/2026-stust-dsp-creative-design-contest/02.webp",
-          "caption": "CIT-U College of Computer Studies announcement (14 March 2026)"
+          "caption": "CIT-U College of Computer Studies announcement (14 March 2026)",
+          "cover": true
         }
       ],
       "highlights": [],
