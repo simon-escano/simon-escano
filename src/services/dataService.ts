@@ -16,6 +16,7 @@ import {
   Experience,
   TechStackMap,
   Achievement,
+  AchievementLink,
   Credential,
   Language,
   MetricItem,
@@ -79,6 +80,15 @@ function linkIcon(link: VaultLink): string {
   if (link.kind === 'repo') return 'github';
   if (link.kind === 'live' || link.kind === 'demo') return 'external-link';
   return 'link';
+}
+
+/** Cover image if one is marked, else the first. */
+const coverImage = (images: VaultImage[]): VaultImage | undefined => images.find((i) => i.cover) ?? images[0];
+
+/** Vault link labels carry notes for Simon in a trailing "(...)"; the site shows the label without it. */
+function achievementLink(link: VaultLink): AchievementLink {
+  const label = link.label.replace(/\s*\([^()]*\)\s*$/, '').trim() || link.label;
+  return { label, title: link.label, url: link.url, kind: link.kind };
 }
 
 const RESULT_SLOTS = ['performance', 'scale', 'utility'] as const;
@@ -157,7 +167,8 @@ export function adaptVault(vault: VaultExport): PortfolioData {
       title: a.title,
       description: a.description ?? '',
       verifiable: a.verifiable,
-      image: gallery(a.images)[0] ?? FALLBACK_IMAGE,
+      image: coverImage(a.images)?.src ?? FALLBACK_IMAGE,
+      links: a.links.map(achievementLink),
     }));
 
   const credentials: Credential[] = [
@@ -178,6 +189,9 @@ export function adaptVault(vault: VaultExport): PortfolioData {
         institution: c.issuer,
         date: monthYear(c.date),
         description: c.description,
+        image: coverImage(c.images)?.src,
+        imageCaption: coverImage(c.images)?.caption,
+        credentialUrl: c.credential_url,
       })),
   ];
 

@@ -1,5 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { createPortal } from 'react-dom';
+import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -10,13 +9,7 @@ import {
   CheckCircle2,
   Code2,
   GitBranch,
-  ZoomIn,
-  ZoomOut,
-  RotateCcw,
-  X,
   Maximize2,
-  ChevronLeft,
-  ChevronRight,
   GitPullRequest,
   Play,
   Gamepad2,
@@ -31,6 +24,7 @@ import dataService from '@/services/dataService';
 import { ArchitectureDiagram } from '@/components/common/ArchitectureDiagram';
 import { DotField } from '@/components/reactbits';
 import { ImageWithSkeleton } from '@/components/common/ImageWithSkeleton';
+import { ImageLightbox } from '@/components/common/ImageLightbox';
 
 export const ProjectDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -44,62 +38,13 @@ export const ProjectDetail: React.FC = () => {
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
-  // Fullscreen Lightbox Pan & Zoom States
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
-  const [zoomScale, setZoomScale] = useState(1);
-  const [panPosition, setPanPosition] = useState({ x: 0, y: 0 });
-  const [isDragging, setIsDragging] = useState(false);
-  const dragStartRef = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setActiveImageIndex(0);
     setIsLightboxOpen(false);
-    setZoomScale(1);
-    setPanPosition({ x: 0, y: 0 });
   }, [id]);
-
-  // Lock body scroll when Lightbox is open to prevent page interference
-  useEffect(() => {
-    if (isLightboxOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isLightboxOpen]);
-
-  // Handle keyboard shortcuts in Lightbox
-  useEffect(() => {
-    if (!isLightboxOpen || !project) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setIsLightboxOpen(false);
-      } else if (e.key === 'ArrowLeft') {
-        setActiveImageIndex((prev) => (prev > 0 ? prev - 1 : project.gallery.length - 1));
-        resetZoomPan();
-      } else if (e.key === 'ArrowRight') {
-        setActiveImageIndex((prev) => (prev < project.gallery.length - 1 ? prev + 1 : 0));
-        resetZoomPan();
-      } else if (e.key === '+' || e.key === '=') {
-        setZoomScale((prev) => Math.min(prev + 0.3, 4));
-      } else if (e.key === '-') {
-        setZoomScale((prev) => {
-          const next = Math.max(prev - 0.3, 1);
-          if (next === 1) setPanPosition({ x: 0, y: 0 });
-          return next;
-        });
-      } else if (e.key === '0') {
-        resetZoomPan();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isLightboxOpen, project]);
 
   if (!project) {
     return (
@@ -124,56 +69,6 @@ export const ProjectDetail: React.FC = () => {
     project.gallery[activeImageIndex] ||
     project.gallery[0] ||
     '/images/Escano_Business-Profile-Image_Transparent.png';
-
-  const resetZoomPan = () => {
-    setZoomScale(1);
-    setPanPosition({ x: 0, y: 0 });
-    setIsDragging(false);
-  };
-
-  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (zoomScale > 1) {
-      e.currentTarget.setPointerCapture(e.pointerId);
-      setIsDragging(true);
-      dragStartRef.current = { x: e.clientX - panPosition.x, y: e.clientY - panPosition.y };
-    }
-  };
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (isDragging && zoomScale > 1) {
-      setPanPosition({
-        x: e.clientX - dragStartRef.current.x,
-        y: e.clientY - dragStartRef.current.y,
-      });
-    }
-  };
-
-  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (isDragging) {
-      try {
-        e.currentTarget.releasePointerCapture(e.pointerId);
-      } catch { }
-      setIsDragging(false);
-    }
-  };
-
-  const handleWheel = (e: React.WheelEvent) => {
-    e.preventDefault();
-    setZoomScale((prev) => {
-      const delta = e.deltaY < 0 ? 0.25 : -0.25;
-      const next = Math.min(Math.max(prev + delta, 1), 4);
-      if (next === 1) setPanPosition({ x: 0, y: 0 });
-      return next;
-    });
-  };
-
-  const handleDoubleClick = () => {
-    if (zoomScale > 1) {
-      resetZoomPan();
-    } else {
-      setZoomScale(2.5);
-    }
-  };
 
   return (
     <div className="relative min-h-screen pt-28 pb-24 px-4 sm:px-6 lg:px-8 bg-background text-foreground overflow-hidden">
@@ -258,10 +153,7 @@ export const ProjectDetail: React.FC = () => {
           {/* Main Image with Click-to-Zoom (Top on Mobile, Col-9 on Desktop) */}
           <div className="w-full order-1 lg:order-2 lg:col-span-9 relative rounded-2xl overflow-hidden bg-slate-950/40 border border-slate-200 dark:border-white/10 group shadow-md flex items-center justify-center min-h-[240px] sm:min-h-[340px] max-h-[580px]">
             <div
-              onClick={() => {
-                resetZoomPan();
-                setIsLightboxOpen(true);
-              }}
+              onClick={() => setIsLightboxOpen(true)}
               className="w-full h-full max-h-[580px] flex items-center justify-center cursor-zoom-in group-hover:scale-[1.01] transition-transform duration-300"
             >
               <ImageWithSkeleton
@@ -273,10 +165,7 @@ export const ProjectDetail: React.FC = () => {
 
             {/* Click to Zoom Overlay Badge */}
             <button
-              onClick={() => {
-                resetZoomPan();
-                setIsLightboxOpen(true);
-              }}
+              onClick={() => setIsLightboxOpen(true)}
               className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-mono bg-slate-900/90 hover:bg-slate-900 text-white border border-white/15 backdrop-blur-md transition-all shadow-lg hover:scale-105 z-20"
             >
               <Maximize2 className="w-3.5 h-3.5 text-brand-orange" />
@@ -533,147 +422,15 @@ export const ProjectDetail: React.FC = () => {
       {/* ──────────────────────────────────────────────────────────
           Interactive Fullscreen Lightbox Modal (Portal to body, Zoom + Pan)
       ────────────────────────────────────────────────────────── */}
-      {isLightboxOpen &&
-        typeof document !== 'undefined' &&
-        createPortal(
-          <div
-            className="fixed inset-0 z-[99999] bg-black/95 backdrop-blur-2xl flex flex-col justify-between select-none animate-in fade-in duration-200"
-            onWheel={handleWheel}
-          >
-            {/* Top Control Bar */}
-            <div className="flex items-center justify-between text-white z-30 px-4 sm:px-6 py-3.5 border-b border-white/10 bg-black/60 backdrop-blur-md gap-3">
-              <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                <span className="font-display text-sm sm:text-base font-medium truncate max-w-[180px] sm:max-w-md">
-                  {project.title}
-                </span>
-                <span className="text-xs font-mono text-white/50 flex-shrink-0">
-                  [{activeImageIndex + 1}/{project.gallery.length}]
-                </span>
-                <span className="hidden sm:inline-flex px-2 py-0.5 rounded bg-white/10 text-[11px] font-mono text-brand-orange">
-                  {Math.round(zoomScale * 100)}%
-                </span>
-              </div>
-
-              {/* Toolbar Buttons */}
-              <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-                <button
-                  onClick={() => setZoomScale((prev) => Math.min(prev + 0.3, 4))}
-                  className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
-                  title="Zoom In (+)"
-                >
-                  <ZoomIn className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() =>
-                    setZoomScale((prev) => {
-                      const next = Math.max(prev - 0.3, 1);
-                      if (next === 1) setPanPosition({ x: 0, y: 0 });
-                      return next;
-                    })
-                  }
-                  className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
-                  title="Zoom Out (-)"
-                >
-                  <ZoomOut className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={resetZoomPan}
-                  className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
-                  title="Reset View (0)"
-                >
-                  <RotateCcw className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => setIsLightboxOpen(false)}
-                  className="p-2 rounded-lg bg-red-500/20 hover:bg-red-500/40 text-red-300 transition-colors ml-1 sm:ml-2"
-                  title="Close (Esc)"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Interactive Image Viewport with Pointer Drag Capture & Double Tap Zoom */}
-            <div
-              className={`relative flex-1 flex items-center justify-center overflow-hidden touch-none ${zoomScale > 1
-                ? isDragging
-                  ? 'cursor-grabbing'
-                  : 'cursor-grab'
-                : 'cursor-zoom-in'
-                }`}
-              onPointerDown={handlePointerDown}
-              onPointerMove={handlePointerMove}
-              onPointerUp={handlePointerUp}
-              onPointerCancel={handlePointerUp}
-              onDoubleClick={handleDoubleClick}
-            >
-              <img
-                src={activeImageSrc}
-                alt={project.title}
-                style={{
-                  transform: `translate(${panPosition.x}px, ${panPosition.y}px) scale(${zoomScale})`,
-                  transition: isDragging ? 'none' : 'transform 0.15s ease-out',
-                }}
-                className="max-h-[72vh] sm:max-h-[80vh] max-w-[92vw] object-contain pointer-events-none select-none rounded-xl shadow-2xl"
-                draggable={false}
-              />
-
-              {/* Left/Right Floating Carousel Navigation */}
-              {project.gallery.length > 1 && (
-                <>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setActiveImageIndex((prev) =>
-                        prev > 0 ? prev - 1 : project.gallery.length - 1
-                      );
-                      resetZoomPan();
-                    }}
-                    className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 p-2.5 sm:p-3.5 rounded-full bg-white/15 hover:bg-white/30 text-white backdrop-blur-lg transition-all shadow-xl hover:scale-105 z-30"
-                    title="Previous Image"
-                  >
-                    <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
-                  </button>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setActiveImageIndex((prev) =>
-                        prev < project.gallery.length - 1 ? prev + 1 : 0
-                      );
-                      resetZoomPan();
-                    }}
-                    className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 p-2.5 sm:p-3.5 rounded-full bg-white/15 hover:bg-white/30 text-white backdrop-blur-lg transition-all shadow-xl hover:scale-105 z-30"
-                    title="Next Image"
-                  >
-                    <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
-                  </button>
-                </>
-              )}
-            </div>
-
-            {/* Bottom Thumbnails Carousel Strip */}
-            {project.gallery.length > 1 && (
-              <div className="flex items-center justify-center gap-2 px-4 py-3 border-t border-white/10 bg-black/60 backdrop-blur-md z-30 overflow-x-auto max-w-full flex-shrink-0">
-                {project.gallery.map((img, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => {
-                      setActiveImageIndex(idx);
-                      resetZoomPan();
-                    }}
-                    className={`w-14 sm:w-16 h-10 sm:h-11 rounded-lg overflow-hidden border-2 transition-all flex-shrink-0 ${activeImageIndex === idx
-                      ? 'border-brand-orange ring-2 ring-brand-orange/40 scale-105 shadow-md'
-                      : 'border-white/20 opacity-50 hover:opacity-100'
-                      }`}
-                  >
-                    <img src={img} alt="" className="w-full h-full object-cover" />
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>,
-          document.body
-        )}
+      {isLightboxOpen && (
+        <ImageLightbox
+          images={project.gallery.length ? project.gallery : [activeImageSrc]}
+          index={activeImageIndex}
+          onIndexChange={setActiveImageIndex}
+          onClose={() => setIsLightboxOpen(false)}
+          title={project.title}
+        />
+      )}
     </div>
   );
 };

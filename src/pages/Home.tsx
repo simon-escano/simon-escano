@@ -89,9 +89,6 @@ export const Home: React.FC = () => {
   const [skillCursorPos, setSkillCursorPos] = useState({ x: 0, y: 0 });
 
   const [hoveredAward, setHoveredAward] = useState<{
-    id: string;
-    image: string;
-    label: string;
     fullTitle: string;
     description: string;
   } | null>(null);
@@ -107,14 +104,20 @@ export const Home: React.FC = () => {
     return () => window.removeEventListener('mousemove', handleGlobalMouseMove);
   }, []);
 
-  // All featured achievements split into 2 rows for AccordionGallery; each image comes from the vault
+  // All featured achievements split into 2 rows for AccordionGallery; each image is the vault entry's cover.
+  // The panels crop to a wide strip, so the focus sits a little above centre to keep people's faces in frame.
   const allAccordionAwards = achievements.map((a) => ({
     id: a.id,
     image: a.image || '/images/Escano_Business-Profile-Image_Transparent.png',
+    objectPosition: 'center 35%',
     label: a.title.split('|')[0]?.trim() || a.title,
     fullTitle: a.title,
     description: a.description,
+    links: a.links.map((l) => ({ label: l.label, url: l.url, title: l.title })),
   }));
+
+  // The floating details card follows the mouse; touch devices skip it (a tap opens the panel and its links instead)
+  const canHover = typeof window !== 'undefined' && !!window.matchMedia?.('(hover: hover)').matches;
 
   const awardsRow1 = allAccordionAwards.slice(0, 5);
   const awardsRow2 = allAccordionAwards.slice(5);
@@ -577,7 +580,7 @@ export const Home: React.FC = () => {
               expandRatio={0.45}
               onItemHover={(idx) => {
                 const item = awardsRow1[idx];
-                if (item) setHoveredAward(item);
+                if (item && canHover) setHoveredAward(item);
               }}
               onMouseLeave={() => setHoveredAward(null)}
             />
@@ -588,7 +591,7 @@ export const Home: React.FC = () => {
               expandRatio={0.45}
               onItemHover={(idx) => {
                 const item = awardsRow2[idx];
-                if (item) setHoveredAward(item);
+                if (item && canHover) setHoveredAward(item);
               }}
               onMouseLeave={() => setHoveredAward(null)}
             />

@@ -1,6 +1,14 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { gsap } from 'gsap';
+import { ExternalLink } from 'lucide-react';
 import './AccordionGallery.css';
+
+export interface AccordionGalleryLink {
+  label: string;
+  url: string;
+  /** tooltip; defaults to the label */
+  title?: string;
+}
 
 export interface AccordionGalleryItem {
   image: string;
@@ -8,6 +16,10 @@ export interface AccordionGalleryItem {
   link?: string;
   alt?: string;
   description?: string;
+  /** CSS object-position for the image, e.g. "center 30%" to keep faces in a wide crop */
+  objectPosition?: string;
+  /** shown as small chips under the label while the panel is active; open in a new tab */
+  links?: AccordionGalleryLink[];
 }
 
 export interface AccordionGalleryProps {
@@ -254,16 +266,44 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
           >
             <span className="ag-panel__frame">
               <span className="ag-panel__media" ref={(el) => (mediaRefs.current[i] = el)}>
-                <img src={item.image} alt={item.alt || item.label || ''} draggable="false" />
+                <img
+                  src={item.image}
+                  alt={item.alt || item.label || ''}
+                  draggable="false"
+                  style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
+                />
               </span>
               <span className="ag-panel__overlay" aria-hidden="true" />
             </span>
-            {showLabels && (
-              <span className="ag-panel__label" aria-hidden="true">
-                <span className="ag-panel__bar" ref={(el) => (barRefs.current[i] = el)} />
-                <span className="ag-panel__text" ref={(el) => (textRefs.current[i] = el)}>
-                  {item.label}
-                </span>
+            {(showLabels || !!item.links?.length) && (
+              <span className="ag-panel__caption">
+                {showLabels && (
+                  <span className="ag-panel__label" aria-hidden="true">
+                    <span className="ag-panel__bar" ref={(el) => (barRefs.current[i] = el)} />
+                    <span className="ag-panel__text" ref={(el) => (textRefs.current[i] = el)}>
+                      {item.label}
+                    </span>
+                  </span>
+                )}
+                {!!item.links?.length && (
+                  <span className="ag-panel__links">
+                    {item.links.map((l) => (
+                      <a
+                        key={l.url}
+                        href={l.url}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        title={l.title ?? l.label}
+                        className="ag-panel__link"
+                        tabIndex={isActive ? 0 : -1}
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <ExternalLink aria-hidden="true" />
+                        <span>{l.label}</span>
+                      </a>
+                    ))}
+                  </span>
+                )}
               </span>
             )}
           </div>

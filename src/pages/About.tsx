@@ -14,9 +14,12 @@ import {
   Sparkles,
   Lock,
   Cpu,
+  Maximize2,
 } from 'lucide-react';
 import dataService from '@/services/dataService';
+import type { Credential } from '@/types/data';
 import { RatingBars } from '@/components/common/RatingBars';
+import { ImageLightbox } from '@/components/common/ImageLightbox';
 import {
   ProfileCard,
   SpotlightCard,
@@ -46,6 +49,8 @@ export const About: React.FC = () => {
   const credentials = dataService.getCredentials();
   const languages = dataService.getLanguages();
   const education = credentials.find((c) => c.type === 'education');
+  const certifications = credentials.filter((c) => c.type !== 'education');
+  const [openCertificate, setOpenCertificate] = useState<Credential | null>(null);
 
   const handleCurvedSubmit = (val: string) => {
     if (val.trim()) {
@@ -344,22 +349,63 @@ export const About: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {credentials
-                .filter((c) => c.type !== 'education')
-                .map((cred) => (
-                  <div
-                    key={cred.id}
-                    className="p-4 rounded-xl bg-white/70 dark:bg-slate-900/40 border border-slate-200 dark:border-white/10 shadow-sm flex flex-col justify-between hover:border-brand-orange/40 transition-colors"
-                  >
-                    <div>
-                      <div className="text-[10px] font-mono uppercase text-brand-orange font-medium">
-                        {cred.institution}
+              {certifications.map((cred) => (
+                <div
+                  key={cred.id}
+                  className="p-4 rounded-xl bg-white/70 dark:bg-slate-900/40 border border-slate-200 dark:border-white/10 shadow-sm flex flex-col hover:border-brand-orange/40 transition-colors"
+                >
+                  {cred.image ? (
+                    <button
+                      type="button"
+                      onClick={() => setOpenCertificate(cred)}
+                      className="group relative w-full aspect-[16/10] rounded-lg overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-100/80 dark:bg-slate-950/50 cursor-zoom-in"
+                      aria-label={`View the ${cred.title} certificate full size`}
+                    >
+                      <img
+                        src={cred.image}
+                        alt={cred.imageCaption ?? cred.title}
+                        loading="lazy"
+                        className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
+                      />
+                      <span className="absolute bottom-1.5 right-1.5 p-1.5 rounded-md bg-slate-900/80 text-white border border-white/15 backdrop-blur-sm opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
+                        <Maximize2 className="w-3 h-3 text-brand-orange" />
+                      </span>
+                    </button>
+                  ) : (
+                    <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden border border-dashed border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-transparent to-brand-cobalt/10 dark:from-emerald-500/15 dark:to-brand-cobalt/15 flex flex-col items-center justify-center gap-2 px-4 text-center">
+                      <ShieldCheck className="w-7 h-7 text-emerald-500/80" />
+                      <div className="text-sm font-display font-medium text-slate-800 dark:text-slate-100 leading-snug line-clamp-2">
+                        {cred.institution.replace(/\s*\(.*\)\s*$/, '') || cred.institution}
                       </div>
-                      <h4 className="text-sm font-medium text-slate-900 dark:text-white mt-1 leading-snug">{cred.title}</h4>
+                      {cred.date && (
+                        <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400">{cred.date}</div>
+                      )}
                     </div>
-                    {cred.date && <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-2">{cred.date}</div>}
+                  )}
+
+                  <div className="mt-3 flex-1">
+                    <div className="text-[10px] font-mono uppercase text-brand-orange font-medium line-clamp-2">
+                      {cred.institution}
+                    </div>
+                    <h4 className="text-sm font-medium text-slate-900 dark:text-white mt-1 leading-snug">{cred.title}</h4>
                   </div>
-                ))}
+
+                  <div className="mt-3 min-h-[2rem] flex items-center justify-between gap-2 flex-wrap">
+                    {cred.date && <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400">{cred.date}</div>}
+                    {cred.credentialUrl && (
+                      <a
+                        href={cred.credentialUrl}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-300 dark:border-white/20 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-brand-orange hover:text-brand-orange transition-colors"
+                      >
+                        <span>Show credential</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -420,6 +466,16 @@ export const About: React.FC = () => {
           />
         </div>
       </div>
+
+      {openCertificate?.image && (
+        <ImageLightbox
+          images={[openCertificate.image]}
+          index={0}
+          onIndexChange={() => {}}
+          onClose={() => setOpenCertificate(null)}
+          title={openCertificate.title}
+        />
+      )}
 
       {/* ──────────────────────────────────────────────────────────
           CURVED MARQUEE & CONTACT CTA
