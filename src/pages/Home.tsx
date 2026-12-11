@@ -112,6 +112,7 @@ export const Home: React.FC = () => {
     image: a.image || '/images/Escano_Business-Profile-Image_Transparent.png',
     objectPosition: a.imageFocus ?? 'center 35%',
     label: a.title.split('|')[0]?.trim() || a.title,
+    title: a.title,
     fullTitle: a.title,
     description: a.description,
     links: a.links.map((l) => ({ label: l.label, url: l.url, title: l.title })),

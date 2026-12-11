@@ -16,6 +16,8 @@ export interface AccordionGalleryItem {
   link?: string;
   alt?: string;
   description?: string;
+  /** full title for the mobile details below the photo; defaults to the label */
+  title?: string;
   /** CSS object-position for the image, e.g. "center 30%" to keep faces in a wide crop */
   objectPosition?: string;
   /** shown as small chips under the label while the panel is active; open in a new tab */
@@ -209,6 +211,13 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
       setActive(i);
       onItemSelect?.(items[i], i);
     }
+    // Mobile: the tapped panel opens into a card while the previous one collapses; keep the card in view
+    if (typeof window !== 'undefined' && window.matchMedia?.('(max-width: 640px)').matches) {
+      const el = panelRefs.current[i];
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => el?.scrollIntoView({ block: 'nearest', behavior: prefersReduced ? 'auto' : 'smooth' }))
+      );
+    }
   };
 
   const handleKeyDown = (i: number, e: React.KeyboardEvent) => {
@@ -306,6 +315,30 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
                 )}
               </span>
             )}
+            {/* Mobile only (see CSS): the active panel shows the photo on its own and these details below it */}
+            <div className="ag-panel__details">
+              <span className="ag-panel__details-title">{item.title ?? item.label}</span>
+              {item.description && <span className="ag-panel__details-text">{item.description}</span>}
+              {!!item.links?.length && (
+                <span className="ag-panel__details-links">
+                  {item.links.map((l) => (
+                    <a
+                      key={l.url}
+                      href={l.url}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      title={l.title ?? l.label}
+                      className="ag-panel__link ag-panel__link--plain"
+                      tabIndex={isActive ? 0 : -1}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <ExternalLink aria-hidden="true" />
+                      <span>{l.label}</span>
+                    </a>
+                  ))}
+                </span>
+              )}
+            </div>
           </div>
         );
       })}
