@@ -75,12 +75,24 @@ export interface TechCategory {
 
 export type TechStackMap = Record<string, TechCategory>;
 
+export interface AchievementLink {
+  /** the vault link's label without its trailing "(...)" note; the full label is in `title` */
+  label: string;
+  title: string;
+  url: string;
+  kind: string;
+}
+
 export interface Achievement {
   id: string;
   title: string;
   description: string;
   verifiable: boolean;
   image?: string;
+  /** CSS object-position for the image when cropped (the vault image's `focus`) */
+  imageFocus?: string;
+  /** announcement posts, news coverage, paper pages: every public link on the vault entry */
+  links: AchievementLink[];
 }
 
 export interface Credential {
@@ -90,6 +102,11 @@ export interface Credential {
   institution: string;
   date: string;
   description?: string;
+  /** certificate image (the vault entry's cover, else its first image) */
+  image?: string;
+  imageCaption?: string;
+  /** public page that verifies the credential */
+  credentialUrl?: string;
 }
 
 export interface Language {

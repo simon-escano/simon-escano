@@ -7,6 +7,8 @@ export interface VaultImage {
   caption?: string;
   alt?: string;
   cover?: boolean;
+  /** CSS object-position for crops, e.g. "center 80%" */
+  focus?: string;
 }
 
 export interface VaultLink {
@@ -65,6 +67,9 @@ export interface VaultEducation extends VaultEntry {
 
 export interface VaultAchievement extends VaultEntry {
   title: string;
+  placement?: string;
+  event: string;
+  date?: string;
   description?: string;
   verifiable: boolean;
   featured?: number;
@@ -75,6 +80,7 @@ export interface VaultCertification extends VaultEntry {
   issuer: string;
   date?: string;
   description?: string;
+  credential_url?: string;
 }
 
 export interface VaultProfile {
