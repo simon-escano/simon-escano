@@ -357,6 +357,7 @@
       "images": [
         {
           "src": "/vault/images/projects/dittobase/01.webp",
+          "caption": "Admin page: a Pokédex panel to update or delete a Pokémon's entry, beside the list of all users with Update and Delete buttons",
           "cover": true
         },
         {
