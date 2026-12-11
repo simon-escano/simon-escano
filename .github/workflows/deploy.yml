@@ -1,0 +1,90 @@
+# Deploys the site to the Cloudflare Pages project "simon-escano" (a Direct Upload project: it is not
+# connected to Git, so every deploy comes from here).
+# - push to main → production (simon-escano.pages.dev), including the career-vault sync commits
+# - pull request → preview (<branch>.simon-escano.pages.dev), linked in a PR comment
+# Runs `wrangler pages deploy` from the repo root so functions/ (the contact API) deploys too.
+# Needs repo secrets CLOUDFLARE_API_TOKEN (Cloudflare Pages: Edit) and CLOUDFLARE_ACCOUNT_ID.
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    # Pull requests from forks get no secrets; skip them rather than fail.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+      - name: Choose the Pages branch
+        id: branch
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            # Keep the name URL-safe; it becomes the preview alias. Never let a PR deploy as "main" (production).
+            b=$(printf '%s' "$HEAD_REF" | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9-' '-' | sed 's/--*/-/g; s/^-//; s/-$//')
+            if [ -z "$b" ] || [ "$b" = main ]; then b="pr-$PR"; fi
+          else
+            b=main
+          fi
+          echo "name=$b" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy to Cloudflare Pages
+        id: deploy
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          command: pages deploy dist --project-name simon-escano --branch ${{ steps.branch.outputs.name }} --commit-hash ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Comment the preview URL on the PR
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          ALIAS_URL: ${{ steps.deploy.outputs.pages-deployment-alias-url }}
+          DEPLOY_URL: ${{ steps.deploy.outputs.deployment-url }}
+        run: |
+          marker='<!-- cloudflare-pages-preview -->'
+          body="$marker
+          **Preview:** ${ALIAS_URL:-$DEPLOY_URL}
+
+          Latest commit ${SHA::7}: $DEPLOY_URL"
+          # One comment per PR, updated on every push.
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -n1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" > /dev/null
+          else
+            gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "$body"
+          fi
+          echo "Preview: ${ALIAS_URL:-$DEPLOY_URL}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Summary
+        if: github.event_name != 'pull_request'
+        env:
+          DEPLOY_URL: ${{ steps.deploy.outputs.deployment-url }}
+        run: echo "Deployed to production (https://simon-escano.pages.dev), build $DEPLOY_URL" >> "$GITHUB_STEP_SUMMARY"
