@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sync-vault": "node scripts/sync-vault.mjs"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

@@ -1,0 +1,3447 @@
+{
+  "schemaVersion": 1,
+  "profile": {
+    "visibility": "public",
+    "name": "Simon Escaño",
+    "display_name": "simon-escano",
+    "headline": "Software Engineer (Backend & AI)",
+    "location": "Cebu, Philippines",
+    "contact": {
+      "email": "escanosimonlyster@gmail.com",
+      "phone": "+63 9984120656",
+      "github": "https://github.com/simon-escano",
+      "linkedin": "https://www.linkedin.com/in/simon-escano/",
+      "website": "https://simon-escano.pages.dev"
+    },
+    "philosophy": "Built tough, crafted clean. I connect scalable backends, intelligent data models, and modern web architectures into fast, reliable software that delivers a great user experience across any problem space.",
+    "hobbies": [],
+    "images": [
+      {
+        "src": "/vault/images/profile/profile-transparent.webp",
+        "caption": "Business profile photo, transparent background"
+      }
+    ],
+    "body": "## About me\n\nI'm a software engineer from Cebu, working remotely for Yaay, a travel startup in Copenhagen. I'm on the backend and AI side: TypeScript and Rust services on AWS, Postgres, and LLM features real people use every day, like personal taste profiles and an AI travel agent that's starting to book things.\n\nBefore Yaay, I spent most of college building things with my team and entering competitions. Our projects won the Swiss Innovation Prize (Life Sciences & Digital Health), DisruptorX 2026 and the Huawei ICT Competition Innovation Track in the Philippines, and I co-authored research presented in Japan and Davao. I graduated Cum Laude in Computer Science from CIT-U in 2026.\n\nOutside work I build my own tools. ihap is a money tracker my family uses, with an iPhone app, a sync server and an MCP server so Claude can log expenses. pundo plans my meal prep every two weeks.\n\nI like digging into a problem with real data before building, writing decisions down, and shipping things end to end. I use AI coding agents a lot, and I review everything they write.\n\n<!-- This is the LinkedIn About text (Dec 2026)."
+  },
+  "projects": [
+    {
+      "slug": "agiila",
+      "visibility": "public",
+      "status": "completed",
+      "tags": [],
+      "links": [
+        {
+          "label": "Video",
+          "url": "https://youtu.be/ytg4mkaj4_E",
+          "kind": "video"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/projects/agiila/slide-01.webp",
+          "caption": "Title slide from our Huawei ICT Competition deck",
+          "cover": true
+        }
+      ],
+      "highlights": [
+        {
+          "text": "Core systems developer on team WeiGrow's AGIILA, a drone and remote-sensing pest-detection system for rice farms that won First Prize in the Innovation Track of the 9th Huawei ICT Competition 2024-2025 Philippines.",
+          "tags": [
+            "ai",
+            "data"
+          ]
+        },
+        {
+          "text": "Engineered photogrammetry image-stitching pipelines and edge-to-ground data streaming for AGIILA's drone-to-cloud pipeline on Huawei Cloud (OBS, IoTDA, CANN, MindSpore).",
+          "tags": [
+            "data",
+            "backend",
+            "ai"
+          ]
+        }
+      ],
+      "title": "AGIILA",
+      "one_liner": "Advanced Geospatial Intelligence & Image Learner for Agriculture: a drone and remote-sensing system for rice farms that detects pests and diseases from drone imagery, combines them with satellite climate data, and sends farmers forecasts and recommendations, built on Huawei Cloud.",
+      "role": "Core systems developer",
+      "team": "WeiGrow, Cebu Institute of Technology - University: Malt John Solon, Kaye Aizerner Evangelista, Simon Escaño; coach Jay Vince Serato",
+      "problem": "Pests and diseases cause up to 37% crop-yield loss in rice and 20-40% of global crop production is lost to pests each year (figures cited in our deck). Existing drone crop-disease detection is limited to image analysis, with no predictive insight.",
+      "goal": "Give rice farmers early pest and disease detection plus forecasts and actionable recommendations, using drones, satellite climate data and AI.",
+      "key_features": [
+        {
+          "text": "Drone-based high-resolution image capture of crops, with automated launch, scanning and recharging",
+          "icon": "plane"
+        },
+        {
+          "text": "Pest and disease detection from drone and remote-sensing images on Huawei CANN",
+          "icon": "scan"
+        },
+        {
+          "text": "Climate-aware forecasting that combines detections with GeoGenius satellite weather data, via an LLM hosted on MindSpore",
+          "icon": "cloud-sun"
+        },
+        {
+          "text": "Insights delivered to the farmer's phone through IoTDA, with long-term crop health records",
+          "icon": "smartphone"
+        },
+        {
+          "text": "Specialized for rice, the staple crop for billions",
+          "icon": "wheat"
+        }
+      ],
+      "tech_stack": [
+        {
+          "name": "Huawei Cloud OBS (object storage)",
+          "role": "infrastructure"
+        },
+        {
+          "name": "Huawei IoTDA (device connectivity)",
+          "role": "infrastructure"
+        },
+        {
+          "name": "Huawei CANN (AI inference)",
+          "role": "primary"
+        },
+        {
+          "name": "MindSpore (LLM)",
+          "role": "primary"
+        },
+        {
+          "name": "GeoGenius (remote sensing)",
+          "role": "supporting"
+        },
+        {
+          "name": "Drones",
+          "role": "supporting"
+        }
+      ],
+      "architecture_mermaid": "graph LR\nU[\"Farmer's phone\"] -->|trigger flight| D[\"Drone\"]\nD -->|images via IoTDA| O[\"OBS storage\"]\nO --> C[\"CANN: pest and disease detection\"]\nC --> L[\"MindSpore LLM: forecasts and recommendations\"]\nG[\"GeoGenius satellite climate data\"] --> L\nL --> O\nO -->|insights via IoTDA| U",
+      "results": [
+        {
+          "label": "9th Huawei ICT Competition 2024-2025 Philippines",
+          "text": "First Prize, Innovation Track",
+          "icon": "trophy"
+        }
+      ],
+      "slides": [
+        {
+          "src": "/vault/images/projects/agiila/slide-01.webp",
+          "caption": "Title",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/projects/agiila/slide-02.webp",
+          "caption": "Abstract"
+        },
+        {
+          "src": "/vault/images/projects/agiila/slide-03.webp",
+          "caption": "Understanding the problem"
+        },
+        {
+          "src": "/vault/images/projects/agiila/slide-04.webp",
+          "caption": "Current technologies"
+        },
+        {
+          "src": "/vault/images/projects/agiila/slide-05.webp",
+          "caption": "Innovative solution"
+        },
+        {
+          "src": "/vault/images/projects/agiila/slide-06.webp",
+          "caption": "Specialization in rice crops"
+        },
+        {
+          "src": "/vault/images/projects/agiila/slide-07.webp",
+          "caption": "Key features"
+        },
+        {
+          "src": "/vault/images/projects/agiila/slide-08.webp",
+          "caption": "System process overview"
+        },
+        {
+          "src": "/vault/images/projects/agiila/slide-09.webp",
+          "caption": "System process, step 1: user triggers a drone flight"
+        },
+        {
+          "src": "/vault/images/projects/agiila/slide-10.webp",
+          "caption": "Step 2: drone captures images and uploads them to OBS through IoTDA"
+        },
+        {
+          "src": "/vault/images/projects/agiila/slide-11.webp",
+          "caption": "Step 3: OBS sends images to CANN"
+        },
+        {
+          "src": "/vault/images/projects/agiila/slide-12.webp",
+          "caption": "Step 4: CANN detects pests and diseases"
+        },
+        {
+          "src": "/vault/images/projects/agiila/slide-13.webp",
+          "caption": "Step 5: MindSpore LLM generates forecasts and insights"
+        },
+        {
+          "src": "/vault/images/projects/agiila/slide-14.webp",
+          "caption": "Step 6: insights are stored back in OBS"
+        },
+        {
+          "src": "/vault/images/projects/agiila/slide-15.webp",
+          "caption": "Step 7: insights are delivered to the user's device via IoTDA"
+        },
+        {
+          "src": "/vault/images/projects/agiila/slide-16.webp",
+          "caption": "Our AI"
+        },
+        {
+          "src": "/vault/images/projects/agiila/slide-17.webp",
+          "caption": "Technologies used"
+        },
+        {
+          "src": "/vault/images/projects/agiila/slide-18.webp",
+          "caption": "Aligning with the SDGs"
+        },
+        {
+          "src": "/vault/images/projects/agiila/slide-19.webp",
+          "caption": "Effect and value"
+        },
+        {
+          "src": "/vault/images/projects/agiila/slide-20.webp",
+          "caption": "References"
+        },
+        {
+          "src": "/vault/images/projects/agiila/slide-21.webp",
+          "caption": "Thank you"
+        }
+      ],
+      "body": "## Story\n\nAGIILA (Advanced Geospatial Intelligence & Image Learner for Agriculture) was team WeiGrow's entry from Cebu Institute of Technology - University to the Innovation Track of the Huawei ICT Competition 2024-2025. It won First Prize at the Philippine national level (virtual awarding, 11 December 2024).\n\n**How it works (from our deck).** The farmer triggers a drone flight from their phone. The drone captures crop images and uploads them to Huawei Cloud object storage (OBS) through IoTDA. CANN analyzes the images to detect pests and diseases. An LLM hosted on MindSpore combines those detections with GeoGenius satellite weather data to produce forecasts and recommendations for pest control and resource use. The results go back to storage and are delivered to the farmer's phone through IoTDA. The system keeps refining its predictions as it learns from past data.\n\n**My part.** Core systems developer: photogrammetry image-stitching pipelines and edge-to-ground data streaming.\n\nThe full 21-slide deck is stored as ordered slide images under `slides:` (the original PDF's pages were out of order; the images follow the deck's story).\n\nAGIILA was a concept and pitch, not a working prototype. There is a video of it (linked above)."
+    },
+    {
+      "slug": "app-playbook",
+      "visibility": "public",
+      "status": "stub",
+      "tags": [],
+      "links": [],
+      "images": [],
+      "highlights": [],
+      "title": "app-playbook",
+      "one_liner": "A documented method for building apps with AI: phases and slices, deploy every slice, a running skeleton early, Claude as advisor and Claude Code as coder.",
+      "key_features": [],
+      "tech_stack": [],
+      "results": [],
+      "slides": [],
+      "body": "## Known so far\n\nPrivate repo simon-escano/app-playbook."
+    },
+    {
+      "slug": "autopbi",
+      "visibility": "public",
+      "status": "completed",
+      "tags": [],
+      "links": [
+        {
+          "label": "Repo",
+          "url": "https://github.com/simon-escano/AutoPBI",
+          "kind": "repo",
+          "icon": "github"
+        },
+        {
+          "label": "Docs",
+          "url": "https://docs-autopbi.vercel.app/introduction/home",
+          "kind": "docs",
+          "icon": "file-text"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/projects/autopbi/01.webp",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/projects/autopbi/02.webp"
+        },
+        {
+          "src": "/vault/images/projects/autopbi/03.webp"
+        },
+        {
+          "src": "/vault/images/projects/autopbi/04.webp"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "Built AutoPBI during my AMCS internship, a C# (Avalonia) and PowerShell desktop app that automates bulk Power BI dataset and report management, reducing manual errors (100 commits in five weeks).",
+          "tags": [
+            "backend",
+            "data"
+          ]
+        }
+      ],
+      "title": "AutoPBI",
+      "one_liner": "AutoPBI is a Power BI automation tool that streamlines bulk dataset management and reporting tasks.",
+      "role": "Full-Stack Developer, Power BI Automation",
+      "period": {
+        "start": "2025-07",
+        "end": "2025-08"
+      },
+      "team": "Solo (all 100 commits), during my AMCS Group internship",
+      "problem": "Developers struggle to manage and automate Power BI dataset updates, leading to manual errors and inefficiencies.",
+      "goal": "To provide a user-friendly and efficient Power BI automation tool for bulk dataset management and reporting tasks.",
+      "key_features": [
+        {
+          "text": "Bulk publishing and downloading of .pbix files",
+          "icon": "bolt"
+        },
+        {
+          "text": "Automated dataset scanning and error detection",
+          "icon": "shield"
+        },
+        {
+          "text": "Bulk refresh and update of datasets",
+          "icon": "refresh"
+        }
+      ],
+      "tech_stack": [
+        {
+          "name": "C#",
+          "role": "primary"
+        },
+        {
+          "name": "Avalonia UI",
+          "role": "primary"
+        },
+        {
+          "name": "Power BI Service APIs",
+          "role": "supporting"
+        },
+        {
+          "name": "Power BI Desktop",
+          "role": "infrastructure"
+        }
+      ],
+      "stack_reason": "The tech stack was chosen for its ability to efficiently interact with Power BI Service APIs and provide a user-friendly interface for bulk dataset management and reporting tasks.",
+      "rating": 0.78,
+      "architecture_mermaid": "graph TD\n    A[User Interface] -->|MVVM| B[ViewModel]\n    B -->|API Calls| C[Power BI Service]\n    C -->|Dataset Management| D[Bulk Publishing]\n    D -->|Dataset Updates| E[Bulk Refresh]\n    E -->|Error Detection| F[Automated Scanning]\n    F -->|Error Resolution| G[Dataset Fixing]\n    G -->|Dataset Updates| E",
+      "results": [
+        {
+          "label": "Performance",
+          "text": "Optimizes dataset updates and refreshes using Power BI Service APIs",
+          "icon": "zap"
+        },
+        {
+          "label": "Scale",
+          "text": "Maintains sub-second processing and zero server overhead using stateless microservices",
+          "icon": "layers"
+        },
+        {
+          "label": "Utility",
+          "text": "Guarantees data correctness and API type-safety by enforcing runtime Zod schema boundaries",
+          "icon": "shield"
+        }
+      ],
+      "slides": [],
+      "body": "## Story\n\nBuilt during my internship at AMCS Group Inc., July–August 2025. I made all 100 commits."
+    },
+    {
+      "slug": "dittobase",
+      "visibility": "public",
+      "status": "completed",
+      "tags": [],
+      "links": [
+        {
+          "label": "Repo",
+          "url": "https://github.com/simon-escano/Dittobase",
+          "kind": "repo",
+          "icon": "github"
+        },
+        {
+          "label": "Demo",
+          "url": "https://youtu.be/E1VfazO4wmw",
+          "kind": "video",
+          "icon": "play"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/projects/dittobase/01.webp",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/projects/dittobase/02.webp"
+        },
+        {
+          "src": "/vault/images/projects/dittobase/03.webp"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "Built Dittobase, a Pokémon trainer portal and database on a custom procedural PHP framework with a MySQL database on AWS RDS.",
+          "tags": [
+            "fullstack",
+            "backend"
+          ]
+        }
+      ],
+      "title": "Dittobase",
+      "one_liner": "A custom-built Pokémon database and community portal that consolidates disjointed utility systems for trainers and administrators.",
+      "role": "Full-Stack & Database Architect",
+      "period": {
+        "start": "2024-04",
+        "end": "2024-05"
+      },
+      "problem": "Trainers struggle with disjointed utility systems, and community administrators face complex database queries, making it hard to track and analyze Pokémon data.",
+      "goal": "To provide an all-in-one record-keeping and community cataloging program for trainers and administrators.",
+      "key_features": [
+        {
+          "text": "Optimized database queries for fast data retrieval",
+          "icon": "zap"
+        },
+        {
+          "text": "Scalable architecture for high-traffic communities",
+          "icon": "layers"
+        },
+        {
+          "text": "Secure data storage with AWS RDS MySQL",
+          "icon": "shield"
+        }
+      ],
+      "tech_stack": [
+        {
+          "name": "PHP",
+          "role": "primary"
+        },
+        {
+          "name": "HTML",
+          "role": "supporting"
+        },
+        {
+          "name": "CSS",
+          "role": "supporting"
+        },
+        {
+          "name": "JavaScript",
+          "role": "supporting"
+        },
+        {
+          "name": "AWS RDS MySQL",
+          "role": "infrastructure"
+        },
+        {
+          "name": "Apache/Nginx",
+          "role": "infrastructure"
+        }
+      ],
+      "stack_reason": "The tech stack was chosen for its ability to provide a fast, scalable, and secure solution for the Pokémon database and community portal.",
+      "rating": 0.24,
+      "architecture_mermaid": "graph TD\n  A[\"Trainer Browser Client\"]\n  B[\"Apache/Nginx Web Server\"]\n  C[\"PHP 8+ Engine\"]\n  D[\"Database Abstraction Wrapper Class\"]\n  E[\"AWS MySQL RDS Database Host\"]\n  A-->B\n  B-->C\n  C-->D\n  D-->E",
+      "results": [
+        {
+          "label": "Performance",
+          "text": "Optimized database queries for fast data retrieval",
+          "icon": "zap"
+        },
+        {
+          "label": "Scale",
+          "text": "Scalable architecture for high-traffic communities",
+          "icon": "layers"
+        },
+        {
+          "label": "Utility",
+          "text": "Secure data storage with AWS RDS MySQL",
+          "icon": "shield"
+        }
+      ],
+      "slides": [],
+      "body": "## Story\n\nBuilt April–May 2024 (from the repo history)."
+    },
+    {
+      "slug": "fasaar",
+      "visibility": "public",
+      "status": "completed",
+      "tags": [],
+      "links": [
+        {
+          "label": "Repo",
+          "url": "https://github.com/simon-escano/Fasaar",
+          "kind": "repo",
+          "icon": "github"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/projects/fasaar/01.webp",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/projects/fasaar/02.webp"
+        },
+        {
+          "src": "/vault/images/projects/fasaar/03.webp"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "Built Fasaar, a 2.5D multiplayer game in Java with LibGDX, KryoNet networking (TCP/UDP) and a MySQL database.",
+          "tags": [
+            "game",
+            "backend"
+          ]
+        }
+      ],
+      "title": "Fasaar",
+      "one_liner": "A 2.5D multiplayer game built with LibGDX and Java, showcasing fundamental software engineering challenges and OOP design patterns.",
+      "role": "Game Architect & Network Engineer",
+      "period": {
+        "end": "2024-06"
+      },
+      "problem": "Developers struggle to manually transform their repositories into polished, high-impact technical portfolios, making it hard to showcase their contributions to recruiters.",
+      "goal": "To create a high-fidelity coding template that showcases Object-Oriented Programming (OOP) design patterns, multithreaded networking, and separation of concerns in game development.",
+      "key_features": [
+        {
+          "text": "Robust KryoNet-powered TCP/UDP multi-user networking",
+          "icon": "zap"
+        },
+        {
+          "text": "Persistent MySQL user credential & progress relational database",
+          "icon": "layers"
+        },
+        {
+          "text": "Custom-rendered 3D world with dynamic lighting",
+          "icon": "shield"
+        }
+      ],
+      "tech_stack": [
+        {
+          "name": "Java",
+          "role": "primary"
+        },
+        {
+          "name": "LibGDX",
+          "role": "primary"
+        },
+        {
+          "name": "MySQL",
+          "role": "supporting"
+        },
+        {
+          "name": "KryoNet",
+          "role": "supporting"
+        },
+        {
+          "name": "Gradle",
+          "role": "infrastructure"
+        }
+      ],
+      "stack_reason": "The tech stack was chosen for its ability to provide a robust and scalable foundation for the game, with a focus on exposing developers to fundamental software engineering challenges.",
+      "rating": 0.42,
+      "architecture_mermaid": "graph TD\nA[\"GameServer\"]\nB[\"MySQL Database\"]\nC[\"KryoNet TCP/UDP Network\"]\nD[\"LibGDX Game Engine\"]\nE[\"Custom 3D World\"]\nF[\"Multiplayer Feature\"]\nA-->|Network|C\nC-->|Database|B\nB-->|Data|A\nA-->|Game Logic|D\nD-->|Rendering|E\nE-->|Camera|F\nF-->|Player|A",
+      "results": [
+        {
+          "label": "Performance",
+          "text": "Optimizes network latency using KryoNet's TCP/UDP protocol",
+          "icon": "zap"
+        },
+        {
+          "label": "Scale",
+          "text": "Maintains sub-second processing and zero server overhead using stateless microservices",
+          "icon": "layers"
+        },
+        {
+          "label": "Utility",
+          "text": "Guarantees data correctness and API type-safety by enforcing runtime Zod schema boundaries",
+          "icon": "shield"
+        }
+      ],
+      "slides": [],
+      "body": "## Story\n\nCode pushed in June 2024 (from the repo history)."
+    },
+    {
+      "slug": "fashion-mnist-classifier",
+      "visibility": "public",
+      "status": "completed",
+      "tags": [],
+      "links": [
+        {
+          "label": "Repo",
+          "url": "https://github.com/simon-escano/Fashion-MNIST-Classifier",
+          "kind": "repo",
+          "icon": "github"
+        },
+        {
+          "label": "Live",
+          "url": "https://simon-escano.github.io/Fashion-MNIST-Classifier/",
+          "kind": "live",
+          "icon": "external-link"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/projects/fashion-mnist-classifier/01.webp",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/projects/fashion-mnist-classifier/02.webp"
+        },
+        {
+          "src": "/vault/images/projects/fashion-mnist-classifier/03.webp"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "Built a Fashion-MNIST clothing classifier that runs entirely in the browser with TensorFlow.js and WebGL, so no image leaves the device and hosting costs nothing.",
+          "tags": [
+            "ai",
+            "frontend"
+          ]
+        }
+      ],
+      "title": "Fashion MNIST Classifier",
+      "one_liner": "A zero-server-cost, client-side Fashion MNIST classifier built with TensorFlow.js, leveraging browser-native WebGL acceleration for absolute privacy and instant response.",
+      "role": "ML Engineer & Frontend Designer",
+      "period": {
+        "end": "2025-03"
+      },
+      "problem": "Developers struggle to create high-performance, zero-server-cost machine learning applications that prioritize user privacy, leading to slow development cycles and limited scalability.",
+      "goal": "To deliver an elegant, interactive, and gamified web interface for users to classify uploaded images of apparel in real-time, leveraging client-side deep learning model inference for absolute privacy and zero server costs.",
+      "key_features": [
+        {
+          "text": "Zero Server Costs",
+          "icon": "zap"
+        },
+        {
+          "text": "Instant Response",
+          "icon": "layers"
+        },
+        {
+          "text": "Absolute Privacy",
+          "icon": "shield"
+        }
+      ],
+      "tech_stack": [
+        {
+          "name": "TensorFlow.js",
+          "role": "primary"
+        },
+        {
+          "name": "Tailwind CSS v4",
+          "role": "primary"
+        },
+        {
+          "name": "jQuery",
+          "role": "primary"
+        },
+        {
+          "name": "WebGL",
+          "role": "supporting"
+        },
+        {
+          "name": "GPU/CPU",
+          "role": "supporting"
+        },
+        {
+          "name": "GitHub Pages",
+          "role": "infrastructure"
+        },
+        {
+          "name": "Vercel",
+          "role": "infrastructure"
+        },
+        {
+          "name": "Netlify",
+          "role": "infrastructure"
+        }
+      ],
+      "stack_reason": "The chosen stack leverages browser-native WebGL acceleration for absolute privacy and instant response, while leveraging popular frontend and infrastructure tools for ease of development and deployment.",
+      "rating": 0.52,
+      "architecture_mermaid": "graph TD\nA[\"User Uploads Image\"] --> B[\"FileReader API Loads Data\"]\nB --> C[\"Render Uploaded Image to Preview Container\"]\nC --> D[\"Debounced Inference Trigger\"]\nD --> E[\"Image Element to 3D Tensor via tf.browser.fromPixels\"]\nE --> F[\"Resize to 224x224 pixels & Normalization 0.0 - 1.0\"]\nF --> G[\"Expand Batch Dimension to shape 1, 224, 224, 3\"]\nG --> H[\"tf.GraphModel Inference\"]\nH --> I[\"Extract Highest Probability Class Index\"]\nI --> J[\"Map to Fashion Category Label\"]\nJ --> K[\"Update UI: Render Illustrative Category Icon\"]\nK --> L[\"Memory Cleanup: Dispose Input Tensor\"]",
+      "results": [
+        {
+          "label": "Performance",
+          "text": "Optimizes client-side model inference for instant response and zero server costs",
+          "icon": "zap"
+        },
+        {
+          "label": "Scale",
+          "text": "Maintains sub-second processing and zero server overhead using stateless microservices",
+          "icon": "layers"
+        },
+        {
+          "label": "Utility",
+          "text": "Guarantees data correctness and API type-safety by enforcing runtime Zod schema boundaries",
+          "icon": "shield"
+        }
+      ],
+      "slides": [],
+      "body": "## Story\n\nCode pushed in March 2025 (from the repo history)."
+    },
+    {
+      "slug": "gitlore",
+      "visibility": "public",
+      "tags": [],
+      "links": [
+        {
+          "label": "Live app",
+          "url": "https://gitlore.siteworks.uk",
+          "kind": "live"
+        },
+        {
+          "label": "API",
+          "url": "https://gitlore-api.siteworks.uk",
+          "kind": "other"
+        },
+        {
+          "label": "Repo",
+          "url": "https://github.com/simon-escano/gitlore",
+          "kind": "repo",
+          "icon": "github"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/projects/gitlore/01.webp",
+          "caption": "A finished case study for Trellis next to the input form (live run on gitlore.siteworks.uk, Dec 2026)",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/projects/gitlore/02.webp",
+          "caption": "The case study: problem and goal, key features, and the generation log with the validation step passed"
+        },
+        {
+          "src": "/vault/images/projects/gitlore/03.webp",
+          "caption": "Architecture diagram drawn from the generated Mermaid code, with the grouped tech stack and results"
+        },
+        {
+          "src": "/vault/images/projects/gitlore/04.webp",
+          "caption": "A run in progress: 11 files read within the context budget, then the prompt sent to Gemini (gemini-3.6-flash)"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "Built Gitlore, an AI pipeline that turns any GitHub repository into a structured technical case study, running at zero cost on Cloudflare Workers and Pages with the Gemini API free tier.",
+          "tags": [
+            "ai",
+            "backend",
+            "fullstack"
+          ]
+        },
+        {
+          "text": "Designed a three-stage ingestion → inference → validation pipeline on the edge (Hono, Zod) that budget-caps GitHub API subrequests and streams step-by-step progress to the browser over Server-Sent Events.",
+          "tags": [
+            "backend",
+            "ai"
+          ]
+        },
+        {
+          "text": "Built a React workspace with a live JSON editor and a dual-pane Mermaid diagram editor that sync instantly into the rendered case study.",
+          "tags": [
+            "frontend"
+          ]
+        },
+        {
+          "text": "Used Gitlore to generate the project case studies for my own portfolio site.",
+          "tags": [
+            "ai",
+            "fullstack"
+          ]
+        }
+      ],
+      "title": "Gitlore",
+      "one_liner": "A portfolio intelligence platform that turns any GitHub repository into a structured, high-impact technical case study, with an AI pipeline on Cloudflare's edge and a live-editable React workspace.",
+      "role": "Solo developer",
+      "period": {
+        "start": "2026-05"
+      },
+      "team": "Solo (built with Claude Code)",
+      "problem": "Writing a strong case study for every project in a portfolio is slow, and most repos don't explain themselves.",
+      "goal": "Paste a repo URL, get a structured case study (problem, features, architecture diagram, stack, results) you can edit and drop into a portfolio, for free.",
+      "key_features": [
+        {
+          "text": "Pipeline in three stages (ingestion from the GitHub API, Gemini inference, Zod validation), streamed live to the browser over Server-Sent Events",
+          "icon": "workflow"
+        },
+        {
+          "text": "Interactive Mermaid canvas with side-by-side live SVG and text editor, pan and zoom",
+          "icon": "git-branch"
+        },
+        {
+          "text": "Live JSON workspace editor that syncs instantly into the visual case-study layout",
+          "icon": "braces"
+        },
+        {
+          "text": "Bulk queue for processing several repositories in sequence, with result caching",
+          "icon": "list"
+        },
+        {
+          "text": "Runs entirely on free tiers (Cloudflare Workers + Pages, Gemini)",
+          "icon": "cloud"
+        }
+      ],
+      "tech_stack": [
+        {
+          "name": "Cloudflare Workers + Hono",
+          "role": "primary"
+        },
+        {
+          "name": "React + Tailwind CSS 4 (Cloudflare Pages)",
+          "role": "primary"
+        },
+        {
+          "name": "Google Gemini API",
+          "role": "primary"
+        },
+        {
+          "name": "Zod",
+          "role": "supporting"
+        },
+        {
+          "name": "GitHub REST API",
+          "role": "supporting"
+        },
+        {
+          "name": "Mermaid.js",
+          "role": "supporting"
+        },
+        {
+          "name": "Server-Sent Events",
+          "role": "supporting"
+        },
+        {
+          "name": "pnpm workspaces (monorepo)",
+          "role": "infrastructure"
+        }
+      ],
+      "rating": 0.88,
+      "architecture_mermaid": "graph LR\nA[\"Browser (React SPA)\"] --> B[\"Cloudflare Pages\"]\nB --> C[\"Cloudflare Worker API (Hono)\"]\nC --> D[\"GitHub REST API\"]\nC --> E[\"Google Gemini API\"]\nC -->|SSE progress| A",
+      "results": [],
+      "slides": [],
+      "body": "## Story\n\nI built Gitlore to solve my own problem: turning every project in my portfolio into a proper case study. It's a pnpm monorepo with a Hono API on Cloudflare Workers and a React app on Cloudflare Pages. The API pulls the repo through the GitHub REST API (with a cap on subrequests so it stays inside the Workers limits), has Gemini write the case study (it started out on Cerebras for inference and later switched to Gemini), and validates the result against strict Zod schemas before returning it. Progress streams back to the browser over Server-Sent Events.\n\nThe project write-ups on my current portfolio site were generated with it (they're tagged `source: gitlore` in the old portfolio data).\n\nSolo project, built with Claude Code, May–November 2026."
+    },
+    {
+      "slug": "ihap",
+      "visibility": "public",
+      "status": "active",
+      "tags": [],
+      "links": [],
+      "images": [
+        {
+          "src": "/vault/images/projects/ihap/01.webp",
+          "caption": "Home on iPhone: the total balance per currency, account cards and this month's spending by category (all screenshots use made-up demo data)",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/projects/ihap/02.webp",
+          "caption": "Quick add for a new expense, with ghost decimals in the amount and category chips under the description"
+        },
+        {
+          "src": "/vault/images/projects/ihap/03.webp",
+          "caption": "Transactions grouped by day with each day's spending, plus search, filters and sort"
+        },
+        {
+          "src": "/vault/images/projects/ihap/04.webp",
+          "caption": "Review, the inbox for expenses an AI added through MCP, marked \"Added by AI\" until a person labels them"
+        },
+        {
+          "src": "/vault/images/projects/ihap/05.webp",
+          "caption": "Accounts grid, one colour card per account, including a credit card's balance owed and a USD account"
+        },
+        {
+          "src": "/vault/images/projects/ihap/06.webp",
+          "caption": "An account split into pockets (Main and Go Save) with its transactions, transfers and fees"
+        },
+        {
+          "src": "/vault/images/projects/ihap/07.webp",
+          "caption": "The New Transaction menu rising from the + button in the tab bar"
+        },
+        {
+          "src": "/vault/images/projects/ihap/08.webp",
+          "caption": "Settings with the sync account row (\"Up to date\"), spaces, categories and export"
+        },
+        {
+          "src": "/vault/images/projects/ihap/09.webp",
+          "caption": "Web app at 1440 px: the same books in a sidebar layout, with the total balance, account cards and spending summary"
+        },
+        {
+          "src": "/vault/images/projects/ihap/10.webp",
+          "caption": "Web app: the transaction list beside an open transaction's edit form"
+        },
+        {
+          "src": "/vault/images/projects/ihap/11.webp",
+          "caption": "Web app: an account's balance, pockets and history"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "Built ihap solo, a native SwiftUI money tracker with a Cloudflare Workers + D1 server, a Preact web app and a remote MCP server, rebuilding it from scratch and shipping its first seven phases (app, spaces, rules port, sync, MCP, sharing and web) in six days.",
+          "tags": [
+            "ios",
+            "fullstack",
+            "mobile"
+          ]
+        },
+        {
+          "text": "Designed offline-first sync between SQLite on the iPhone and D1, using trigger-fed outboxes, a hybrid logical clock and last-writer-wins per aggregate, and tested it with a seeded convergence fuzz (simulated devices with clock skew and lost responses) that caught 3 bugs before release.",
+          "tags": [
+            "backend",
+            "ios",
+            "mobile"
+          ],
+          "metric": "3 bugs caught by the fuzz"
+        },
+        {
+          "text": "Kept the money rules identical in Swift and TypeScript with a shared JSON fixture contract (552 hand-written cases plus about 7,800 generated from Swift) that both test suites must pass, with money as integer minor units capped at 2^53 − 1 so JavaScript reads every amount exactly.",
+          "tags": [
+            "backend",
+            "ios",
+            "fullstack"
+          ],
+          "metric": "about 8,400 shared fixture cases"
+        },
+        {
+          "text": "Built a remote MCP server on Cloudflare Workers (19 tools, OAuth 2.1 with PKCE, two MCP protocol versions) that lets Claude read the books and log expenses; AI writes pass the same validation as phone sync and wait in a Review inbox for a person to label.",
+          "tags": [
+            "ai",
+            "backend"
+          ],
+          "metric": "19 MCP tools"
+        },
+        {
+          "text": "Enforced Owner, Editor and Viewer roles on the server for shared books, with email invites, and built the web client with a lint rule that refuses hard-coded colours, sizes and inline styles plus a build check against the Content Security Policy.",
+          "tags": [
+            "backend",
+            "frontend",
+            "fullstack"
+          ]
+        },
+        {
+          "text": "Backed the project with over 550 Swift Testing tests, over 600 Vitest tests (the server's run inside the Workers runtime against a local D1) and about 90 Playwright end-to-end tests in WebKit.",
+          "tags": [
+            "ios",
+            "backend",
+            "frontend",
+            "devops"
+          ],
+          "metric": "1,200+ automated tests"
+        }
+      ],
+      "title": "ihap",
+      "one_liner": "A native iPhone money tracker for people whose money sits in many places (cash, GCash, banks, credit cards): accounts with pockets, any currency, works offline, syncs to a Cloudflare server, shares books with Owner/Editor/Viewer roles, has a web app, and has an MCP server so an AI like Claude can read the books and log expenses.",
+      "role": "Solo developer",
+      "period": {
+        "start": "2026-10-13",
+        "end": "present"
+      },
+      "team": "Solo (built with Claude Code)",
+      "problem": "My money is spread across cash, e-wallets and several banks, and I split every payday into pockets by hand in a spreadsheet. Logging was slow, and I could never quickly see what I had or where it went.",
+      "goal": "Log a transaction in seconds, let ihap do all the math, and let an AI help without it ever changing my books unreviewed. Built for me first, then my family.",
+      "key_features": [
+        {
+          "text": "Quick add for expenses, income and transfers (with an optional fee), keypad first: category chips, smart pocket defaults and an amount field with ghost decimals",
+          "icon": "zap"
+        },
+        {
+          "text": "Accounts (cash, e-wallet, bank, credit card) split into pockets, with balance updates recorded as adjustments and archive-instead-of-delete for anything with real history",
+          "icon": "wallet"
+        },
+        {
+          "text": "Any currency: amounts are integer minor units per ISO 4217 currency, cross-currency transfers keep an exact decimal FX rate, and totals stay per currency",
+          "icon": "coins"
+        },
+        {
+          "text": "Home with the total balance, account cards and a Summary of spending and income by category (list or donut chart) compared with the period before; a one-tap Hide Balances",
+          "icon": "pie-chart"
+        },
+        {
+          "text": "Transactions list with search (by text or amount), filters, sort, and a Review inbox for anything an AI added or that still needs a category",
+          "icon": "search"
+        },
+        {
+          "text": "Spaces: separate sets of books (e.g. Personal and a shared household one), shared by email invite with Owner, Editor and Viewer roles that the server enforces",
+          "icon": "users"
+        },
+        {
+          "text": "Offline-first: the iPhone works from its own SQLite database and syncs in the background (outbox, hybrid logical clock, per-space cursors), with a Sync Issues screen for anything the server refused",
+          "icon": "refresh-cw"
+        },
+        {
+          "text": "Remote MCP server with OAuth sign-in: 19 tools to list, add, edit and categorize; AI writes are tagged and land in Review until a person labels them",
+          "icon": "bot"
+        },
+        {
+          "text": "Web app (Preact) for spaces, accounts, transactions, quick add, Review and members, laid out for narrow, regular and wide windows, with keyboard shortcuts",
+          "icon": "monitor"
+        },
+        {
+          "text": "Email one-time-code sign-in, plus JSON backup and CSV export per space",
+          "icon": "download"
+        }
+      ],
+      "tech_stack": [
+        {
+          "name": "Swift 6 + SwiftUI (iOS 26, Liquid Glass)",
+          "role": "primary"
+        },
+        {
+          "name": "SQLite via SQLiteData (Point-Free, on GRDB)",
+          "role": "primary"
+        },
+        {
+          "name": "TypeScript",
+          "role": "primary"
+        },
+        {
+          "name": "Cloudflare Workers + D1",
+          "role": "primary"
+        },
+        {
+          "name": "Model Context Protocol (MCP) + OAuth 2.1",
+          "role": "primary"
+        },
+        {
+          "name": "Preact + Vite",
+          "role": "primary"
+        },
+        {
+          "name": "Swift Charts",
+          "role": "supporting"
+        },
+        {
+          "name": "@cloudflare/workers-oauth-provider",
+          "role": "supporting"
+        },
+        {
+          "name": "Resend (email codes)",
+          "role": "supporting"
+        },
+        {
+          "name": "Swift Testing",
+          "role": "supporting"
+        },
+        {
+          "name": "Vitest (in the Workers runtime)",
+          "role": "supporting"
+        },
+        {
+          "name": "Playwright (WebKit)",
+          "role": "supporting"
+        },
+        {
+          "name": "Biome",
+          "role": "supporting"
+        },
+        {
+          "name": "Cloudflare (Workers free plan, D1, KV)",
+          "role": "infrastructure"
+        },
+        {
+          "name": "GitHub Actions",
+          "role": "infrastructure"
+        },
+        {
+          "name": "Claude Code",
+          "role": "infrastructure"
+        }
+      ],
+      "stack_reason": "Native SwiftUI because the app should feel like Apple made it. Cloudflare's free plan because the cost target is $0. The money rules exist twice, in Swift for the iPhone and in TypeScript for the server and web, because one Swift core compiled to Wasm would likely exceed the Workers free plan's 3 MB limit, Embedded Swift has no Foundation, and a Rust core would have meant rewriting the Swift one; shared JSON fixtures keep the two identical.",
+      "architecture_mermaid": "graph TD\nI[\"iPhone app (SwiftUI)\"] <-->|reads and writes| L[(\"Local SQLite (SQLiteData)\")]\nL -->|triggers fill the outbox in the same write| O[\"Sync outbox (HLC-stamped change sets)\"]\nO -->|push| S[\"Cloudflare Worker\"]\nS -->|pull since cursor| I\nW[\"Web app (Preact, served by the Worker)\"] <-->|session cookie| S\nA[\"AI clients (Claude, ...)\"] <-->|\"MCP over HTTP + OAuth 2.1\"| S\nS -->|\"every write checked by @ihap/core rules + roles\"| D[(\"Cloudflare D1\")]\nC[\"IhapCore (Swift)\"] --- F[\"Shared JSON fixtures\"] --- T[\"@ihap/core (TypeScript)\"]\nC -.-> I\nT -.-> S\nT -.-> W",
+      "results": [
+        {
+          "label": "Rebuild",
+          "text": "Started over from scratch on Dec 5, 2026; phases 0–6 (app, spaces, rules port, server and sync, MCP, sharing and web) were done by Dec 10, 2026",
+          "icon": "rocket"
+        },
+        {
+          "label": "MCP in production",
+          "text": "Phase 5's test (Dec 8, 2026): in a chat, Claude added an expense to my real books through the MCP server and it showed up on my iPhone; from Dec 7 to Dec 8, 2026 (every Phase 5 deploy and the last six of Phase 4) the Worker logged 1,344 invocations with 0 errors",
+          "icon": "bot"
+        },
+        {
+          "label": "Sharing",
+          "text": "Phase 6's test passed in a dedicated test space: an expense added on the web reached the iPhone, and a Viewer's write was refused",
+          "icon": "users"
+        },
+        {
+          "label": "In daily use",
+          "text": "Fully replaced my money spreadsheet around Dec 9, 2026, while the app was still in its early phases; my family uses it with me in a shared space",
+          "icon": "check-circle"
+        }
+      ],
+      "slides": [],
+      "body": "## Story\n\nihap is my money tracker. My money sits in a lot of places (cash, GCash, a couple of banks, a credit card), and every payday I split it into pockets for bills, savings and goals. I did all of that in a spreadsheet, and it was slow to log and hard to read.\n\n**v0: the Google Sheets PWA.** My first attempt (Oct 13 to Nov 23, 2026, kept at the tag `v0-sheets-pwa`) was \"bring your own sheet\": a web app on Cloudflare where my Google Sheet was the database and did the money math, with plans for bank-alert parsing and an AI assistant. I wrote about 25 design docs and ran a pile of spikes (CPU budgets on the Workers free plan, a single-writer Durable Object per sheet, sheet layouts that survive people rearranging them). After 268 commits I had the sheet engine and the command layer, but not the app I'd actually use every day. It was over-engineered, so I shut it down on Dec 5, 2026, deleted its cloud resources and started over.\n\n**The rebuild.** This time it's an iPhone app first, written in SwiftUI, that works fully offline from its own SQLite database. I built it in phases, each ending with something I use every day: logging and accounts, then separate spaces (my own books and a shared household one), then the server, sync, the MCP server, and sharing with a web app. Phases 0 to 6 took from Dec 5 to Dec 10, 2026, with Claude Code doing a lot of the typing and me setting the spec, the rules and the review.\n\n**The parts I'd talk about in an interview:**\n\n- **The money rules live twice.** The iPhone has them in Swift and the server and web have them in TypeScript, because a Swift core in WebAssembly wouldn't fit the free Workers plan. To keep them identical, both test suites run the same JSON fixtures: hand-written cases from the spec, plus thousands generated from Swift with a fixed seed. Money is always integer minor units, capped at 2^53 − 1 so JavaScript never rounds an amount.\n- **Sync.** Every write on the phone goes through one function, and SQLite triggers record the change into an outbox in the same transaction, so nothing can skip sync. Conflicts are last-writer-wins on a hybrid logical clock, where a transaction and its postings win or lose together as one bundle. The server gives each push one sequence number, and devices pull what changed since their cursor. A fuzz test with simulated devices, clock skew and lost responses found three bugs while I wrote it.\n- **AI that can't quietly change your money.** Claude connects to the MCP server with OAuth and can add or edit transactions, but its writes go through the same validation as a phone and wait in Review, marked \"Added by AI\", until I label them. No MCP tool can clear Review. In production I added an expense from a Claude chat and watched it show up on my iPhone.\n- **Free-plan engineering.** The whole server runs on Cloudflare's free plan, so I budgeted CPU per request (and benchmarked it), batched every database write, and guarded concurrent pushes with a version check inside one D1 batch that rolls back on a race.\n\n**Who uses it.** Me and my family, in a shared space. It fully replaced my spreadsheet around 9 December 2026, when the app was still in its bare early phases.\n\n**What's next.** The current phase is the \"money brain\": split plans that divide each payday into pockets, income schedules, goals with an ETA, recurring bills, and IOUs. After that come the full Review inbox, importing transactions (for example a GCash history turned into JSON by Claude), balance checks, and TestFlight with Sign in with Apple once the paid Apple developer account makes sense."
+    },
+    {
+      "slug": "kaagapai",
+      "visibility": "public",
+      "status": "completed",
+      "tags": [],
+      "links": [
+        {
+          "label": "Video",
+          "url": "https://youtu.be/zLic8JKHITU",
+          "kind": "video"
+        },
+        {
+          "label": "Live demo",
+          "url": "https://kaagapai-tntw.onrender.com",
+          "kind": "live",
+          "icon": "external-link"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/projects/kaagapai/01.webp",
+          "caption": "Dashboard: a briefing from Maya, active cases, pending referrals and recent triage decisions",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/projects/kaagapai/02.webp",
+          "caption": "AI-assisted triage of a case: Home Care, RHU Review or Urgent Referral"
+        },
+        {
+          "src": "/vault/images/projects/kaagapai/03.webp",
+          "caption": "Maya, the built-in copilot, answering in the context of the open case"
+        },
+        {
+          "src": "/vault/images/projects/kaagapai/04.webp",
+          "caption": "Supply forecasting: projected stock and days left for each medicine"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "Co-built KaagapAI, an offline-first rural health MVP with triage matrices, inventory forecasting and trilingual referral automation, earning National Finalist and the People's Choice Award at the AI Ready ASEAN Youth Challenge 2026.",
+          "tags": [
+            "ai",
+            "fullstack"
+          ]
+        }
+      ],
+      "title": "KaagapAI",
+      "one_liner": "An offline-first rural health platform with algorithmic triage matrices, inventory forecasting and trilingual referral automation, built for rural communities and frontline care.",
+      "team": "Team Simon Says: Simon Escaño, Thomas Manulat, Malt Solon; mentor Dr. William Tiu",
+      "problem": "Barangay Health Workers (BHWs) and Rural Health Units (RHUs) in underserved Philippine communities face critical challenges with paper-bound records, manual triage errors, delayed emergency hospital handoffs, and unexpected medication stockouts due to spotty connectivity.",
+      "goal": "To engineer an accessible, offline-first digital healthcare workstation that empowers frontline workers with structured 5-step AI clinical triage, automated multilingual referral handoffs (English, Cebuano, Filipino), predictive pharmaceutical inventory forecasting, and an intelligent context-aware copilot (Maya).",
+      "key_features": [
+        {
+          "text": "Offline-first, for rural health settings with unreliable connectivity",
+          "icon": "wifi-off"
+        },
+        {
+          "text": "Algorithmic triage matrices",
+          "icon": "activity"
+        },
+        {
+          "text": "Inventory forecasting for health supplies",
+          "icon": "package"
+        },
+        {
+          "text": "Trilingual referral automation",
+          "icon": "languages"
+        }
+      ],
+      "tech_stack": [
+        {
+          "name": "React 19",
+          "role": "primary"
+        },
+        {
+          "name": "TypeScript",
+          "role": "primary"
+        },
+        {
+          "name": "Vite",
+          "role": "primary"
+        },
+        {
+          "name": "Tailwind CSS",
+          "role": "supporting"
+        },
+        {
+          "name": "Radix UI",
+          "role": "supporting"
+        },
+        {
+          "name": "Lucide React",
+          "role": "supporting"
+        },
+        {
+          "name": "React Router",
+          "role": "supporting"
+        },
+        {
+          "name": "Render",
+          "role": "infrastructure"
+        },
+        {
+          "name": "GitHub",
+          "role": "infrastructure"
+        }
+      ],
+      "stack_reason": "The React 19 and Vite frontend paired with Tailwind CSS and Radix UI delivers a fast, accessible, and responsive interface optimized for low-bandwidth rural clinical environments, while the modular architecture supports offline state caching, multi-language localization (English, Cebuano, Filipino), and seamless integration with AI triage, inventory forecasting, and clinical copilot microservices deployed on Render.",
+      "rating": 0.85,
+      "architecture_mermaid": "graph TD\n  A[\"Frontline BHW / RHU Clinician\"] -->|Demographics and Vitals Intake| B[\"Offline Triage & Case Engine\"]\n  B -->|Symptom Clusters and Danger Signs| C[\"AI Clinical Inference Engine\"]\n  C -->|Risk Stratification and Protocols| D[\"EHR & Patient Records\"]\n  C -->|Multilingual Care Handoff EN CEB FIL| E[\"District Hospital Referral System\"]\n  D -->|Real-Time Case Incidence Rates| F[\"Supply Forecasting Engine\"]\n  F -->|Consumption Velocity and Stock Horizon| G[\"Inventory & Supplier Alerts\"]\n  B -->|Active Screen State and Telemetry| H[\"Maya Contextual Clinical Copilot\"]\n  H -->|Plain-Language Guidance and Next Steps| A",
+      "results": [
+        {
+          "label": "AI Ready ASEAN Youth Challenge 2026",
+          "text": "National Finalist and People's Choice Award (Philippines)",
+          "icon": "trophy"
+        }
+      ],
+      "slides": [],
+      "body": "## Story\n\nKaagapAI (\"Built for rural communities. Designed for real frontline care.\") was Team Simon Says' entry to the AI Ready ASEAN Youth Challenge 2026, organized by AI Singapore with the ASEAN Foundation, Google.org and IMDA. We were a National Finalist for the Philippines and won the People's Choice Award (25 April 2026). The challenge was aligned with SDGs 3 (good health), 9 (industry and innovation) and 10 (reduced inequalities).\n\nIt was built as an MVP/prototype. The repo is mine (github.com/simon-escano/kaagapai, private) and the demo is live at kaagapai-tntw.onrender.com."
+    },
+    {
+      "slug": "lupus-lens",
+      "visibility": "public",
+      "status": "completed",
+      "tags": [],
+      "links": [
+        {
+          "label": "Repo",
+          "url": "https://github.com/moltmalt/lupus-lens",
+          "kind": "repo",
+          "icon": "github"
+        },
+        {
+          "label": "Live app",
+          "url": "https://lupus-lens-two.vercel.app",
+          "kind": "live",
+          "icon": "external-link"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/projects/lupus-lens/01.webp",
+          "caption": "Dashboard with the patient registry and each patient's latest risk status",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/projects/lupus-lens/02.webp",
+          "caption": "Capture hub: a retinal fundus image loaded for a new assessment"
+        },
+        {
+          "src": "/vault/images/projects/lupus-lens/03.webp",
+          "caption": "Patient profile: SLE risk score, synthetic microarray from the gene panel, retinal Grad-CAM and per-gene contributions"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "Developed the full-stack web app and processing pipelines for Lupus-Lens, an iPhone-integrated cross-modal framework for non-invasive lupus monitoring that placed 3rd in the International Group of the 21st DSP Creative Design Contest in Taiwan.",
+          "tags": [
+            "fullstack",
+            "ai",
+            "research"
+          ]
+        },
+        {
+          "text": "Designed the custom CAD hardware mount (shared with PixCell) for precise DSP alignment, and worked out the VR optical physics calculations.",
+          "tags": [
+            "hardware"
+          ]
+        }
+      ],
+      "title": "Lupus-Lens",
+      "one_liner": "An iPhone-integrated cross-modal DSP framework for non-invasive monitoring of systemic lupus erythematosus (SLE) from ocular fundus imaging and transcriptomic interferon signatures, using the same 3D-printed phone mount as PixCell.",
+      "role": "Full-stack developer (web app, processing pipelines, VR optical physics calculations, CAD hardware mount)",
+      "team": "4 (Thomas Danjo Manulat, Malt John Vianney Solon, Kaye Aizerner Evangelista, Simon Lyster Escaño); mentor Jay Vince Serato",
+      "problem": "Clinicians face significant challenges detecting Systemic Lupus Erythematosus (SLE) early due to heterogeneous systemic presentations, while conventional diagnostic workflows struggle to synthesize complex multi-modal biomarkers like ocular retinal pathology and high-dimensional transcriptomic profiles.",
+      "goal": "To develop an integrated clinical screening platform that fuses non-invasive retinal fundus imaging with a 20-gene transcriptomic expression panel using a Swin-SNN deep learning model, synthetic microarray generation, and real-time Grad-CAM explainability.",
+      "key_features": [
+        {
+          "text": "iPhone app that captures ocular fundus images through a 3D-printed mount",
+          "icon": "smartphone"
+        },
+        {
+          "text": "Cross-modal analysis combining fundus imaging with transcriptomic interferon signatures",
+          "icon": "activity"
+        },
+        {
+          "text": "Full-stack web app and processing pipelines for the analysis",
+          "icon": "layers"
+        }
+      ],
+      "tech_stack": [
+        {
+          "name": "iOS (iPhone app)",
+          "role": "primary"
+        },
+        {
+          "name": "CAD + 3D printing",
+          "role": "supporting"
+        }
+      ],
+      "stack_reason": "The React 19 and Vite architecture paired with Tailwind CSS v4 and Zustand delivers high-throughput client-side canvas image manipulation and instant state updates, while the HuggingFace Gradio client connects to the hosted Swin-SNN fusion model for explainable AI inference, backed by Supabase for secure patient record and retinal scan storage.",
+      "rating": 0.94,
+      "architecture_mermaid": "graph TD\n  A[\"Clinician / Capture Hub\"] -->|Retinal Capture & Upload| B[\"Retina Viewport (Canvas Capture)\"]\n  A -->|20-Gene Expression Vector| C[\"Transcriptomics Engine & Microarray Converter\"]\n  B -->|Fundus Image Blob| D[\"HuggingFace Gradio Client\"]\n  C -->|Normalized Log2FC String| D\n  D -->|Cross-Modal Swin-SNN Model| E[\"Inference & Grad-CAM Heatmap Engine\"]\n  E -->|Risk Score & Confidences| F[\"Zustand State Store\"]\n  F -->|Sync Records & Scans| G[\"Supabase Postgres & Storage\"]\n  F -->|Interactive Visualization| H[\"Patient Profile & Diagnostic Dashboard\"]\n  H --> I[\"Dual-Layer GradCAM Overlay\"]\n  H --> J[\"Recharts Gene Contribution Panel\"]",
+      "results": [
+        {
+          "label": "21st DSP Creative Design Contest (STUST, Taiwan)",
+          "text": "3rd Place (Second Runner-Up), International Group",
+          "icon": "trophy"
+        }
+      ],
+      "slides": [],
+      "body": "## Story\n\nLupus-Lens is closely related to [[pixcell]]: it uses the same 3D-printed phone mount I designed, and the same four-person team. The full title of our contest entry: *\"Lupus-Lens: An iPhone-Integrated Cross-Modal DSP Framework for Non-Invasive Systemic Lupus Erythematosus from Ocular Fundus Imaging and Transcriptomic Interferon Signatures.\"* The iPhone app is real.\n\nIt placed 3rd (Second Runner-Up) in the International Group of the 21st DSP Creative Design Contest hosted by Southern Taiwan University of Science and Technology on 14 March 2026."
+    },
+    {
+      "slug": "mgpe",
+      "visibility": "public",
+      "status": "stub",
+      "tags": [],
+      "links": [],
+      "images": [],
+      "highlights": [],
+      "title": "MGPE",
+      "one_liner": "Consultation booking site for a physician's practice.",
+      "key_features": [],
+      "tech_stack": [],
+      "results": [],
+      "slides": [],
+      "body": "## Known so far\n\nReal client. Partly built; a ground-up rebuild is planned."
+    },
+    {
+      "slug": "night-shift-at-freddys",
+      "visibility": "public",
+      "status": "completed",
+      "tags": [],
+      "links": [
+        {
+          "label": "Repo",
+          "url": "https://github.com/simon-escano/Night-Shift-at-Freddy-s",
+          "kind": "repo",
+          "icon": "github"
+        },
+        {
+          "label": "itch.io",
+          "url": "https://simonescano.itch.io/night-shift-at-freddys",
+          "kind": "live",
+          "icon": "gamepad"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/projects/night-shift-at-freddys/01.webp",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/projects/night-shift-at-freddys/02.webp"
+        },
+        {
+          "src": "/vault/images/projects/night-shift-at-freddys/03.webp"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "Built Night Shift at Freddy's, a 2D survival horror game in pure Java (Swing and AWT) with a modular, state-driven architecture, in about ten days.",
+          "tags": [
+            "game"
+          ]
+        }
+      ],
+      "title": "Night Shift at Freddy's",
+      "one_liner": "A 2D retro survival horror game built entirely in Java using Swing and AWT, featuring a modular, state-driven architecture.",
+      "role": "Game Architect & QA Engineer",
+      "period": {
+        "start": "2023-12",
+        "end": "2023-12"
+      },
+      "problem": "Developers struggle to create engaging, high-suspense 2D games with realistic audio and pathfinding, making it hard to deliver immersive player experiences.",
+      "goal": "Create a high-suspense 2D retro survival horror game with realistic audio and pathfinding, utilizing a modular, state-driven architecture.",
+      "key_features": [
+        {
+          "text": "Realistic proximity-based ambient audio",
+          "icon": "zap"
+        },
+        {
+          "text": "Modular, state-driven architecture",
+          "icon": "layers"
+        },
+        {
+          "text": "Pathfinding with A* node path calculation",
+          "icon": "shield"
+        }
+      ],
+      "tech_stack": [
+        {
+          "name": "Java",
+          "role": "primary"
+        },
+        {
+          "name": "Swing",
+          "role": "primary"
+        },
+        {
+          "name": "AWT",
+          "role": "primary"
+        },
+        {
+          "name": "Mermaid.js",
+          "role": "supporting"
+        },
+        {
+          "name": "JFrame",
+          "role": "supporting"
+        },
+        {
+          "name": "Git",
+          "role": "infrastructure"
+        },
+        {
+          "name": "GitHub",
+          "role": "infrastructure"
+        }
+      ],
+      "stack_reason": "The chosen stack allows for a modular, state-driven architecture, utilizing Java Swing and AWT for a 2D retro survival horror game.",
+      "rating": 0.35,
+      "architecture_mermaid": "graph TD\nA[\"Game\"]\nB[\"UI\"]\nC[\"CollisionChecker\"]\nD[\"KeyHandler\"]\nE[\"Sound\"]\nF[\"Pathfinder\"]\nG[\"Player\"]\nH[\"NPCManager\"]\nI[\"NPC\"]\nJ[\"ItemManager\"]\nK[\"Item\"]\nL[\"Task\"]\nM[\"FixBonnie\"]\nN[\"BalloonPop\"]\nO[\"FoxyRun\"]\nP[\"WhackAFreddy\"]\nQ[\"FixVents\"]\nA-->B\nA-->C\nA-->D\nA-->E\nA-->F\nA-->G\nA-->H\nH-->I\nI-->Freddy\nI-->Bonnie\nI-->Chica\nI-->Foxy\nI-->BurgerKingGuy\nG-->K\nK-->L\nL-->M\nL-->N\nL-->O\nL-->P\nL-->Q",
+      "results": [
+        {
+          "label": "Performance",
+          "text": "Optimizes game performance with realistic audio and pathfinding",
+          "icon": "zap"
+        },
+        {
+          "label": "Scale",
+          "text": "Maintains high frame rates with a modular, state-driven architecture",
+          "icon": "layers"
+        },
+        {
+          "label": "Utility",
+          "text": "Guarantees data correctness with a robust pathfinding system",
+          "icon": "shield"
+        }
+      ],
+      "slides": [],
+      "body": "## Story\n\nBuilt over about ten days in December 2023 (7–16 Dec, from the repo history)."
+    },
+    {
+      "slug": "pawductive",
+      "visibility": "public",
+      "status": "completed",
+      "tags": [],
+      "links": [
+        {
+          "label": "Repo",
+          "url": "https://github.com/simon-escano/Pawductive_2",
+          "kind": "repo",
+          "icon": "github"
+        },
+        {
+          "label": "Prototype",
+          "url": "https://www.figma.com/proto/iDZ31CC4AitkJcSyshW4h4/Pawductive?node-id=0-1&t=0e42vp4uMioFgO9t-1",
+          "kind": "design",
+          "icon": "figma"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/projects/pawductive/01.webp",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/projects/pawductive/02.webp"
+        },
+        {
+          "src": "/vault/images/projects/pawductive/03.webp"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "Built Pawductive, a native Android app that gamifies productivity: focus sessions earn coins that rescue virtual cats for a collectible gallery, with Firebase behind it.",
+          "tags": [
+            "mobile"
+          ]
+        }
+      ],
+      "title": "Pawductive",
+      "one_liner": "A gamified productivity app that leverages intrinsic psychological drivers to motivate users.",
+      "role": "Mobile Architect & UI/UX Lead",
+      "period": {
+        "start": "2024-05",
+        "end": "2024-05"
+      },
+      "problem": "Users struggle to maintain motivation and focus when using traditional productivity tools, leading to high drop-off rates and mental fatigue.",
+      "goal": "To create a seamless user experience that encourages users to complete tasks and build their virtual cat collection.",
+      "key_features": [
+        {
+          "text": "Gamified Feedback Loop",
+          "icon": "zap"
+        },
+        {
+          "text": "Virtual Cat Collection",
+          "icon": "layers"
+        },
+        {
+          "text": "Whimsical Microcopy",
+          "icon": "shield"
+        }
+      ],
+      "tech_stack": [
+        {
+          "name": "Android",
+          "role": "primary"
+        },
+        {
+          "name": "Java",
+          "role": "supporting"
+        },
+        {
+          "name": "Kotlin",
+          "role": "supporting"
+        },
+        {
+          "name": "Firebase",
+          "role": "infrastructure"
+        }
+      ],
+      "stack_reason": "The tech stack was chosen for its ease of use, scalability, and compatibility with the app's gamified features.",
+      "rating": 0.6,
+      "architecture_mermaid": "graph TD\nA[\"MainActivity\"] -->|Logo Click| B[\"Register\"]\nB -->|txtSignIn Click| C[\"Login\"]\nC -->|btnSignUp Click| D[\"Tasks\"]\nD -->|btnAddTask Click| E[\"PopupCreate\"]\nE -->|Yes| F[\"TimerScreen\"]\nF -->|Pause| G[\"PopupPurrsue\"]\nF -->|Finish| H[\"PopupFinished\"]\nH -->|Earn Coins| I[\"CoinBalance\"]\nI -->|Spend in Shop| J[\"PawShop\"]\nPawShop -->|Select Pet| K[\"PopupPurchase\"]\nK -->|Success| L[\"MyCollection\"]\nL -->|Showcase| M[\"HomeUrban\"]\nM -->|Inspect Paw| N[\"PopupOwned\"]",
+      "results": [
+        {
+          "label": "Performance",
+          "text": "Optimizes user engagement through gamified feedback loops",
+          "icon": "zap"
+        },
+        {
+          "label": "Scale",
+          "text": "Supports large user bases through cloud-based infrastructure",
+          "icon": "layers"
+        },
+        {
+          "label": "Utility",
+          "text": "Ensures user data security through Firebase's robust security features",
+          "icon": "shield"
+        }
+      ],
+      "slides": [],
+      "body": "## Story\n\nBuilt in May 2024 (from the repo history)."
+    },
+    {
+      "slug": "pixcell",
+      "visibility": "public",
+      "status": "completed",
+      "tags": [],
+      "links": [
+        {
+          "label": "Live app (sign-in required)",
+          "url": "https://pixcell-ai.vercel.app",
+          "kind": "live"
+        },
+        {
+          "label": "Repo",
+          "url": "https://github.com/simon-escano/pixcell",
+          "kind": "repo",
+          "icon": "github"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/projects/pixcell/01.webp",
+          "caption": "Sample view with AI analysis on — parasite detection boxes over a blood smear, on the collaborative canvas",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/projects/pixcell/02.webp",
+          "caption": "Organization dashboard: patients, members, recent samples and AI analysis reports"
+        },
+        {
+          "src": "/vault/images/projects/pixcell/03.webp",
+          "caption": "Patient list for an organization"
+        },
+        {
+          "src": "/vault/images/projects/pixcell/04.webp",
+          "caption": "AI analysis: parasite eggs detected with labels and confidence scores, with annotation tools"
+        },
+        {
+          "src": "/vault/images/projects/pixcell/05.webp",
+          "caption": "Create New Report: pick a patient and sample, then fill in the report details"
+        },
+        {
+          "src": "/vault/images/projects/pixcell/06.webp",
+          "caption": "Organization members and their roles"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "Led a 4-person team building PixCell, an AI-assisted microscopy platform, from a Software Engineering 1 course project to four competition wins, including Champion at DisruptorX 2026 (₱150,000, 305+ entries).",
+          "tags": [
+            "leadership",
+            "fullstack",
+            "ai"
+          ]
+        },
+        {
+          "text": "Architected the Next.js + Supabase web app and its multi-tenant PostgreSQL schema (Drizzle ORM) for organizations, staff roles, patients, samples, AI analyses and reports, with role-based access control.",
+          "tags": [
+            "fullstack",
+            "backend",
+            "frontend"
+          ]
+        },
+        {
+          "text": "Integrated YOLO detection (malaria parasites, sickle cells, LE cells, anemia indicators) from a FastAPI service into the clinical workflow, with Gemini drafting diagnostic reports from the detection results.",
+          "tags": [
+            "ai",
+            "backend",
+            "fullstack"
+          ]
+        },
+        {
+          "text": "Built real-time collaborative annotation on microscope images with tldraw and Liveblocks, including an original/AI-overlay toggle and PDF report export.",
+          "tags": [
+            "frontend",
+            "fullstack"
+          ]
+        },
+        {
+          "text": "Made the app work offline with a service worker and client-side cache, so records stay viewable and editable without a connection and sync once back online.",
+          "tags": [
+            "frontend",
+            "fullstack"
+          ]
+        },
+        {
+          "text": "Deployed GPU model inference on Hugging Face Spaces (ZeroGPU) behind FastAPI, with the web app on Vercel and Supabase's transaction pooler for serverless database connections.",
+          "tags": [
+            "devops",
+            "backend"
+          ]
+        },
+        {
+          "text": "Learned CAD in a day to design a 3D-printed smartphone mount that turns a standard lab microscope into an image-capture device for the platform.",
+          "tags": [
+            "hardware"
+          ]
+        },
+        {
+          "text": "Fixed an infinite login reload loop in production by scoping the Liveblocks real-time provider to the canvas room instead of the whole app and making its auth lookup fail soft for signed-out users.",
+          "tags": [
+            "fullstack",
+            "frontend"
+          ]
+        }
+      ],
+      "title": "PixCell",
+      "one_liner": "An AI-assisted microscopy platform for medical technologists. A 3D-printed phone mount turns any standard microscope into an image-capture device, YOLO models flag malaria parasites, sickle cells, LE cells and anemia indicators, and teams annotate samples together in real time and generate diagnostic reports.",
+      "role": "Full-Stack Lead & AI Integration Architect",
+      "period": {
+        "start": "2025-04",
+        "end": "2026-08"
+      },
+      "team": "4 (Simon Escaño, Thomas Danjo Manulat, Malt John Vianney Solon, Kaye Aizerner Evangelista)",
+      "problem": "Medical professionals struggle to accurately diagnose patients in real-time, leading to delayed treatment and potential misdiagnosis.",
+      "goal": "To provide a seamless and accurate diagnostic experience for medical professionals through real-time collaboration and AI-powered image processing.",
+      "key_features": [
+        {
+          "text": "AI detection of malaria parasites, sickle cells, LE cells and anemia indicators on microscope images",
+          "icon": "scan"
+        },
+        {
+          "text": "Real-time collaborative annotation canvas, with a toggle between the original image and the AI overlay",
+          "icon": "users"
+        },
+        {
+          "text": "LLM-drafted diagnostic reports from the detection results, with PDF export",
+          "icon": "file-text"
+        },
+        {
+          "text": "Multi-organization patient, sample and report management with role-based access",
+          "icon": "building"
+        },
+        {
+          "text": "Works offline — records stay viewable and editable and sync when back online (AI analysis needs a connection)",
+          "icon": "wifi-off"
+        },
+        {
+          "text": "3D-printed smartphone mount that turns a standard lab microscope into an image-capture device",
+          "icon": "microscope"
+        }
+      ],
+      "tech_stack": [
+        {
+          "name": "Next.js",
+          "role": "primary"
+        },
+        {
+          "name": "FastAPI",
+          "role": "primary"
+        },
+        {
+          "name": "YOLO (Ultralytics, ONNX)",
+          "role": "primary"
+        },
+        {
+          "name": "Supabase (PostgreSQL + Auth)",
+          "role": "supporting"
+        },
+        {
+          "name": "Drizzle ORM",
+          "role": "supporting"
+        },
+        {
+          "name": "Liveblocks",
+          "role": "supporting"
+        },
+        {
+          "name": "tldraw",
+          "role": "supporting"
+        },
+        {
+          "name": "Gemini",
+          "role": "supporting"
+        },
+        {
+          "name": "Tailwind CSS + shadcn/ui",
+          "role": "supporting"
+        },
+        {
+          "name": "Hugging Face Spaces (ZeroGPU)",
+          "role": "infrastructure"
+        },
+        {
+          "name": "Vercel",
+          "role": "infrastructure"
+        },
+        {
+          "name": "Docker",
+          "role": "infrastructure"
+        },
+        {
+          "name": "CAD + 3D printing",
+          "role": "infrastructure"
+        }
+      ],
+      "stack_reason": "The tech stack was chosen for its scalability, security, and ease of integration with AI-powered image processing and LLM-based diagnostic reports.",
+      "rating": 0.98,
+      "architecture_mermaid": "graph TD\nM[\"Microscope + 3D-printed phone mount\"] -->|capture| W[\"Next.js web app (Vercel)\"]\nW <-->|auth, data| S[\"Supabase: PostgreSQL + Auth (Drizzle ORM)\"]\nW <-->|live cursors + annotations| L[\"Liveblocks + tldraw canvas\"]\nW -->|image| A[\"FastAPI inference service (Hugging Face Spaces, ZeroGPU)\"]\nA -->|detect| Y[\"YOLO models (ONNX / PyTorch, cached)\"]\nA -->|detections| G[\"Gemini: diagnostic report draft\"]\nG --> W\nW -->|offline| SW[\"Service worker + client cache, syncs when online\"]",
+      "results": [
+        {
+          "label": "DisruptorX 2026",
+          "text": "Champion, College Category (₱150,000), from 305+ entries nationwide",
+          "icon": "trophy"
+        },
+        {
+          "label": "Pitch Perfect 2025",
+          "text": "Champion, plus Best Poster, People's Choice and Best Pitcher",
+          "icon": "trophy"
+        },
+        {
+          "label": "DICT Philippine Startup Challenge X",
+          "text": "First Runner-Up and Top 25 People's Choice, Central Visayas, from 158 entries",
+          "icon": "award"
+        },
+        {
+          "label": "Step Up! Madasigon",
+          "text": "Best Pitch Presentation",
+          "icon": "award"
+        }
+      ],
+      "slides": [],
+      "body": "## Story\n\nPixCell started as our **Software Engineering 1** course project at CIT-U in April 2025. The idea came out of a team brainstorm; I was part of it but don't claim it alone. I led the team and the architecture.\n\n**What it does.** A medical technologist mounts a phone on a standard microscope with a 3D-printed mount I designed (I learned CAD in a day to make it), captures sample images, and uploads them to PixCell. YOLO models flag malaria parasites, sickle cells, LE cells and anemia indicators. The team annotates the image together on a live canvas and can switch between the original and the AI overlay. Gemini turns the detection results into a draft diagnostic report through a detailed prompt, and the report exports to PDF. Patients, samples and reports are organized per organization (hospital or lab) with role-based access.\n\n**Offline.** AI analysis needs a connection, but everything else (patients, samples, reports) stays viewable and editable offline and syncs once the device is back online.\n\n**Data.** The organizations in the app are demo data. We sourced the data in collaboration with the Department of Health (DOH).\n\n**My part.** Led the team and the architecture. In the code, my work is most of the Next.js app, the database schema, the December 2025 UI refresh, access control, the reports system, the AI-view toggle, and the 2026 deployment (Hugging Face Spaces with ZeroGPU, Docker, Supabase pooling, Liveblocks fixes, the Next.js upgrade for Vercel). Thomas and Malt wrote most of the FastAPI and YOLO backend. I made roughly half of the ~400 commits.\n\n**Hardest problem (interview story).** When we deployed in August 2026, signed-out users got stuck in an endless reload loop on the login page. The cause: the Liveblocks provider for real-time collaboration wrapped the *entire* app in the root layout, and its auth step looked up the current user with a helper that redirects to login when nobody is signed in. So the login page itself kept redirecting to login. The root loading screen also rendered an auth-protected component, and the middleware tried to redirect already-signed-in users away from login, which made it worse. I fixed it by moving the Liveblocks provider out of the root layout so it only wraps the canvas room where collaboration happens, making the Liveblocks user lookup return `null` instead of redirecting, removing the protected component from the root loading screen, and simplifying the middleware so public pages render without redirects. *(Written from my commits on 27 Aug 2026; the lesson: scope global providers to where they're needed, and never redirect inside an auth check that runs on public pages.)*\n\n**Status.** Live at pixcell-ai.vercel.app (sign-in required); not actively developed since August 2026. The old pixcell.vercel.app address now belongs to an unrelated app."
+    },
+    {
+      "slug": "pundo",
+      "visibility": "public",
+      "status": "active",
+      "tags": [],
+      "links": [
+        {
+          "label": "Repo",
+          "url": "https://github.com/simon-escano/pundo",
+          "kind": "repo",
+          "icon": "github"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/projects/pundo/01.webp",
+          "caption": "Plan, a locked two-week cycle with three dishes a week, portions split between home trays and takeout boxes, and cost per portion",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/projects/pundo/02.webp",
+          "caption": "Grocery list grouped by aisle, with pantry stock subtracted and an estimated total"
+        },
+        {
+          "src": "/vault/images/projects/pundo/03.webp",
+          "caption": "Prep board, every cut across the week's dishes grouped by ingredient and routed to the right bowl"
+        },
+        {
+          "src": "/vault/images/projects/pundo/04.webp",
+          "caption": "Cook view, dishes in stove order with sensory-cue steps and a packing note"
+        },
+        {
+          "src": "/vault/images/projects/pundo/05.webp",
+          "caption": "Recipe library, tinted by protein, with search and Add recipe"
+        },
+        {
+          "src": "/vault/images/projects/pundo/06.webp",
+          "caption": "Plan on a phone, with the floating stage bar"
+        },
+        {
+          "src": "/vault/images/projects/pundo/07.webp",
+          "caption": "Dish details in a bottom sheet on a phone, with lock and re-roll"
+        },
+        {
+          "src": "/vault/images/projects/pundo/08.webp",
+          "caption": "Cook view on a phone"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "Built pundo, an offline-first meal-prep PWA (React 19, Dexie/IndexedDB, Zod) whose planning engine is pure, deterministic TypeScript, with lint rules banning Math.random, Date.now and storage imports in the domain layer.",
+          "tags": [
+            "frontend",
+            "fullstack"
+          ]
+        },
+        {
+          "text": "Wrote a seeded backtracking planner (mulberry32 PRNG, Efraimidis-Spirakis weighted ordering) that fills a two-week menu under protein, sauce and shelf-life constraints, softly avoids last cycle's dishes, and explains why a plan is impossible when it is.",
+          "tags": [
+            "backend",
+            "fullstack"
+          ]
+        },
+        {
+          "text": "Designed offline sync with a transactional outbox and hybrid logical clocks, resolving conflicts as last-writer-wins inside the SQL upsert so concurrent pushes to Cloudflare D1 stay atomic, plus a clock-skew guard that holds changes stamped more than 60 s ahead.",
+          "tags": [
+            "backend",
+            "fullstack"
+          ]
+        },
+        {
+          "text": "Made grocery prices sync safely by storing them as an append-only log of observations and recomputing the exponential moving average with the same fold on the client and the Worker.",
+          "tags": [
+            "backend"
+          ]
+        },
+        {
+          "text": "Deployed the app, sync API (Hono) and D1 database as a single Cloudflare Worker that validates Cloudflare Access JWTs itself (RS256 via Web Crypto, cached keys with rotation) and fails closed when Access isn't configured.",
+          "tags": [
+            "backend",
+            "devops"
+          ]
+        },
+        {
+          "text": "Covered the app with 375 Node unit and property tests, 103 tests in the Workers runtime against real D1 with two simulated clients, and 191 Playwright tests across four viewports plus an offline run against a production build.",
+          "tags": [
+            "fullstack",
+            "devops"
+          ],
+          "metric": "669 automated tests"
+        }
+      ],
+      "title": "pundo",
+      "one_liner": "An offline-first meal-prep PWA that rolls a two-week plan of six dishes, turns it into an aisle-sorted grocery list, one combined chopping board and a stove order, all from deterministic code with no LLM at runtime.",
+      "role": "Solo developer",
+      "period": {
+        "start": "2026-10-04"
+      },
+      "team": "Solo (built with Claude Code)",
+      "key_features": [
+        {
+          "text": "Plan roller that picks three dishes per week for two weeks from a seeded PRNG, under hard rules (max 2 dishes per protein and 1 tomato-based dish a week, week 2 only dishes that keep two weeks, no repeats in a cycle), with per-dish lock and re-roll",
+          "icon": "dices"
+        },
+        {
+          "text": "Portions scaled to real containers (10 per dish = two 4-cavity freezer trays at home + 2 takeout boxes to share), with cost per portion from a price registry",
+          "icon": "calculator"
+        },
+        {
+          "text": "Aisle-sorted grocery list that snaps amounts up to retail pack sizes, subtracts pantry stock (\"use my stock\" vs \"buy full\") and shows an estimated total",
+          "icon": "shopping-cart"
+        },
+        {
+          "text": "Prices learn from receipts with an exponential moving average (alpha 0.4), stored as an append-only log of observations",
+          "icon": "trending-up"
+        },
+        {
+          "text": "Day 1 freezer checklist, then a single mise en place board that groups every cut across the week's three dishes and routes each one to the right bowl",
+          "icon": "list-checks"
+        },
+        {
+          "text": "Cook view ordered by stove priority (braises first), with sensory-cue steps, packing note, an embedded recipe reel, and the screen kept awake",
+          "icon": "flame"
+        },
+        {
+          "text": "Add recipes by pasting JSON (the app copies the schema and a prompt you can give any chatbot); Zod validates it and flags new ingredients for a starting price",
+          "icon": "file-json"
+        },
+        {
+          "text": "Offline-first PWA - data lives on the device in IndexedDB and syncs to the server when online",
+          "icon": "wifi-off"
+        },
+        {
+          "text": "Single Cloudflare Worker serves the app, the sync API and the D1 database, locked behind Cloudflare Access",
+          "icon": "shield"
+        }
+      ],
+      "tech_stack": [
+        {
+          "name": "TypeScript",
+          "role": "primary"
+        },
+        {
+          "name": "React 19 + Vite (PWA)",
+          "role": "primary"
+        },
+        {
+          "name": "Dexie (IndexedDB)",
+          "role": "primary"
+        },
+        {
+          "name": "Cloudflare Workers + Hono",
+          "role": "primary"
+        },
+        {
+          "name": "Cloudflare D1",
+          "role": "supporting"
+        },
+        {
+          "name": "Zod",
+          "role": "supporting"
+        },
+        {
+          "name": "Tailwind CSS 4 + Motion",
+          "role": "supporting"
+        },
+        {
+          "name": "vite-plugin-pwa (Workbox)",
+          "role": "supporting"
+        },
+        {
+          "name": "Cloudflare Access (JWT validation)",
+          "role": "infrastructure"
+        },
+        {
+          "name": "Playwright + Vitest (Workers pool) + fast-check",
+          "role": "infrastructure"
+        }
+      ],
+      "stack_reason": "The app has to work in a market with bad reception and in a kitchen with wet hands, so the data lives on the phone first (IndexedDB) and the server only syncs. One Cloudflare Worker keeps hosting, API and database in one deploy with no server to babysit.",
+      "architecture_mermaid": "graph TD\nU[\"React 19 PWA (Workbox service worker, precached shell)\"] -->|derive| E[\"Pure TS domain engines: roller, scaling, packaging, pricing, mise en place\"]\nU -->|repos| D[(\"Dexie / IndexedDB\")]\nD -->|\"writeTx: entity + outbox row + HLC in one transaction\"| O[\"Outbox\"]\nO -->|\"push / pull (HLC-stamped mutations)\"| W[\"Cloudflare Worker (Hono)\"]\nA[\"Cloudflare Access\"] -->|\"Cf-Access-Jwt-Assertion (RS256)\"| W\nW -->|\"LWW upsert: ON CONFLICT ... WHERE hlc is newer\"| DB[(\"Cloudflare D1\")]\nDB -->|\"change_log (winners only)\"| W\nW -->|static assets| U",
+      "results": [],
+      "slides": [],
+      "body": "## Story\n\n**Why I built it.** I couldn't decide what to cook, I hated deciding every day, and I'm still learning to cook. pundo makes those decisions for me and walks me through the prep. It helps me a lot: I use it every time I cook.\n\npundo is a meal-prep planner built around one specific routine: every two weeks you cook six dishes, three a week, ten portions each. Eight portions go into two 4-cavity silicone freezer trays and two go into takeout boxes to send out. The whole app is sized to those real containers.\n\n**How it works.** You open the Plan screen and roll. It picks three dishes for week 1 and three for week 2 from your recipe library, with a few rules: no more than two dishes with the same protein in a week, at most one tomato-based dish a week, nothing repeated in the cycle, and week 2 only gets dishes whose ingredients keep for two weeks. You can lock a dish you like and re-roll the rest. Once the plan is locked, Grocery gives you an aisle-sorted list rounded up to the pack sizes you can actually buy, minus what's already in the pantry. After shopping you can enter the receipt and the price registry adjusts. Prep has a short Day 1 checklist (bag and freeze week 2 meat, store the hardy produce), then one combined chopping board per week: all the garlic at once, all the onions at once, each cut sent to the right dish's bowl. Cook lists the dishes in stove order (braises first) with steps written as actions and cues, not numbers, and keeps the screen awake.\n\n**No LLM at runtime.** Everything is deterministic code. The roll is a seeded PRNG plus backtracking, so the same seed always gives the same plan. The only place an LLM shows up is adding a recipe: the app copies its JSON schema and a prompt, you paste that into a chatbot (Gemini, in the blueprint) along with a recipe video link, and paste the JSON back. Zod checks it and asks for a starting price for any new ingredient.\n\n**Offline and sync.** It's a PWA, so it installs on the phone and works with no signal at the market. Data lives in IndexedDB. Every write goes through one transaction that saves the change, adds it to an outbox and advances a hybrid logical clock. A single Cloudflare Worker serves the app and a small sync API over D1. The server resolves conflicts as last-writer-wins inside the SQL upsert itself, so two devices pushing at the same moment can't corrupt anything. Prices are the tricky part: you can't merge two averages, so I store every observed price and both sides replay the same moving-average fold. Cloudflare Access sits in front, and the Worker also checks the Access token itself and refuses to run if it isn't configured.\n\n**Things I'd bring up in an interview.**\n- Why last-writer-wins lives in SQL (`ON CONFLICT ... WHERE excluded.hlc > stored.hlc`) and not in Worker code: it stays correct when requests interleave.\n- A clock-skew guard: a device with its clock set far ahead would win every conflict forever, so the server holds those changes instead of writing them.\n- Tests that guard the design, not just the features: one fails if a new storage method isn't proven atomic, one fails if the schema copied from the spec drifts, and a lint test keeps the domain layer free of randomness and I/O.\n- Visual snapshot tests in light and dark mode, and a layout check that every tap target is at least 44 px.\n\n**Timeline.** I wrote a product blueprint first, then built it with Claude Code. The public history is 18 commits from 4 to 6 October 2026, and the first commit already holds the six milestones of the engine. It's deployed as a Cloudflare Worker behind Cloudflare Access."
+    },
+    {
+      "slug": "seizuki",
+      "visibility": "public",
+      "status": "completed",
+      "tags": [],
+      "links": [
+        {
+          "label": "Repo",
+          "url": "https://github.com/simon-escano/Seizuki",
+          "kind": "repo",
+          "icon": "github"
+        },
+        {
+          "label": "Live",
+          "url": "https://simon-escano.github.io/Seizuki/",
+          "kind": "live",
+          "icon": "external-link"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/projects/seizuki/01.webp",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/projects/seizuki/02.webp"
+        },
+        {
+          "src": "/vault/images/projects/seizuki/03.webp"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "Built the launch frontend for Seizuki, a 3,333-piece PFP NFT collection on the SEI Network, using JavaScript and Web3.js.",
+          "tags": [
+            "frontend"
+          ]
+        }
+      ],
+      "title": "Seizuki",
+      "one_liner": "A high-fidelity Web3 frontend for an exclusive 3,333 PFP NFT collection on the SEI Network, blending modern streetwear-inspired art with rapid, scalable blockchain utility.",
+      "role": "Frontend Architect & UI/UX Designer",
+      "period": {
+        "start": "2024-03",
+        "end": "2024-03"
+      },
+      "problem": "Developers struggle to create visually appealing and user-friendly Web3 applications, making it hard to showcase their NFT collections and connect with their audience.",
+      "goal": "To create a high-fidelity Web3 frontend that showcases the exclusive 3,333 PFP NFT collection on the SEI Network, while providing a seamless user experience.",
+      "key_features": [
+        {
+          "text": "High-performance Web3 simulations with mock transactions",
+          "icon": "zap"
+        },
+        {
+          "text": "Modular and reusable codebase with a focus on maintainability",
+          "icon": "layers"
+        },
+        {
+          "text": "Secure and reliable wallet connection with state synchronization",
+          "icon": "shield"
+        }
+      ],
+      "tech_stack": [
+        {
+          "name": "JavaScript",
+          "role": "primary"
+        },
+        {
+          "name": "HTML/CSS",
+          "role": "primary"
+        },
+        {
+          "name": "Web3.js",
+          "role": "supporting"
+        },
+        {
+          "name": "localStorage",
+          "role": "supporting"
+        },
+        {
+          "name": "Apache",
+          "role": "infrastructure"
+        }
+      ],
+      "stack_reason": "The chosen technologies provide a solid foundation for building a high-performance Web3 frontend, with a focus on reusability and maintainability.",
+      "rating": 0.15,
+      "architecture_mermaid": "graph TD\nA[\"Frontend\"]\nB[\"Wallet Connection\"]\nC[\"Interactive Minting Engine\"]\nD[\"Simulated Web3 Transaction\"]\nE[\"State Synchronization\"]\nA-->B\nB-->C\nC-->D\nD-->E",
+      "results": [
+        {
+          "label": "Performance",
+          "text": "Optimized Web3 simulations with mock transactions",
+          "icon": "zap"
+        },
+        {
+          "label": "Scale",
+          "text": "Modular and reusable codebase with a focus on maintainability",
+          "icon": "layers"
+        },
+        {
+          "label": "Utility",
+          "text": "Secure and reliable wallet connection with state synchronization",
+          "icon": "shield"
+        }
+      ],
+      "slides": [],
+      "body": "## Story\n\nBuilt in March 2024 (from the repo history)."
+    },
+    {
+      "slug": "sprout",
+      "visibility": "public",
+      "status": "completed",
+      "tags": [],
+      "links": [
+        {
+          "label": "Repo",
+          "url": "https://github.com/Wetooa/sprout",
+          "kind": "repo",
+          "icon": "github"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/projects/sprout/01.webp",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/projects/sprout/02.webp"
+        },
+        {
+          "src": "/vault/images/projects/sprout/03.webp"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "Designed the UI in Figma and architected the Next.js frontend for Sprout, a team course project that uses remote sensing (Google Earth Engine, NDVI forecasting) to give farmers actionable insights, and integrated it with the ASP.NET backend.",
+          "tags": [
+            "frontend",
+            "fullstack"
+          ]
+        }
+      ],
+      "title": "Sprout",
+      "one_liner": "A Next.js frontend and ASP.NET backend application that leverages remote sensing technology to provide actionable insights to agricultural stakeholders, addressing key challenges in the agricultural sector.",
+      "role": "UI/UX Designer & Frontend Architect",
+      "period": {
+        "start": "2024-11",
+        "end": "2024-12"
+      },
+      "team": "4+ (Adrian Sajulga, Kaye Aizerner Evangelista, Ranz Lumayno, Simon Escaño)",
+      "problem": "Agricultural stakeholders struggle to access accurate and timely data on crop health, soil conditions, and weather patterns, making it challenging to make informed decisions about resource allocation, crop management, and climate adaptation strategies.",
+      "goal": "To provide a scalable and maintainable system that leverages remote sensing technology to deliver actionable insights to agricultural stakeholders, enabling data-driven decision-making and improving crop yields, resource allocation, and climate resilience.",
+      "key_features": [
+        {
+          "text": "NDVI forecasting for crop health and productivity analysis",
+          "icon": "zap"
+        },
+        {
+          "text": "Crop mapping and yield prediction for resource allocation and climate adaptation strategies",
+          "icon": "layers"
+        },
+        {
+          "text": "Drought monitoring and flood mapping for early warning systems and disaster preparedness",
+          "icon": "shield"
+        }
+      ],
+      "tech_stack": [
+        {
+          "name": "Next.js",
+          "role": "primary"
+        },
+        {
+          "name": "ASP.NET",
+          "role": "primary"
+        },
+        {
+          "name": "Tailwind CSS",
+          "role": "supporting"
+        },
+        {
+          "name": "Google Earth Engine",
+          "role": "supporting"
+        },
+        {
+          "name": "Google Cloud Platform",
+          "role": "infrastructure"
+        },
+        {
+          "name": "Microsoft Azure",
+          "role": "infrastructure"
+        }
+      ],
+      "stack_reason": "The chosen tech stack is designed to provide a scalable and maintainable system that leverages remote sensing technology to deliver actionable insights to agricultural stakeholders. Next.js and ASP.NET provide a robust and flexible frontend and backend architecture, respectively, while Tailwind CSS and Google Earth Engine enable data-driven decision-making and climate adaptation strategies.",
+      "rating": 0.67,
+      "architecture_mermaid": "graph TD\nA[\"Frontend\"]\nB[\"Backend\"]\nC[\"Google Earth Engine\"]\nD[\"Database\"]\nE[\"API\"]\nF[\"UI/UX\"]\nA-->B\nB-->C\nC-->D\nD-->E\nE-->F",
+      "results": [
+        {
+          "label": "Performance",
+          "text": "Optimizes data-driven decision-making for agricultural stakeholders",
+          "icon": "zap"
+        },
+        {
+          "label": "Scale",
+          "text": "Maintains scalability and maintainability for large-scale agricultural operations",
+          "icon": "layers"
+        },
+        {
+          "label": "Utility",
+          "text": "Guarantees data accuracy and reliability for climate adaptation strategies",
+          "icon": "shield"
+        }
+      ],
+      "slides": [],
+      "body": "## Story\n\nA team project, also called \"All Is Grow\" in its repo, built November–December 2024. My commits in the repo are from 15–16 December 2024.\n\nIt was a course project. My part: I designed the UI in Figma, architected the frontend, and integrated parts of the frontend with the backend. Most commits in the repo are from teammates; my design work happened in Figma, outside the repo."
+    },
+    {
+      "slug": "stemiflow",
+      "visibility": "public",
+      "status": "completed",
+      "tags": [],
+      "links": [
+        {
+          "label": "UI mockups repo",
+          "url": "https://github.com/simon-escano/stemiflow-ui",
+          "kind": "design"
+        },
+        {
+          "label": "Manila Bulletin: \"Filipino ideas meet Swiss industry\"",
+          "url": "https://mb.com.ph/2026/06/06/filipino-ideas-meet-swiss-industry",
+          "kind": "article"
+        },
+        {
+          "label": "Live demo",
+          "url": "https://stemiflow.vercel.app",
+          "kind": "live",
+          "icon": "external-link"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/projects/stemiflow/01.webp",
+          "caption": "Home: a \"Get help now\" entry point for someone at the scene",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/projects/stemiflow/02.webp",
+          "caption": "Get help form: quick yes-or-no checks (conscious, breathing, chest pain) plus the person's location"
+        },
+        {
+          "src": "/vault/images/projects/stemiflow/03.webp",
+          "caption": "Request tracking on the map while the app finds a verified responder"
+        },
+        {
+          "src": "/vault/images/projects/stemiflow/04.webp",
+          "caption": "Responder standby view with the pickup point and nearby hospitals on the map"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "Built the frontend of STEMIFlow, a prehospital heart-attack triage and referral platform that won First Place in Life Sciences & Digital Health at the Swiss Innovation Prize Competition 2026 (₱100,000, 140+ applications).",
+          "tags": [
+            "frontend",
+            "fullstack"
+          ]
+        },
+        {
+          "text": "Developed the referral dashboard, a multi-step referral wizard with auto-routing to the top-ranked PCI hospital, and role-based views for reporters, responders and hospitals in Next.js 16 and React 19.",
+          "tags": [
+            "frontend"
+          ]
+        },
+        {
+          "text": "Integrated the frontend with the Supabase backend and the rule-based triage engine that ranks hospitals by PCI capability, cath lab readiness, ICU availability and ETA.",
+          "tags": [
+            "fullstack",
+            "backend"
+          ]
+        },
+        {
+          "text": "Built interactive Leaflet maps for hospitals, emergency responders and patient pickup points to track referrals and responder status.",
+          "tags": [
+            "frontend"
+          ]
+        },
+        {
+          "text": "Shipped the working demo in under two weeks for the competition finals.",
+          "tags": [
+            "fullstack"
+          ]
+        }
+      ],
+      "title": "STEMIFlow",
+      "one_liner": "A prehospital STEMI (heart attack) triage and referral platform for the Philippines that ranks receiving hospitals by PCI capability, cath lab readiness, ICU and ETA, alerts the hospital ahead of arrival, and bridges the first minutes with verified emergency responders.",
+      "role": "Frontend Developer & Integration",
+      "period": {
+        "start": "2026-05",
+        "end": "2026-05"
+      },
+      "team": "3 (Thomas Manulat, Malt John Solon, Simon Escaño)",
+      "problem": "STEMI is time-critical, and in many Philippine settings prehospital contacts are fragmented, it's unclear which hospital can offer PCI, a cath lab or ICU, handoffs between field teams and the receiving hospital are weak, and nobody shares one view of the patient in transit.",
+      "goal": "One platform that supports (not replaces) clinicians and dispatchers from first contact to hospital activation.",
+      "key_features": [
+        {
+          "text": "STEMI referral dashboard with incoming and outgoing referrals, pending-accept cards, status badges and elapsed timers",
+          "icon": "layout-dashboard"
+        },
+        {
+          "text": "Multi-step referral wizard (case intake, analysis, hospital choice, confirm route) with optional auto-route to the top-ranked PCI hospital",
+          "icon": "route"
+        },
+        {
+          "text": "Rule-based triage and routing that scores STEMI probability, deterioration risk and each hospital's fit from its capabilities and ETA",
+          "icon": "activity"
+        },
+        {
+          "text": "Verified-responder bridge — someone at the scene requests help, a nearby verified responder accepts and transports, the hospital sees it coming",
+          "icon": "ambulance"
+        },
+        {
+          "text": "Interactive Leaflet maps of hospitals, responders and patient pickup points",
+          "icon": "map"
+        },
+        {
+          "text": "Role-based views for reporters, responders, hospitals and referral operators, with a timestamped audit trail",
+          "icon": "users"
+        }
+      ],
+      "tech_stack": [
+        {
+          "name": "Next.js 16 (App Router)",
+          "role": "primary"
+        },
+        {
+          "name": "React 19",
+          "role": "primary"
+        },
+        {
+          "name": "TypeScript",
+          "role": "primary"
+        },
+        {
+          "name": "Tailwind CSS 4 + shadcn/ui",
+          "role": "supporting"
+        },
+        {
+          "name": "Leaflet (react-leaflet)",
+          "role": "supporting"
+        },
+        {
+          "name": "Supabase (PostgreSQL)",
+          "role": "infrastructure"
+        }
+      ],
+      "rating": 0.91,
+      "architecture_mermaid": "graph TD\n  A[\"Patient Intake & Dispatch\"]\n  B[\"Field Responder Unit\"]\n  C[\"ECG Quality & Triage Engine\"]\n  D[\"Hospital Ranking & ETA Calculator\"]\n  E[\"Receiving Hospital Dashboard\"]\n  F[\"Cath Lab Activation & Audit Trail\"]\n  A-->B\n  B-->C\n  C-->D\n  D-->E\n  E-->F",
+      "results": [
+        {
+          "label": "Swiss Innovation Prize 2026",
+          "text": "First Place, Life Sciences & Digital Health Cluster (₱100,000), from 140+ applications",
+          "icon": "trophy"
+        }
+      ],
+      "slides": [],
+      "body": "## Story\n\nSTEMIFlow is a **finalist pitch prototype** our team of three built for the Swiss Innovation Prize Competition 2026, and it won First Place in the Life Sciences & Digital Health cluster on 21 May 2026.\n\n**What it does.** Two pathways in one app:\n1. **STEMI referral:** a field user (rural health unit, EMS) logs a suspected heart-attack case, the app scores STEMI probability and deterioration risk, ranks receiving hospitals by what they can actually do (PCI, cath lab, ICU) and how far away they are, alerts the chosen hospital, and keeps a timestamped audit trail through acceptance.\n2. **Responder bridge:** someone at the scene requests verified help while calling official emergency numbers, a verified responder accepts and transports, and the receiving hospital sees them coming.\n\nIt runs on synthetic data and anonymized hospital and responder directories. It is clinical decision support only — not a diagnostic device; final decisions stay with clinicians.\n\n**My part.** I built the frontend and integrated it with the backend. I also helped brainstorm the backend concepts (the triage and routing logic), but I didn't implement them. In the repo, I made most of the commits (May 19–21, 2026): the referral workflow and dashboard, the referral detail view, the Leaflet maps, the emergency responder directory, role-specific navigation, and the data seeding.\n\n**Timeline.** First commit 10 May 2026, demo finished 21 May 2026 (awarding day)."
+    },
+    {
+      "slug": "teknotes",
+      "visibility": "public",
+      "status": "completed",
+      "tags": [],
+      "links": [
+        {
+          "label": "Repo",
+          "url": "https://github.com/Wetooa/TekNotes",
+          "kind": "repo",
+          "icon": "github"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/projects/teknotes/01.webp",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/projects/teknotes/02.webp"
+        },
+        {
+          "src": "/vault/images/projects/teknotes/03.webp"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "Co-built TekNotes, a community note-sharing platform in Django with real-time chat over WebSockets and Redis, making about half of the team's ~300 commits.",
+          "tags": [
+            "fullstack",
+            "backend"
+          ]
+        }
+      ],
+      "title": "TekNotes",
+      "one_liner": "A community-driven note-taking app built with Django, leveraging WebSockets for real-time chat and Redis for efficient data storage.",
+      "role": "Full-Stack Developer & QA Engineer",
+      "period": {
+        "start": "2024-09",
+        "end": "2024-12"
+      },
+      "team": "3 (Simon Escaño, Adrian Sajulga and one more contributor)",
+      "problem": "Developers and students struggle to find and share relevant notes and study materials, leading to wasted time and decreased productivity.",
+      "goal": "Create a platform that enables seamless note sharing, collaboration, and discovery, enhancing the learning experience and productivity of developers and students.",
+      "key_features": [
+        {
+          "text": "Real-time chat and notifications",
+          "icon": "zap"
+        },
+        {
+          "text": "Efficient data storage with Redis",
+          "icon": "layers"
+        },
+        {
+          "text": "Secure OAuth login with django-allauth",
+          "icon": "shield"
+        }
+      ],
+      "tech_stack": [
+        {
+          "name": "Django",
+          "role": "primary"
+        },
+        {
+          "name": "PostgreSQL",
+          "role": "primary"
+        },
+        {
+          "name": "Redis",
+          "role": "supporting"
+        },
+        {
+          "name": "Tailwind CSS",
+          "role": "supporting"
+        },
+        {
+          "name": "CKEditor 5",
+          "role": "infrastructure"
+        },
+        {
+          "name": "django-allauth",
+          "role": "infrastructure"
+        }
+      ],
+      "stack_reason": "The tech stack was chosen for its ability to handle high traffic, provide efficient data storage, and enable seamless user experience.",
+      "rating": 0.72,
+      "architecture_mermaid": "graph TD\n  A[User] -->|Note Sharing| B[Note Storage]\n  B -->|Data Retrieval| C[Database]\n  C -->|Data Processing| D[Backend]\n  D -->|Data Rendering| E[Frontend]\n  E -->|User Interface| A",
+      "results": [
+        {
+          "label": "Performance",
+          "text": "Optimizes note sharing and collaboration with real-time chat and efficient data storage",
+          "icon": "zap"
+        },
+        {
+          "label": "Scale",
+          "text": "Handles high traffic and provides a seamless user experience",
+          "icon": "layers"
+        },
+        {
+          "label": "Utility",
+          "text": "Guarantees secure OAuth login with django-allauth",
+          "icon": "shield"
+        }
+      ],
+      "slides": [],
+      "body": "## Story\n\nA team project; I made about half of its ~300 commits, mostly between October and December 2024 (from the repo history)."
+    },
+    {
+      "slug": "trellis",
+      "visibility": "public",
+      "status": "completed",
+      "tags": [],
+      "links": [
+        {
+          "label": "Repo",
+          "url": "https://github.com/simon-escano/trellis",
+          "kind": "repo",
+          "icon": "github"
+        },
+        {
+          "label": "Live app",
+          "url": "https://trellis-dev.vercel.app",
+          "kind": "live",
+          "icon": "external-link"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/projects/trellis/01.webp",
+          "caption": "Welcome screen and document library: paste text or upload a PDF to map it",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/projects/trellis/02.webp",
+          "caption": "Concept map of a document, with the plain-language summary beside it"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "Built Trellis, a document-intelligence platform that turns dense documents into interactive concept maps, with a Rust (Axum) GraphQL API, a PostgreSQL 16 store and an Angular 18 client.",
+          "tags": [
+            "backend",
+            "fullstack"
+          ]
+        },
+        {
+          "text": "Implemented a Postgres-backed job queue (FOR UPDATE SKIP LOCKED) feeding a TypeScript AI extraction worker that writes entities and relationships to the graph in a single rolled-back-on-failure transaction.",
+          "tags": [
+            "backend",
+            "ai"
+          ]
+        },
+        {
+          "text": "Batched GraphQL resolvers with DataLoader (async-graphql) over a PostgreSQL schema with cascading deletes and GIN indexes.",
+          "tags": [
+            "backend"
+          ]
+        },
+        {
+          "text": "Designed the AI pipeline to run at zero cost by default with deterministic offline extractors, switching to OpenAI or Groq when an API key is provided.",
+          "tags": [
+            "ai",
+            "backend"
+          ]
+        }
+      ],
+      "title": "Trellis",
+      "one_liner": "An interactive concept-mapping and document intelligence platform that turns dense documents (articles, study materials, research papers, technical RFCs) into force-directed concept maps and plain-language executive summaries.",
+      "role": "Solo developer",
+      "period": {
+        "start": "2026-08",
+        "end": "2026-08"
+      },
+      "team": "Solo (built with Claude Code)",
+      "problem": "Readers, researchers, and engineers face severe cognitive fatigue when navigating dense, unstructured documents—such as research papers, system RFCs, and academic articles—due to the absence of clear visual concept hierarchies and relationship maps.",
+      "goal": "To engineer an end-to-end document intelligence platform that autonomously transforms unstructured prose into interactive, force-directed concept graphs and executive summaries using an asynchronous AI extraction worker, a high-throughput Rust GraphQL gateway, and an Angular 18 reactive canvas.",
+      "key_features": [
+        {
+          "text": "Force-directed concept map with typed nodes (concept, system, service, data model, infrastructure, security policy) and labelled relationships, with live physics, zoom, pan and fit",
+          "icon": "share-2"
+        },
+        {
+          "text": "Executive summary and a concept inspector with confidence scores, metadata and connected relationships",
+          "icon": "file-text"
+        },
+        {
+          "text": "Background extraction pipeline — documents are queued, picked up by a worker and written to the graph in a single transaction",
+          "icon": "workflow"
+        },
+        {
+          "text": "Zero-cost by default — deterministic extractors work fully offline with no API key; plugs into OpenAI or Groq when a key is provided",
+          "icon": "zap"
+        }
+      ],
+      "tech_stack": [
+        {
+          "name": "Rust (Axum 0.8, Tokio)",
+          "role": "primary"
+        },
+        {
+          "name": "GraphQL (async-graphql 7, DataLoader)",
+          "role": "primary"
+        },
+        {
+          "name": "PostgreSQL 16 (SQLx, GIN indexes)",
+          "role": "primary"
+        },
+        {
+          "name": "Angular 18 (signals, standalone components)",
+          "role": "primary"
+        },
+        {
+          "name": "Apollo Client",
+          "role": "supporting"
+        },
+        {
+          "name": "TypeScript worker (Vercel AI SDK)",
+          "role": "supporting"
+        },
+        {
+          "name": "vis-network (ForceAtlas2)",
+          "role": "supporting"
+        },
+        {
+          "name": "Docker Compose",
+          "role": "infrastructure"
+        }
+      ],
+      "stack_reason": "The Rust Axum and async-graphql gateway paired with SQLx delivers memory-safe, ultra-low-latency GraphQL query execution with batch DataLoader resolution, while an asynchronous TypeScript worker offloads LLM graph extraction with zero API cost fallbacks, and Angular 18 with vis-network renders fluid, physics-driven Obsidian dark canvas visualizations.",
+      "rating": 0.95,
+      "architecture_mermaid": "graph TD\nW[\"Angular 18 web client (Apollo)\"] -->|GraphQL| S[\"Rust Axum + async-graphql (DataLoader batching)\"]\nS -->|SQLx pool| P[(\"PostgreSQL 16\")]\nQ[\"TypeScript AI worker\"] -->|polls queued documents: FOR UPDATE SKIP LOCKED| P\nQ -->|extract entities + relations| L[\"LLM (OpenAI / Groq) or offline extractors\"]\nQ -->|transactional graph write| P",
+      "results": [],
+      "slides": [],
+      "body": "## Story\n\nTrellis takes a document and builds a visual map of its ideas: what the main concepts are, how they relate (`BLOCKS`, `POWERS`, `TRIGGERS`…), and a plain-language summary for non-technical readers.\n\nThe backend is Rust (Axum + async-graphql) over PostgreSQL 16. Ingested documents are queued in Postgres; a separate TypeScript worker claims them with `FOR UPDATE SKIP LOCKED`, extracts entities and relationships (offline extractors by default, or OpenAI/Groq with a key), and writes the graph in one transaction. The Angular 18 client renders it as a force-directed canvas with vis-network.\n\nSolo project, built with Claude Code in August 2026 (the repo history is a single day, 31 Aug 2026).\n\nLive at trellis-dev.vercel.app."
+    }
+  ],
+  "experience": [
+    {
+      "slug": "2025-amcs-group",
+      "visibility": "public",
+      "tags": [],
+      "links": [],
+      "images": [],
+      "highlights": [
+        {
+          "text": "Engineered a C# (Avalonia) and PowerShell desktop app to automate Power BI workflows, reducing manual errors.",
+          "tags": []
+        },
+        {
+          "text": "Transformed raw client data into interactive Power BI dashboards, delivering actionable business insights.",
+          "tags": []
+        }
+      ],
+      "company": "AMCS Group Inc.",
+      "role": "Data Analyst Intern",
+      "employment_type": "internship",
+      "location": "Cebu City, Philippines",
+      "period": {
+        "start": "2025-06",
+        "end": "2025-08"
+      },
+      "summary": "Official title Data Analyst Intern; in practice the work was software engineering (systems and automation) — C# MVVM enterprise automation and schema validation, including AutoPBI, a desktop app automating Power BI workflows.",
+      "projects": [
+        "autopbi"
+      ],
+      "body": ""
+    },
+    {
+      "slug": "2026-yaay-travel",
+      "visibility": "public",
+      "tags": [
+        "backend",
+        "ai"
+      ],
+      "links": [
+        {
+          "label": "Yaay",
+          "url": "https://yaaytravel.com",
+          "kind": "live"
+        }
+      ],
+      "images": [],
+      "highlights": [
+        {
+          "text": "Led the expansion of Yaay's AI save pipeline to five new platforms (Facebook, Threads, YouTube, Douyin, Google Maps links), covering the majority of previously unsupported saves, with primary and fallback scrapers, cost tracking and an SSRF-safe fetch layer.",
+          "tags": [
+            "backend",
+            "ai"
+          ]
+        },
+        {
+          "text": "Designed and shipped AI taste profiles end to end for tens of thousands of users — data pipeline, an LLM writer chosen by evaluation, statistical sliders and 40 taste types, a GraphQL API, 10 languages, and privacy by design.",
+          "tags": [
+            "ai",
+            "backend",
+            "data"
+          ]
+        },
+        {
+          "text": "Cut a production backfill from hours to under a minute and a hot query from seconds to sub-millisecond by redesigning them around a paced queue and an index.",
+          "tags": [
+            "backend",
+            "data"
+          ]
+        },
+        {
+          "text": "Building the company's AI travel agent and agentic booking — latency measurement and fixes, plan pages, booking evals on hosted browsers, and a guard that stops the agent claiming payments that didn't happen.",
+          "tags": [
+            "ai",
+            "backend"
+          ]
+        },
+        {
+          "text": "Hardened security and privacy across the stack without being asked — an SSRF guard on every server-side fetch, API keys removed from error telemetry, a privacy mode for LLM calls and account-deletion fixes.",
+          "tags": [
+            "backend",
+            "devops"
+          ]
+        },
+        {
+          "text": "Merged 100+ pull requests into the production monorepo in the first three months, leading two projects end to end.",
+          "tags": [
+            "backend",
+            "leadership"
+          ]
+        }
+      ],
+      "company": "Yaay Travel (via Uni Software Group LLC)",
+      "role": "Software Engineer (Backend & AI)",
+      "employment_type": "contract",
+      "work_setup": "remote",
+      "location": "Copenhagen, Denmark (remote from Cebu City, Philippines)",
+      "period": {
+        "start": "2026-09-14",
+        "end": "present"
+      },
+      "summary": "Backend and AI engineer at Yaay, a Copenhagen travel startup that turns saved travel and food videos into places on a personal map and runs an AI travel agent people text on Instagram, iMessage and in the app. One of two engineers on the backend and AI side, working directly with the co-founder and CTO.",
+      "projects": [],
+      "body": "## Story\n\nYaay is my first full-time engineering role, which I started on 14 September 2026, three and a half months after graduating. Yaay is a Copenhagen travel startup: people save travel and food videos and links from Instagram, TikTok, YouTube and more, an AI pipeline watches each video, finds the places in it and puts them on the person's map. It now also runs an AI travel agent people text on Instagram DMs, iMessage and in the app; it answers questions, makes plans and small plan pages, and is starting to book things.\n\nI work remotely from Cebu on Danish hours, directly with the co-founder and CTO, as one of the two engineers on the backend and AI side of a small team.\n\n**What I've worked on**\n- **AI: Expand platform support (lead).** Added Facebook, Threads, YouTube, Douyin and Google Maps links to the save pipeline, after live tests of scraping providers and their costs. Along the way I found saves that had never worked (YouTube saves never finishing, Facebook short links), a paid fallback API that had silently changed and was failing while still billing, and cleaned up the project's whole backlog.\n- **AI: Taste Profiles (lead).** A private profile of each person's taste, built from the places they save, love and visit, used by the agent and shown in the app: an AI-written profile chosen by evaluation, statistical sliders, 40 taste types, 10 languages, a GraphQL API and a monthly recap. Built privacy in from the start (the profile describes behaviour, never identity) and rolled it out to everyone in measured steps, under budget.\n- **Security and privacy across the stack.** SSRF protection on every server-side fetch, API keys kept out of error telemetry, a privacy mode for LLM calls, account-deletion fixes, and an audit of where Google-derived data goes.\n- **Gmail and Calendar integrations,** taken over from the CTO.\n- **The AI agent and agentic booking (main work since December).** Measured latency before fixing it, fixed plan-page bugs, ran booking evals on hosted browsers, and fixed a case where the agent could claim a payment that never happened.\n\n**Stack:** TypeScript, Rust (GraphQL), PostgreSQL, AWS Lambda and SQS, Azure OpenAI and Gemini, Cloudflare Workers.\n\n**How I work:** investigate with real data before building, cost every paid run first, write decisions down, and use AI coding agents (Claude Code, Codex) with a written rulebook and review rehearsals before every PR."
+    }
+  ],
+  "education": [
+    {
+      "slug": "2022-cit-u",
+      "visibility": "public",
+      "tags": [],
+      "links": [],
+      "images": [],
+      "highlights": [],
+      "degree": "Bachelor of Science in Computer Science",
+      "school": "Cebu Institute of Technology - University",
+      "period": {
+        "start": "2022-08-23",
+        "end": "2026-05-29"
+      },
+      "honors": "Cum Laude",
+      "gwa": "4.59 / 5.0",
+      "description": "Graduated Cum Laude with a 4.59 / 5.0 GWA",
+      "body": ""
+    }
+  ],
+  "achievements": [
+    {
+      "slug": "2024-huawei-ict-competition",
+      "visibility": "public",
+      "tags": [],
+      "links": [
+        {
+          "label": "Facebook post",
+          "url": "https://www.facebook.com/share/1NE1gad1Vj/",
+          "kind": "announcement"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/achievements/2024-huawei-ict-competition/01.webp",
+          "caption": "Virtual awarding screen: First Prize, Innovation Track, Cebu Institute of Technology – University",
+          "cover": true
+        }
+      ],
+      "highlights": [],
+      "title": "First Prize, 9th Huawei ICT Competition 2024–2025 Philippines | Innovation Track",
+      "placement": "First Prize",
+      "event": "9th Huawei ICT Competition 2024–2025 Philippines",
+      "track": "Innovation Track",
+      "organizer": "Huawei",
+      "location": "Taguig",
+      "virtual": true,
+      "date": "2024-12-11",
+      "description": "Core systems developer for national-winning team behind AGIILA, engineering photogrammetry image-stitching pipelines and edge-to-ground data streaming.",
+      "team": [
+        "Malt John Solon",
+        "Kaye Aizerner Evangelista",
+        "Simon Escaño"
+      ],
+      "mentors": [
+        "Jay Vince Serato"
+      ],
+      "verifiable": false,
+      "project": "agiila",
+      "featured": 9,
+      "body": ""
+    },
+    {
+      "slug": "2025-dict-philippine-startup-challenge",
+      "visibility": "public",
+      "tags": [],
+      "links": [
+        {
+          "label": "Silliman University news (lists Team Simon Says as first runner-up)",
+          "url": "https://su.edu.ph/sus-merge-conflict-breaks-into-psc-x-top-5-with-ai-safety-pitch/",
+          "kind": "article"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/achievements/2025-dict-philippine-startup-challenge/02.webp",
+          "caption": "CIT-U College of Computer Studies announcement: 1st Runner-Up, Team Simon Says (PixCell), 22 November 2025",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/achievements/2025-dict-philippine-startup-challenge/01.webp",
+          "caption": "Top 25 People's Choice Award card, Team Simon Says (Cebu, Bohol, and Negros Oriental)"
+        }
+      ],
+      "highlights": [],
+      "title": "First Runner-Up & Top 25 People's Choice Award, 10th DICT Philippine Startup Challenge | Central Visayas",
+      "placement": "First Runner-Up & Top 25 People's Choice Award",
+      "event": "10th DICT Philippine Startup Challenge",
+      "track": "Central Visayas (Region 7)",
+      "organizer": "DICT (Department of Information and Communications Technology)",
+      "location": "Mezzo Hotel, Cebu City",
+      "date": "2025-11-22",
+      "description": "Placed 1st runner-up among 158 entries for PixCell, engineering hardware-software integration to transform optical microscopes into real-time streaming systems.",
+      "team_name": "Simon Says",
+      "team": [],
+      "mentors": [],
+      "entries": "158 entries from Cebu, Bohol and Negros Oriental; Top 25 advanced to the regional pitching",
+      "verifiable": false,
+      "project": "pixcell",
+      "featured": 8,
+      "body": ""
+    },
+    {
+      "slug": "2025-step-up-madasigon",
+      "visibility": "public",
+      "tags": [],
+      "links": [
+        {
+          "label": "Facebook post",
+          "url": "https://www.facebook.com/share/1CY7JHPHua/",
+          "kind": "announcement"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/achievements/2025-step-up-madasigon/01.webp",
+          "caption": "Team with the Best Pitch Presentation award",
+          "cover": true
+        }
+      ],
+      "highlights": [],
+      "title": "Best Pitch Presentation, Step Up! Madasigon",
+      "placement": "Best Pitch Presentation",
+      "event": "Step Up! Madasigon",
+      "organizer": "DASIG (Development and Acceleration Support for Innovation Growth)",
+      "location": "Cebu City",
+      "date": "2025-12-13",
+      "team": [],
+      "mentors": [],
+      "verifiable": false,
+      "project": "pixcell",
+      "body": ""
+    },
+    {
+      "slug": "2025-wildcat-pitch-perfect",
+      "visibility": "public",
+      "tags": [],
+      "links": [
+        {
+          "label": "Facebook post",
+          "url": "https://www.facebook.com/share/1QnRmshUoz/",
+          "kind": "announcement"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/achievements/2025-wildcat-pitch-perfect/01.webp",
+          "caption": "Team PixCell on stage with the trophy, check and poster",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/achievements/2025-wildcat-pitch-perfect/02.webp",
+          "caption": "Official results card: PixCell, Champion, Best Poster, People's Choice and Best Pitcher"
+        },
+        {
+          "src": "/vault/images/achievements/2025-wildcat-pitch-perfect/03.webp",
+          "caption": "Team PixCell with the champion trophy, ₱10,000 check and project poster"
+        }
+      ],
+      "highlights": [],
+      "title": "Champion, Best Poster, People's Choice & Best Pitcher, Wildcat Innovation Labs Pitch Perfect 2025",
+      "placement": "Champion, Best Poster Award, People's Choice Award & Best Pitcher",
+      "event": "Wildcat Innovation Labs Pitch Perfect 2025",
+      "organizer": "Wildcat Innovation Labs",
+      "location": "CIT-U LRAC, Cebu City",
+      "date": "2025-11-29",
+      "description": "Won 1st place among 300+ competitors for PixCell, engineering the web platform, asynchronous APIs, and dataset routing for high-throughput digital microscopy.",
+      "team": [],
+      "mentors": [],
+      "prize": "₱10,000 (Champion) + ₱2,000 each for Best Poster, People's Choice and Best Pitcher",
+      "verifiable": false,
+      "project": "pixcell",
+      "featured": 7,
+      "body": ""
+    },
+    {
+      "slug": "2026-ai-ready-asean-youth-challenge",
+      "visibility": "public",
+      "tags": [],
+      "links": [
+        {
+          "label": "Facebook post",
+          "url": "https://www.facebook.com/share/p/19mbJJ5wTe/",
+          "kind": "announcement"
+        },
+        {
+          "label": "AngelHack event page",
+          "url": "https://angelhack.com/event/ai-ready-asean-youth-challenge-2026/",
+          "kind": "other"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/achievements/2026-ai-ready-asean-youth-challenge/01.webp",
+          "caption": "KaagapAI by Team Simon Says: competition entry card",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/achievements/2026-ai-ready-asean-youth-challenge/02.webp",
+          "caption": "CIT-U College of Computer Studies announcement of the People's Choice Award (25 April 2026)"
+        }
+      ],
+      "highlights": [],
+      "title": "National Finalist & People’s Choice Award, AI Ready ASEAN Youth Challenge 2026 | APAC",
+      "placement": "National Finalist & People's Choice Award",
+      "event": "AI Ready ASEAN Youth Challenge 2026",
+      "track": "APAC",
+      "organizer": "AI Singapore, with the ASEAN Foundation, Google.org and the Infocomm Media Development Authority (IMDA); delivered by AngelHack; part of ATxSummit",
+      "location": "Singapore / ASEAN",
+      "virtual": true,
+      "date": "2026-04-25",
+      "description": "Architected KaagapAI, an offline-first rural health platform with algorithmic triage matrices, inventory forecasting, and trilingual referral automation.",
+      "team_name": "Simon Says",
+      "team": [
+        "Simon Escaño",
+        "Thomas Manulat",
+        "Malt Solon"
+      ],
+      "mentors": [
+        "Dr. William Tiu"
+      ],
+      "entries": "2,600+ participants and 600+ submissions across 11 ASEAN countries",
+      "verifiable": false,
+      "project": "kaagapai",
+      "featured": 4,
+      "body": ""
+    },
+    {
+      "slug": "2026-disruptorx",
+      "visibility": "public",
+      "tags": [],
+      "links": [
+        {
+          "label": "Facebook post",
+          "url": "https://www.facebook.com/share/p/1C3RAPkgkB/",
+          "kind": "announcement"
+        },
+        {
+          "label": "Daily Guardian event coverage (venue, organizers; does not name PixCell)",
+          "url": "https://www.dailyguardian.com.ph/blog/wvsu-student-leads-biotech-startup-to-national-pitch-podium",
+          "kind": "article"
+        },
+        {
+          "label": "Mindanao Daily News: \"DisruptorX 2026 a resounding success\"",
+          "url": "https://mindanaodailynews.com/disruptorx-2026-a-resounding-success/",
+          "kind": "article"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/achievements/2026-disruptorx/01.webp",
+          "caption": "Awarding on stage with the champion checks",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/achievements/2026-disruptorx/02.webp",
+          "caption": "Team PixCell with the certificate and ₱150,000 champion check"
+        }
+      ],
+      "highlights": [],
+      "title": "Champion, DisruptorX 2026 | College Category",
+      "placement": "Champion",
+      "event": "DisruptorX 2026",
+      "track": "College Category",
+      "organizer": "Serial Disruptors, in partnership with DOST, DICT, DTI and the Oro Trade and Investment Promotion Center",
+      "location": "Limketkai Luxe Hotel, Cagayan de Oro",
+      "date": "2026-05-25",
+      "description": "Developed PixCell, architecting the full-stack system, backend data pipelines, and real-time vision integration layers to automate laboratory workflows.",
+      "team": [],
+      "mentors": [],
+      "prize": "₱150,000",
+      "entries": "305+ entries nationwide (College Category)",
+      "verifiable": false,
+      "project": "pixcell",
+      "featured": 2,
+      "body": ""
+    },
+    {
+      "slug": "2026-icmhi-kyoto",
+      "visibility": "public",
+      "tags": [],
+      "links": [
+        {
+          "label": "ICMHI 2026 conference listing",
+          "url": "https://www.conference2go.com/event/2026-10th-international-conference-on-medical-and-health-informatics-icmhi-2026/",
+          "kind": "other"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/achievements/2026-icmhi-kyoto/01.webp",
+          "caption": "Presenting at ICMHI 2026 over video call",
+          "cover": true
+        }
+      ],
+      "highlights": [],
+      "title": "Co-Author & Presenter, 10th International Conference on Medical and Health Informatics (ICMHI 2026) | Kyoto, Japan",
+      "placement": "Co-Author & Presenter",
+      "event": "10th International Conference on Medical and Health Informatics (ICMHI 2026)",
+      "location": "Kyoto, Japan",
+      "virtual": true,
+      "date": "2026-05-15",
+      "date_end": "2026-05-17",
+      "description": "Presented Scopus-indexed research on cross-modal disease detection, designing data routing and multi-source ingestion pipelines for ocular and genomic datasets.",
+      "paper_title": "A Swin-SNN Cross-Modal Attention Framework for Identifying Systemic Lupus Erythematosus from Ocular Fundus Imaging and Transcriptomic Interferon Signatures",
+      "team": [],
+      "mentors": [],
+      "verifiable": false,
+      "featured": 5,
+      "body": "## Story\n\nOur paper \"A Swin-SNN Cross-Modal Attention Framework for Identifying Systemic Lupus Erythematosus from Ocular Fundus Imaging and Transcriptomic Interferon Signatures\" was accepted as a full paper at ICMHI 2026, for publication in the conference proceedings in the ACM Digital Library, and I presented it remotely."
+    },
+    {
+      "slug": "2026-pcsc-davao",
+      "visibility": "public",
+      "tags": [],
+      "links": [
+        {
+          "label": "Facebook post",
+          "url": "https://www.facebook.com/share/1AEJeHMJsJ/",
+          "kind": "announcement"
+        },
+        {
+          "label": "PCSC 2026 website",
+          "url": "https://pcsc2026.uic.edu.ph",
+          "kind": "other"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/achievements/2026-pcsc-davao/01.webp",
+          "caption": "Team with the certificate of presentation at the 26th PCSC",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/achievements/2026-pcsc-davao/02.webp",
+          "caption": "CIT-U College of Computer Studies announcement of the paper presentation"
+        }
+      ],
+      "highlights": [],
+      "title": "Research Presentation, 26th Philippine Computing Science Congress | Davao City",
+      "placement": "Research Presentation",
+      "event": "26th Philippine Computing Science Congress",
+      "organizer": "Computing Society of the Philippines",
+      "location": "University of the Immaculate Conception, Bajada Campus, Davao City",
+      "date": "2026-04-23",
+      "date_end": "2026-04-25",
+      "description": "Presented cross-modal disease monitoring research at a national CSP conference, engineering data-preprocessing pipelines and validation schemas.",
+      "paper_title": "Toward Multimodal Monitoring of Systemic Lupus Erythematosus: A Swin-SNN Cross-Modal Attention Approach",
+      "team": [
+        "Thomas Danjo Manulat",
+        "Malt John Vianney Solon",
+        "Simon Lyster Escaño",
+        "Kaye Aizerner Evangelista"
+      ],
+      "mentors": [
+        "Jay Vince Serato"
+      ],
+      "verifiable": false,
+      "featured": 6,
+      "body": ""
+    },
+    {
+      "slug": "2026-stust-dsp-creative-design-contest",
+      "visibility": "public",
+      "tags": [],
+      "links": [
+        {
+          "label": "Facebook post",
+          "url": "https://www.facebook.com/share/p/1EuMxjWvzv/",
+          "kind": "announcement"
+        },
+        {
+          "label": "NFU CSIE news on the 21st DSP competition (event context; does not name the team)",
+          "url": "https://csie.nfu.edu.tw/en/news/The-Department-of-Computer-Science-and-Information-Engineering-won-2nd-place-and-three-Honorable-Mentions-in-the-21st-Digital-Signal-Processing-Creative-Design-Competition-20753957",
+          "kind": "article"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/achievements/2026-stust-dsp-creative-design-contest/01.webp",
+          "caption": "Contest results: 3rd Award, International Group, entry E-046",
+          "cover": true
+        },
+        {
+          "src": "/vault/images/achievements/2026-stust-dsp-creative-design-contest/02.webp",
+          "caption": "CIT-U College of Computer Studies announcement (14 March 2026)"
+        }
+      ],
+      "highlights": [],
+      "title": "3rd Place (Second Runner-Up), 21st DSP Creative Design Contest | STUST",
+      "placement": "3rd Place (Second Runner-Up)",
+      "event": "21st DSP Creative Design Contest",
+      "track": "International Group",
+      "organizer": "Southern Taiwan University of Science and Technology (STUST)",
+      "location": "Taiwan",
+      "virtual": true,
+      "date": "2026-03-14",
+      "description": "Developed Lupus-Lens full-stack web app, processing pipelines, VR optical physics calculations, and custom CAD hardware mount for precise DSP alignment.",
+      "paper_title": "Lupus-Lens: An iPhone-Integrated Cross-Modal DSP Framework for Non-Invasive Systemic Lupus Erythematosus from Ocular Fundus Imaging and Transcriptomic Interferon Signatures",
+      "team": [
+        "Thomas Danjo Manulat",
+        "Malt John Vianney Solon",
+        "Kaye Aizerner Evangelista",
+        "Simon Lyster Escaño"
+      ],
+      "mentors": [
+        "Jay Vince Serato"
+      ],
+      "entries": "Teams from 7 countries",
+      "verifiable": false,
+      "project": "lupus-lens",
+      "featured": 3,
+      "body": ""
+    },
+    {
+      "slug": "2026-swiss-innovation-prize",
+      "visibility": "public",
+      "tags": [],
+      "links": [
+        {
+          "label": "Facebook post",
+          "url": "https://www.facebook.com/share/p/1G5bWz3VhC/",
+          "kind": "announcement"
+        },
+        {
+          "label": "Manila Bulletin: \"Filipino ideas meet Swiss industry\" (names STEMI Flow and the team)",
+          "url": "https://mb.com.ph/2026/06/06/filipino-ideas-meet-swiss-industry",
+          "kind": "article"
+        }
+      ],
+      "images": [
+        {
+          "src": "/vault/images/achievements/2026-swiss-innovation-prize/01.webp",
+          "caption": "Awarding ceremony",
+          "cover": true
+        }
+      ],
+      "highlights": [],
+      "title": "First Place, Swiss Innovation Prize Competition Batch 2026 | Life Sciences & Digital Health Cluster",
+      "placement": "First Place",
+      "event": "Swiss Innovation Prize Competition Batch 2026",
+      "track": "Life Sciences & Digital Health Cluster",
+      "organizer": "Swiss Cultural Fund Philippines, Embassy of Switzerland in the Philippines, Swiss Chamber of Commerce of the Philippines",
+      "location": "Makati Diamond Residences, Makati",
+      "date": "2026-05-21",
+      "description": "Developed STEMIFlow, engineering real-time risk-prediction engines, hospital pre-alert systems, and automated PhilHealth-ready referral pipelines.",
+      "team": [
+        "Thomas Manulat",
+        "Malt John Solon",
+        "Simon Escaño"
+      ],
+      "mentors": [],
+      "prize": "₱100,000 (first place per category)",
+      "entries": "140+ applications",
+      "verifiable": false,
+      "project": "stemiflow",
+      "featured": 1,
+      "body": ""
+    }
+  ],
+  "certifications": [
+    {
+      "slug": "aws-academy-cloud-architecting",
+      "visibility": "public",
+      "tags": [],
+      "links": [],
+      "images": [
+        {
+          "src": "/vault/images/certifications/aws-academy-cloud-architecting/01.webp",
+          "caption": "AWS Academy Graduate - Cloud Architecting training badge, issued 6 Dec 2025",
+          "cover": true
+        }
+      ],
+      "highlights": [],
+      "title": "AWS Academy Graduate - Cloud Architecting",
+      "issuer": "Amazon Web Services Training and Certification (AWS Academy)",
+      "date": "2025-12-06",
+      "description": "Training badge for completing the AWS Academy Cloud Architecting course. Skills listed on the badge are Architecting Solutions on AWS, AWS Cloud Best Practices and Building Infrastructure on AWS.",
+      "credential_url": "https://www.credly.com/badges/4945c070-273a-4923-b51a-371969b0e48d/public_url",
+      "body": "## Story\n\nA training badge (Credly) from Amazon Web Services Training and Certification for completing the AWS Academy Cloud Architecting course, issued 6 December 2025. It is a course-completion badge, not an AWS certification exam."
+    },
+    {
+      "slug": "aws-academy-cloud-foundations",
+      "visibility": "public",
+      "tags": [],
+      "links": [],
+      "images": [
+        {
+          "src": "/vault/images/certifications/aws-academy-cloud-foundations/01.webp",
+          "caption": "AWS Academy Graduate - Cloud Foundations training badge, issued 14 Oct 2025",
+          "cover": true
+        }
+      ],
+      "highlights": [],
+      "title": "AWS Academy Graduate - Cloud Foundations",
+      "issuer": "Amazon Web Services Training and Certification (AWS Academy)",
+      "date": "2025-10-14",
+      "description": "Training badge for completing the AWS Academy Cloud Foundations course. Skills listed on the badge are AWS Architecture, AWS Cloud, AWS Core Services, AWS Pricing and AWS Support.",
+      "credential_url": "https://www.credly.com/badges/80e9ee43-7834-46cd-8155-d66455f0125e/public_url",
+      "body": "## Story\n\nA training badge (Credly) from Amazon Web Services Training and Certification for completing the AWS Academy Cloud Foundations course, issued 14 October 2025. It is a course-completion badge, not an AWS certification exam."
+    },
+    {
+      "slug": "codechum-c",
+      "visibility": "public",
+      "tags": [],
+      "links": [],
+      "images": [],
+      "highlights": [],
+      "title": "CodeChum C Certification",
+      "issuer": "CodeChum",
+      "date": "2023-04",
+      "description": "Procedural Programming in C",
+      "credential_url": "https://citu.codechum.com/certificates/3867",
+      "body": "## Story\n\nThe certificate page names it \"F3 - IT327 - Completion Certificate\"."
+    },
+    {
+      "slug": "codechum-java",
+      "visibility": "public",
+      "tags": [],
+      "links": [],
+      "images": [],
+      "highlights": [],
+      "title": "CodeChum Java Certification",
+      "issuer": "CodeChum",
+      "date": "2024-03",
+      "description": "Data Structures & Algorithms in Java",
+      "credential_url": "https://citu.codechum.com/certificates/904",
+      "body": "## Story\n\nThe certificate page names it \"CodeChum Java Programming Certification 2024 - CIT University\"."
+    },
+    {
+      "slug": "philnits-fe",
+      "visibility": "public",
+      "tags": [],
+      "links": [],
+      "images": [],
+      "highlights": [],
+      "title": "PhilNITS Fundamental IT Engineers (FE) Certification",
+      "issuer": "PhilNITS (ITPEC)",
+      "date": "2025-04-27",
+      "description": "Fundamental Information Technology Engineers (FE) Certification",
+      "credential_url": "https://itpec.org/statsandresults/all-passers-information/Philippines/2025S_FE.pdf",
+      "body": "## Story\n\nPassed the PhilNITS FE exam held on 27 April 2025. My name is on ITPEC's official passers list for the Philippines, April 2025."
+    },
+    {
+      "slug": "topcit-level-3",
+      "visibility": "public",
+      "tags": [],
+      "links": [],
+      "images": [],
+      "highlights": [],
+      "title": "Level 3 TOPCIT Passer",
+      "issuer": "IITP (Institute for Information & Communications Technology Promotion, Korea)",
+      "date": "2025-06-02",
+      "description": "Level 3 on TOPCIT (Test of Practical Competency in ICT), administered by IITP.",
+      "body": "## Story\n\nTOPCIT (Test of Practical Competency in ICT) is a practical IT competency test administered by Korea's IITP. I took it on 2 June 2025 and reached Level 3."
+    }
+  ],
+  "skills": [
+    {
+      "name": "Frontend",
+      "icon": "Layout",
+      "items": [
+        {
+          "name": "JavaScript",
+          "proficiency": 9
+        },
+        {
+          "name": "HTML",
+          "proficiency": 10
+        },
+        {
+          "name": "CSS",
+          "proficiency": 10
+        },
+        {
+          "name": "jQuery",
+          "proficiency": 9
+        },
+        {
+          "name": "Tailwind",
+          "proficiency": 10
+        },
+        {
+          "name": "JavaFX",
+          "proficiency": 8
+        },
+        {
+          "name": "React",
+          "proficiency": 9
+        },
+        {
+          "name": "Next",
+          "proficiency": 8
+        },
+        {
+          "name": "AJAX",
+          "proficiency": 8
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "icon": "Server",
+      "items": [
+        {
+          "name": "Python",
+          "proficiency": 7
+        },
+        {
+          "name": "C",
+          "proficiency": 9
+        },
+        {
+          "name": "C++",
+          "proficiency": 7
+        },
+        {
+          "name": "C#",
+          "proficiency": 7
+        },
+        {
+          "name": "Java",
+          "proficiency": 8
+        },
+        {
+          "name": "PHP",
+          "proficiency": 9
+        },
+        {
+          "name": "Express",
+          "proficiency": 7
+        },
+        {
+          "name": "NestJS",
+          "proficiency": 5
+        },
+        {
+          "name": "NASM",
+          "proficiency": 5
+        },
+        {
+          "name": "Django",
+          "proficiency": 8
+        }
+      ]
+    },
+    {
+      "name": "Game Development",
+      "icon": "Gamepad2",
+      "items": [
+        {
+          "name": "LibGDX",
+          "proficiency": 8
+        }
+      ]
+    },
+    {
+      "name": "DevOps",
+      "icon": "Terminal",
+      "items": [
+        {
+          "name": "Apache",
+          "proficiency": 5
+        },
+        {
+          "name": "Git",
+          "proficiency": 9
+        },
+        {
+          "name": "Shell",
+          "proficiency": 9
+        },
+        {
+          "name": "Linux Arch",
+          "proficiency": 8
+        },
+        {
+          "name": "Cloudflare",
+          "proficiency": 7
+        }
+      ]
+    },
+    {
+      "name": "Database",
+      "icon": "Database",
+      "items": [
+        {
+          "name": "Supabase",
+          "proficiency": 9
+        },
+        {
+          "name": "Firebase",
+          "proficiency": 4
+        },
+        {
+          "name": "MySQL",
+          "proficiency": 8
+        }
+      ]
+    },
+    {
+      "name": "AI/Machine Learning",
+      "icon": "Brain",
+      "items": [
+        {
+          "name": "Cerebras",
+          "proficiency": 7
+        }
+      ]
+    },
+    {
+      "name": "Mobile",
+      "icon": "Smartphone",
+      "items": [
+        {
+          "name": "Android Studio",
+          "proficiency": 9
+        }
+      ]
+    },
+    {
+      "name": "Design/UI/UX",
+      "icon": "Palette",
+      "items": [
+        {
+          "name": "Figma",
+          "proficiency": 10
+        },
+        {
+          "name": "Adobe Suite",
+          "proficiency": 9
+        }
+      ]
+    },
+    {
+      "name": "Current stack (unrated)",
+      "icon": "Layers",
+      "items": [
+        {
+          "name": "TypeScript",
+          "source": "Yaay, ihap, pundo, Gitlore"
+        },
+        {
+          "name": "Rust",
+          "source": "Yaay (GraphQL services), Trellis"
+        },
+        {
+          "name": "PostgreSQL",
+          "source": "Yaay, Trellis, PixCell"
+        },
+        {
+          "name": "GraphQL",
+          "source": "Yaay, Trellis"
+        },
+        {
+          "name": "AWS (Lambda, SQS)",
+          "source": "Yaay; AWS Academy badges"
+        },
+        {
+          "name": "Large Language Models / AI agents",
+          "source": "Yaay (taste profiles, AI travel agent), Gitlore"
+        },
+        {
+          "name": "Azure OpenAI",
+          "source": "Yaay"
+        },
+        {
+          "name": "Gemini API",
+          "source": "Yaay, PixCell, Gitlore"
+        },
+        {
+          "name": "Model Context Protocol (MCP)",
+          "source": "ihap"
+        },
+        {
+          "name": "Cloudflare Workers + D1",
+          "source": "Yaay, ihap, pundo, Gitlore"
+        },
+        {
+          "name": "Swift + SwiftUI",
+          "source": "ihap"
+        },
+        {
+          "name": "Angular",
+          "source": "Trellis"
+        },
+        {
+          "name": "FastAPI",
+          "source": "PixCell"
+        },
+        {
+          "name": "YOLO (computer vision)",
+          "source": "PixCell"
+        },
+        {
+          "name": "C# (Avalonia), PowerShell",
+          "source": "AutoPBI at AMCS"
+        }
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Fluent",
+      "proficiency": 10
+    },
+    {
+      "name": "Tagalog",
+      "level": "Native",
+      "proficiency": 10
+    },
+    {
+      "name": "Cebuano",
+      "level": "Native",
+      "proficiency": 10
+    },
+    {
+      "name": "Japanese",
+      "level": "Beginner",
+      "proficiency": 3
+    }
+  ]
+}
