@@ -6,25 +6,19 @@ import ThemeToggle from './ThemeToggle';
 import { DecryptedText, StaggeredMenu } from '@/components/reactbits';
 import dataService from '@/services/dataService';
 
-const NAV_TITLES = [
-  'Full-Stack Dev & Software Engineer',
-  'Backend Dev & Integration Engineer',
-  'AI Engineer & ML App Developer',
-  'Web Architect & Technical SEO Dev',
-];
-
 export const Navbar: React.FC = () => {
   const navigate = useNavigate();
   const profile = dataService.getProfile();
+  const titles = profile.titles;
   const [scrolled, setScrolled] = useState(false);
   const [titleIndex, setTitleIndex] = useState(0);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setTitleIndex((prev) => (prev + 1) % NAV_TITLES.length);
+      setTitleIndex((prev) => (prev + 1) % Math.max(titles.length, 1));
     }, 4500);
     return () => clearInterval(interval);
-  }, []);
+  }, [titles.length]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -77,7 +71,7 @@ export const Navbar: React.FC = () => {
                 </span>
                 <span className="text-[10px] font-mono tracking-wider text-muted-foreground min-h-[14px] truncate block w-full">
                   <DecryptedText
-                    text={NAV_TITLES[titleIndex]}
+                    text={titles[titleIndex] ?? ''}
                     speed={55}
                     maxIterations={12}
                     className="text-muted-foreground truncate"

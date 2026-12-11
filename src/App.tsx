@@ -6,6 +6,8 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import TopProgressBar from '@/components/common/TopProgressBar';
 import PageTransition from '@/components/common/PageTransition';
+import dataService from '@/services/dataService';
+import { pageName, pageTitle } from '@/services/profileTitles';
 
 const Home = lazy(() => import('@/pages/Home'));
 const Projects = lazy(() => import('@/pages/Projects'));
@@ -19,6 +21,19 @@ function ScrollToTop() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  }, [pathname]);
+
+  return null;
+}
+
+/** Keeps the tab title in step with the page on client-side navigation (the build writes the same titles into each page's HTML). */
+function PageTitle() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const profile = dataService.getProfile();
+    const name = pageName(pathname, (id) => dataService.getProjectById(id)?.title);
+    document.title = pageTitle(name, profile.handle, profile.role);
   }, [pathname]);
 
   return null;
@@ -92,6 +107,7 @@ export function App() {
         <Router>
           <TopProgressBar />
           <ScrollToTop />
+          <PageTitle />
           <div className="flex flex-col min-h-screen bg-background text-foreground selection:bg-brand-orange/30 selection:text-brand-orange overflow-x-hidden">
             <Navbar />
             <main className="flex-grow">

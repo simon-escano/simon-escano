@@ -85,7 +85,11 @@ export interface VaultCertification extends VaultEntry {
 
 export interface VaultProfile {
   name: string;
+  display_name?: string;
   headline: string;
+  /** other job titles, most important first (the rotating titles) */
+  titles?: string[];
+  location?: string;
   contact: { email: string; phone?: string; github?: string; linkedin?: string; website?: string };
   philosophy?: string;
   hobbies: string[];
