@@ -5,6 +5,12 @@
     "name": "Simon Escaño",
     "display_name": "simon-escano",
     "headline": "Software Engineer (Backend & AI)",
+    "titles": [
+      "Backend Engineer",
+      "AI Engineer",
+      "Full-Stack Developer",
+      "iOS Developer"
+    ],
     "location": "Cebu, Philippines",
     "contact": {
       "email": "escanosimonlyster@gmail.com",
