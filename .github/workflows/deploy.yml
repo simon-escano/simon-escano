@@ -10,10 +10,14 @@ on:
   push:
     branches: [main]
   pull_request:
+    branches: [main] # previews only for PRs into main
   workflow_dispatch:
 
+# Production deploys queue in order and are never cancelled; each PR has its own group, where a new push
+# replaces the preview build in progress. (Keyed by PR number: a PR whose head branch is called "main"
+# must not land in the production group and cancel its deploys.)
 concurrency:
-  group: deploy-${{ github.head_ref || github.ref_name }}
+  group: ${{ github.event_name == 'pull_request' && format('deploy-pr-{0}', github.event.pull_request.number) || format('deploy-{0}', github.ref_name) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
