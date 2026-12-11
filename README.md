@@ -84,12 +84,8 @@ simon-escano/
 │   ├── favicon.svg                # Vector brand favicon
 │   ├── robots.txt                 # Search crawler indexing configuration
 │   ├── sitemap.xml                # SEO URL catalog
-│   └── images/                    # Curated project screenshots & asset directories
-│       ├── Achievements/          # Diplomas, awards, conference honors
-│       ├── KaagapAI/              # BarrioCare screenshots
-│       ├── Lupus Lens/            # Retinal & microarray screenshots
-│       ├── PixCell/               # Medical CV suite screenshots
-│       └── ...                    # Other solution galleries
+│   ├── images/                    # Site assets (profile photo, icon pattern)
+│   └── vault/images/              # Screenshots & photos synced from career-vault (don't edit)
 ├── src/
 │   ├── components/
 │   │   ├── common/                # Shared UI primitives (ArchitectureDiagram, RatingBars, etc.)
@@ -97,7 +93,7 @@ simon-escano/
 │   │   └── reactbits/             # Interactive shaders & motion components (ColorBends, DotField, etc.)
 │   ├── context/                   # ThemeContext (Dark/Light mode provider)
 │   ├── data/
-│   │   └── data.json              # Canonical single source of truth for profile & projects
+│   │   └── vault.json             # career-vault's public export, synced automatically (don't edit)
 │   ├── pages/                     # Main page views
 │   │   ├── Home.tsx               # Hero, Metrics, CardSwap, Skills loop, Achievements gallery
 │   │   ├── Projects.tsx           # Filterable ChromaGrid portfolio explorer
@@ -106,7 +102,7 @@ simon-escano/
 │   │   ├── Contact.tsx            # Contact channels + Turnstile challenge form
 │   │   └── NotFound.tsx           # 404 error fallback
 │   ├── services/
-│   │   └── dataService.ts         # Type-safe query service for data.json
+│   │   └── dataService.ts         # Adapts vault.json to the site's types (src/types/data.ts)
 │   ├── types/
 │   │   └── data.ts                # TypeScript interface definitions (Project, Experience, Profile, etc.)
 │   ├── App.tsx                    # Route hierarchy & providers
@@ -117,6 +113,16 @@ simon-escano/
 ├── vite.config.ts                 # Vite bundler, path aliases (@/), and code-splitting configuration
 └── HANDOFF.md                     # Design guidelines, rhythm rules, and architectural notes
 ```
+
+---
+
+## 🗂️ Content comes from career-vault
+
+All profile, project, experience, award and skill data lives in [career-vault](https://github.com/simon-escano/career-vault) (private). **Edit the vault, not this site**: `src/data/vault.json` and `public/vault/images/` are overwritten on every sync.
+
+- Merging to career-vault `main` runs its `sync-portfolio` workflow: it validates, builds the public export (with a leak check) and commits it here as `chore: sync from career-vault <sha>`, only when something changed. That push deploys the site (see below).
+- `src/services/dataService.ts` adapts the export to the types the pages use. Projects shown are those with a `rating` (highest first); awards are achievements with a `featured` position.
+- To try vault changes locally before merging them: `npm run sync-vault` (uses `../career-vault`, or `$VAULT_DIR`).
 
 ---
 
@@ -158,18 +164,12 @@ npm run preview
 
 ## 🚀 Deployment
 
-The site is configured for edge delivery via **Cloudflare Pages**:
+Deploys run from GitHub Actions (`.github/workflows/deploy.yml`). The Cloudflare Pages project `simon-escano` is Direct Upload, not connected to Git, so nothing deploys any other way.
 
-```bash
-# Deploy production build directly using Wrangler
-npx wrangler pages deploy dist --project-name=simon-escano --branch=main
-```
-
-### Automated CI/CD
-When connected to GitHub via Cloudflare Pages:
-- **Build command**: `npm run build`
-- **Build output directory**: `dist`
-- **Root directory**: `/`
+- **Push to `main`** (including career-vault sync commits) → production, https://simon-escano.pages.dev
+- **Pull request** → a preview at `<branch>.simon-escano.pages.dev`, linked in a comment on the PR
+- Each run does `npm ci`, `npm run build`, then `wrangler pages deploy dist` from the repo root, so `functions/` (the contact API) deploys too.
+- Secrets: `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit only) and `CLOUDFLARE_ACCOUNT_ID`.
 
 ---
 

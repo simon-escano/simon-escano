@@ -14,5 +14,8 @@
 /images/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+/vault/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 /favicon.svg
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
