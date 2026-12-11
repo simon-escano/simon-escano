@@ -17,6 +17,7 @@ import {
   Maximize2,
 } from 'lucide-react';
 import dataService from '@/services/dataService';
+import { marqueeText } from '@/services/profileTitles';
 import type { Credential } from '@/types/data';
 import { RatingBars } from '@/components/common/RatingBars';
 import { ImageLightbox } from '@/components/common/ImageLightbox';
@@ -35,16 +36,10 @@ import {
   CurvedLoop,
 } from '@/components/reactbits';
 
-const ABOUT_TITLES = [
-  'Full-Stack Dev & Software Engineer',
-  'Backend Dev & Integration Engineer',
-  'AI Engineer & ML App Developer',
-  'Web Architect & Technical SEO Dev',
-];
-
 export const About: React.FC = () => {
   const navigate = useNavigate();
   const profile = dataService.getProfile();
+  const titles = profile.titles;
   const experience = dataService.getExperience();
   const credentials = dataService.getCredentials();
   const languages = dataService.getLanguages();
@@ -64,10 +59,10 @@ export const About: React.FC = () => {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setTitleIndex((prev) => (prev + 1) % ABOUT_TITLES.length);
+      setTitleIndex((prev) => (prev + 1) % Math.max(titles.length, 1));
     }, 4500);
     return () => clearInterval(interval);
-  }, []);
+  }, [titles.length]);
 
   // Engineering Principles for Bento Grid
   const principles = [
@@ -164,7 +159,7 @@ export const About: React.FC = () => {
 
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-center lg:text-left min-h-[1.25em] flex items-center justify-center lg:justify-start">
               <DecryptedText
-                text={ABOUT_TITLES[titleIndex]}
+                text={titles[titleIndex] ?? ''}
                 speed={60}
                 maxIterations={16}
                 className="font-medium text-slate-900 dark:text-white"
@@ -229,7 +224,7 @@ export const About: React.FC = () => {
             <div className="flex w-full max-w-sm sm:max-w-md justify-center">
               <ProfileCard
                 name="Simon Escaño"
-                title={ABOUT_TITLES[titleIndex]}
+                title={titles[titleIndex] ?? ''}
                 handle="simon-escano"
                 status="Open to work"
                 iconUrl='/images/icon-pattern.png'
@@ -484,7 +479,7 @@ export const About: React.FC = () => {
         {/* Marquee Header: Scaled curve & text for mobile */}
         <div className="w-full mb-6 sm:mb-8 overflow-hidden">
           <CurvedLoop
-            marqueeText="LET'S BUILD SOMETHING EXTRAORDINARY TOGETHER ✦ FULL-STACK DEV & SOFTWARE ENGINEER ✦ BACKEND DEV & INTEGRATION ENGINEER ✦ AI ENGINEER & ML APP DEVELOPER ✦ WEB ARCHITECT & TECHNICAL SEO DEV ✦ SIMON-ESCANO ✦ "
+            marqueeText={marqueeText(titles, profile.handle)}
             speed={1.4}
             curveAmount={60} // Reduced on mobile base; let CSS handle scaling
             className="fill-slate-800 dark:fill-white font-display text-xl sm:text-3xl md:text-4xl font-medium uppercase tracking-widest"

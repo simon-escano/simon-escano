@@ -7,6 +7,7 @@ import {
   Github,
 } from 'lucide-react';
 import dataService from '@/services/dataService';
+import { marqueeText } from '@/services/profileTitles';
 import { Project } from '@/types/data';
 import {
   ChromaGrid,
@@ -262,7 +263,7 @@ export const Projects: React.FC = () => {
         {/* Marquee Header: Scaled curve & text for mobile */}
         <div className="w-full mb-6 sm:mb-8 overflow-hidden">
           <CurvedLoop
-            marqueeText="LET'S BUILD SOMETHING EXTRAORDINARY TOGETHER ✦ FULL-STACK DEV & SOFTWARE ENGINEER ✦ BACKEND DEV & INTEGRATION ENGINEER ✦ AI ENGINEER & ML APP DEVELOPER ✦ WEB ARCHITECT & TECHNICAL SEO DEV ✦ SIMON-ESCANO ✦ "
+            marqueeText={marqueeText(profile.titles, profile.handle)}
             speed={1.4}
             curveAmount={60} // Reduced on mobile base; let CSS handle scaling
             className="fill-slate-800 dark:fill-white font-display text-xl sm:text-3xl md:text-4xl font-medium uppercase tracking-widest"

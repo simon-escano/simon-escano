@@ -21,6 +21,7 @@ import {
   Language,
   MetricItem,
 } from '@/types/data';
+import { rotatingTitles } from '@/services/profileTitles';
 import type { VaultExport, VaultImage, VaultLink, VaultPeriod, VaultProject } from '@/types/vault';
 import { shownProjects } from '@/services/projectSelection';
 
@@ -115,7 +116,9 @@ export function adaptVault(vault: VaultExport): PortfolioData {
   const p = vault.profile;
   const profile: Profile = {
     name: p?.name ?? '',
+    handle: p?.display_name ?? 'simon-escano',
     role: p?.headline ?? '',
+    titles: rotatingTitles(p),
     contact: { email: p?.contact.email ?? '', github: p?.contact.github ?? '', linkedin: p?.contact.linkedin ?? '' },
     mobile: p?.contact.phone ?? '',
     philosophy: p?.philosophy ?? '',

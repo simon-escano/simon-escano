@@ -11,6 +11,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import dataService from '@/services/dataService';
+import { marqueeText } from '@/services/profileTitles';
 import { RatingBars } from '@/components/common/RatingBars';
 import { useTheme } from '@/context/ThemeContext';
 import {
@@ -34,17 +35,11 @@ import {
 } from '@/components/reactbits';
 import type { DriftTileItem } from '@/components/reactbits';
 
-const HERO_TITLES = [
-  'Full-Stack Dev & Software Engineer',
-  'Backend Dev & Integration Engineer',
-  'AI Engineer & ML App Developer',
-  'Web Architect & Technical SEO Dev',
-];
-
 export const Home: React.FC = () => {
   const navigate = useNavigate();
   useTheme();
   const profile = dataService.getProfile();
+  const titles = profile.titles;
   const allProjects = dataService.getProjects();
   const techStack = dataService.getTechStack();
   const achievements = dataService.getAchievements();
@@ -79,10 +74,10 @@ export const Home: React.FC = () => {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setTitleIndex((prev) => (prev + 1) % HERO_TITLES.length);
+      setTitleIndex((prev) => (prev + 1) % Math.max(titles.length, 1));
     }, 4500);
     return () => clearInterval(interval);
-  }, []);
+  }, [titles.length]);
 
   // Floating cursor hover states
   const [hoveredSkill, setHoveredSkill] = useState<{ title: string; proficiency: number } | null>(null);
@@ -220,7 +215,7 @@ export const Home: React.FC = () => {
             {/* Tagline */}
             <h2 className="text-2xl sm:text-3xl font-display font-medium tracking-tight text-center lg:text-left w-full min-h-[1.5em] flex items-center justify-center lg:justify-start">
               <DecryptedText
-                text={HERO_TITLES[titleIndex]}
+                text={titles[titleIndex] ?? ''}
                 speed={60}
                 maxIterations={16}
                 className="font-medium bg-gradient-to-r from-[#3845C9] via-[#60a5fa] to-[#f97316] bg-clip-text text-transparent"
@@ -280,7 +275,7 @@ export const Home: React.FC = () => {
             <div className="flex justify-center w-full max-w-sm sm:max-w-md">
               <ProfileCard
                 name="simon-escano"
-                title={HERO_TITLES[titleIndex]}
+                title={titles[titleIndex] ?? ''}
                 handle="simon-escano"
                 status="Open to work"
                 iconUrl="/images/icon-pattern.png"
@@ -633,7 +628,7 @@ export const Home: React.FC = () => {
         {/* Marquee Header: Scaled curve & text for mobile */}
         <div className="w-full mb-6 sm:mb-8 overflow-hidden">
           <CurvedLoop
-            marqueeText="LET'S BUILD SOMETHING EXTRAORDINARY TOGETHER ✦ FULL-STACK DEV & SOFTWARE ENGINEER ✦ BACKEND DEV & INTEGRATION ENGINEER ✦ AI ENGINEER & ML APP DEVELOPER ✦ WEB ARCHITECT & TECHNICAL SEO DEV ✦ SIMON-ESCANO ✦ "
+            marqueeText={marqueeText(titles, profile.handle)}
             speed={1.4}
             curveAmount={60} // Reduced on mobile base; let CSS handle scaling
             className="fill-slate-800 dark:fill-white font-display text-xl sm:text-3xl md:text-4xl font-medium uppercase tracking-widest"

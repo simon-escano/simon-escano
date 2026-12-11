@@ -1,6 +1,10 @@
 export interface Profile {
   name: string;
+  /** e.g. simon-escano */
+  handle: string;
   role: string;
+  /** the rotating job titles (vault profile `titles`, else its headline) */
+  titles: string[];
   contact: {
     email: string;
     github: string;
