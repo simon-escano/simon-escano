@@ -23,28 +23,10 @@ import {
 } from '@/types/data';
 import { rotatingTitles } from '@/services/profileTitles';
 import type { VaultExport, VaultImage, VaultLink, VaultPeriod, VaultProject } from '@/types/vault';
-import { shownProjects } from '@/services/projectSelection';
+import { LEGACY_PROJECT_IDS, shownProjects } from '@/services/projectSelection';
 
 const FALLBACK_IMAGE = '/images/Escano_Business-Profile-Image_Transparent.png';
 
-/** Project URLs used to be /projects/solution-N (data.json ids); keep those links working. */
-const LEGACY_PROJECT_IDS: Record<string, string> = {
-  'solution-0': 'night-shift-at-freddys',
-  'solution-1': 'seizuki',
-  'solution-2': 'dittobase',
-  'solution-3': 'pawductive',
-  'solution-4': 'fasaar',
-  'solution-5': 'teknotes',
-  'solution-6': 'fashion-mnist-classifier',
-  'solution-7': 'autopbi',
-  'solution-8': 'sprout',
-  'solution-9': 'pixcell',
-  'solution-10': 'stemiflow',
-  'solution-11': 'gitlore',
-  'solution-12': 'lupus-lens',
-  'solution-13': 'kaagapai',
-  'solution-14': 'trellis',
-};
 
 // ── formatting ─────────────────────────────────────────────────
 

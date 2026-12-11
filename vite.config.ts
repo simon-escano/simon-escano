@@ -2,7 +2,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import { shownProjects } from './src/services/projectSelection';
+import { LEGACY_PROJECT_IDS, shownProjects } from './src/services/projectSelection';
 import { rotatingTitles } from './src/services/profileTitles';
 
 const SITE_URL = 'https://simon-escano.pages.dev';
@@ -53,6 +53,9 @@ function vaultSitemap(): Plugin {
 // ── head tags ──────────────────────────────────────────────────
 
 const HEAD_MARKER = '<!-- vault-head -->';
+const HEAD_START = '<!-- vault-head:start -->';
+const HEAD_END = '<!-- vault-head:end -->';
+const DESCRIPTION_MAX = 160;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 interface HeadProfile {
@@ -62,23 +65,70 @@ interface HeadProfile {
   titles?: string[];
   location?: string;
   philosophy?: string;
+  seo_description?: string;
   contact: { github?: string; linkedin?: string };
   images: { src: string; alt?: string; cover?: boolean }[];
 }
 
+/** A page the build writes its own HTML for: its path, the canonical path it declares, and its description. */
+interface HeadRoute {
+  path: string;
+  canonical: string;
+  description: string;
+}
+
+/** Cuts at the last word boundary within `max` characters and adds "…" (only when it had to cut). */
+function trimDescription(text: string, max = DESCRIPTION_MAX): string {
+  const t = text.replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max - 1);
+  const space = cut.lastIndexOf(' ');
+  return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:.–-]+$/, '')}…`;
+}
+
 /**
- * <title>, description, Open Graph, Twitter and JSON-LD tags for index.html, generated from the vault profile:
- * title = "<display_name> | <headline>", description = philosophy, image = the profile's cover image
- * (else its first). Replaces the <!-- vault-head --> marker; the build fails if the marker or profile is missing.
+ * Every page that gets its own head, each canonical to its own address:
+ * /, /projects, /about, /contact (profile `seo_description`, else `philosophy`), /projects/<slug> for every shown
+ * project (its `one_liner`, trimmed to ~160 characters), and the legacy /projects/solution-N URLs, whose
+ * canonical points at their new slug.
  */
-function headHtml(): string {
+function headRoutes(): HeadRoute[] {
+  const vault = readVault();
+  const p: HeadProfile | null = vault.profile;
+  const siteDescription = trimDescription(p?.seo_description ?? p?.philosophy ?? p?.headline ?? '');
+  const page = (path: string): HeadRoute => ({ path, canonical: path, description: siteDescription });
+  const projects = shownProjects<{ slug: string; rating?: number; one_liner?: string }>(vault.projects);
+  const projectRoute = (path: string, pr: (typeof projects)[number]): HeadRoute => ({
+    path,
+    canonical: `/projects/${encodeURIComponent(pr.slug)}`,
+    description: pr.one_liner ? trimDescription(pr.one_liner) : siteDescription,
+  });
+  const bySlug = new Map(projects.map((pr) => [pr.slug, pr]));
+  return [
+    page('/'),
+    page('/projects'),
+    page('/about'),
+    page('/contact'),
+    ...projects.map((pr) => projectRoute(`/projects/${encodeURIComponent(pr.slug)}`, pr)),
+    ...Object.entries(LEGACY_PROJECT_IDS)
+      .filter(([, slug]) => bySlug.has(slug))
+      .map(([legacy, slug]) => projectRoute(`/projects/${legacy}`, bySlug.get(slug)!)),
+  ];
+}
+
+/**
+ * <title>, description, canonical, Open Graph, Twitter and JSON-LD tags for one page, from the vault profile:
+ * title = "<display_name> | <headline>", image = the profile's cover image (else its first),
+ * canonical and og:url = the page's canonical address, description = the route's.
+ */
+function headHtml(route: HeadRoute): string {
   const vault = readVault();
   const p: HeadProfile | null = vault.profile;
   if (!p) throw new Error('vault-head: src/data/vault.json has no public profile');
   const titles = rotatingTitles(p);
   const title = `${p.display_name ?? p.name} | ${p.headline}`;
   const socialTitle = `${p.name} | ${p.headline}`;
-  const description = p.philosophy ?? p.headline;
+  const url = route.canonical === '/' ? SITE_URL : `${SITE_URL}${route.canonical}`;
   const img = p.images.find((i) => i.cover) ?? p.images[0];
   const image = img ? `${SITE_URL}${img.src}` : undefined;
   const imageType = img && /\.(webp|png|jpe?g|gif)$/i.exec(img.src)?.[1].toLowerCase().replace('jpg', 'jpeg');
@@ -88,7 +138,7 @@ function headHtml(): string {
     '@type': 'Person',
     name: p.name,
     jobTitle: p.headline,
-    description,
+    description: p.philosophy ?? p.headline,
     url: SITE_URL,
     ...(image ? { image } : {}),
     ...(p.location ? { homeLocation: { '@type': 'Place', name: p.location } } : {}),
@@ -98,45 +148,69 @@ function headHtml(): string {
   const meta = (attr: 'name' | 'property', key: string, value?: string) =>
     value ? `  <meta ${attr}="${key}" content="${esc(value)}" />` : '';
   return [
-    `<title>${esc(title)}</title>`,
-    meta('name', 'description', description),
+    HEAD_START,
+    `  <title>${esc(title)}</title>`,
+    meta('name', 'description', route.description),
     meta('name', 'author', p.name),
     meta('name', 'keywords', keywords.join(', ')),
-    `  <link rel="canonical" href="${SITE_URL}" />`,
+    `  <link rel="canonical" href="${esc(url)}" />`,
     '',
     '  <!-- Open Graph / Twitter -->',
     meta('property', 'og:type', 'website'),
     meta('property', 'og:site_name', p.display_name ?? p.name),
     meta('property', 'og:title', socialTitle),
-    meta('property', 'og:description', description),
-    meta('property', 'og:url', SITE_URL),
+    meta('property', 'og:description', route.description),
+    meta('property', 'og:url', url),
     meta('property', 'og:image', image),
     meta('property', 'og:image:type', imageType ? `image/${imageType}` : undefined),
     meta('property', 'og:image:alt', image ? img.alt ?? p.name : undefined),
     // a portrait headshot: the small square card, not the 2:1 large image that would crop it
     meta('name', 'twitter:card', 'summary'),
     meta('name', 'twitter:title', socialTitle),
-    meta('name', 'twitter:description', description),
+    meta('name', 'twitter:description', route.description),
     meta('name', 'twitter:image', image),
     '',
     '  <script type="application/ld+json">',
     // "<" escaped so no vault text can close the script tag
     '  ' + JSON.stringify(person, null, 2).replace(/</g, '\\u003c').split('\n').join('\n  '),
     '  </script>',
+    `  ${HEAD_END}`,
   ]
     .filter((line, i, all) => line !== '' || all[i - 1] !== '')
     .join('\n');
 }
 
+/** "/projects/pixcell" → "projects/pixcell.html": Cloudflare Pages serves it at /projects/pixcell, no trailing slash. */
+const routeFile = (routePath: string) => `${decodeURIComponent(routePath).slice(1)}.html`;
+
 function vaultHead(): Plugin {
   return {
     name: 'vault-head',
-    // build and dev: fill the marker in index.html
+    // build and dev: fill the marker in index.html with the head for the requested page (build: the home page)
     transformIndexHtml: {
       order: 'pre',
-      handler(html) {
+      handler(html, ctx) {
         if (!html.includes(HEAD_MARKER)) throw new Error(`vault-head: index.html has no ${HEAD_MARKER} marker`);
-        return html.replace(HEAD_MARKER, headHtml());
+        const routes = headRoutes();
+        const requested = (ctx.originalUrl ?? '/').split(/[?#]/)[0].replace(/\/+$/, '') || '/';
+        const route = routes.find((r) => r.path === requested) ?? routes[0];
+        return html.replace(HEAD_MARKER, headHtml(route));
+      },
+    },
+    // build: one HTML file per page, the finished index.html with that page's head swapped in
+    generateBundle: {
+      order: 'post',
+      handler(_options, bundle) {
+        const index = bundle['index.html'];
+        if (!index || index.type !== 'asset') throw new Error('vault-head: no index.html in the bundle');
+        const html = String(index.source);
+        const start = html.indexOf(HEAD_START);
+        const end = html.indexOf(HEAD_END);
+        if (start < 0 || end < start) throw new Error('vault-head: generated head block not found in index.html');
+        for (const route of headRoutes().slice(1)) {
+          const source = html.slice(0, start) + headHtml(route).trimStart() + html.slice(end + HEAD_END.length);
+          this.emitFile({ type: 'asset', fileName: routeFile(route.path), source });
+        }
       },
     },
   };
