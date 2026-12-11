@@ -55,5 +55,5 @@ All UI enhancements, layout refinements, interactive Captcha, transparent Chroma
 ## How to Run & Verify
 
 1. Development Server: `npm run dev` (running on `http://localhost:3000`)
-2. Production Build: `npm run build` (outputs optimized bundle to `dist/`)
+2. Production Build: `npm run build` (outputs optimized bundle to `dist/`); also generates `dist/sitemap.xml` from `vault.json` (the `vault-sitemap` plugin in `vite.config.ts`: the four top-level pages plus `/projects/<slug>` for every shown project, using the same rule as the pages in `src/services/projectSelection.ts`; legacy `/projects/solution-N` URLs still resolve but aren't listed)
 3. Production Preview: `npm run preview` (port 4173)

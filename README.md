@@ -7,9 +7,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-v3.4-38b2ac?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
 [![Cloudflare Pages](https://img.shields.io/badge/Deployment-Cloudflare%20Pages-f38020?style=flat-square&logo=cloudflare-pages)](https://pages.cloudflare.com/)
 
-> *"Built tough, crafted clean. I connect scalable backends, intelligent data models, and modern web architectures into fast, reliable software that delivers a great user experience across any problem space."*
-
-Welcome to the open-source repository for **simon-escano**, a modern personal portfolio and technical showcase engineered by **Simon Escaño** (Full-Stack Developer, AI Integration Architect, and Cum Laude Computer Science Graduate). 
+Welcome to the open-source repository for **simon-escano**, a modern personal portfolio and technical showcase engineered by **Simon Escaño**. 
 
 Rather than a simple static resume, this application serves as an interactive, production-grade technical showcase demonstrating real-time computer vision, edge-native microservices, WebGL shader pipelines, offline-first healthcare engineering, and interactive structural system architectures.
 
@@ -26,26 +24,9 @@ Rather than a simple static resume, this application serves as an interactive, p
 
 ---
 
-## 🚀 Featured Solutions & Technical Index
+## 🚀 Projects
 
-The portfolio curates 14 production-grade systems, ranked by architectural depth and real-world impact:
-
-| # | Solution | Core Stack | Domain / Architectural Highlight | Rating |
-|:-:|:---|:---|:---|:-:|
-| **1** | **[PixCell](https://pixcell-ai.vercel.app)** | Next.js, FastAPI, YOLOv8, Supabase | Real-time medical diagnostic suite with computer vision & LLM reporting *(2x Champion: DisruptorX 2026, Pitch Perfect 2025)* | `0.98` |
-| **2** | **[Lupus Lens](https://lupus-lens-two.vercel.app)** | React 19, Swin-SNN, Canvas DSP, Grad-CAM | Multi-modal SLE clinical screening fusing retinal fundus scans with 20-gene transcriptomics *(Runner-Up: Taiwan DSP 2026)* | `0.94` |
-| **3** | **[STEMIFlow](https://stemiflow.vercel.app)** | Next.js, TypeScript, Leaflet, Supabase | Prehospital emergency cardiac triage, traffic-aware hospital routing & cath-lab pre-alerts *(Winner: Swiss Innovation Prize)* | `0.91` |
-| **4** | **[Gitlore](https://web.gitlore.workers.dev)** | React 19, Hono, Cloudflare Workers, Cerebras | Edge-native portfolio intelligence turning Git repos into streaming architectural blueprints via Wafer-Scale LLMs | `0.88` |
-| **5** | **[KaagapAI](https://kaagapai-tntw.onrender.com)** | React 19, Vite, Tailwind CSS, Render | Offline-first 5-step clinical triage, predictive stockout forecasting & multilingual handoffs in English, Cebuano, and Filipino | `0.85` |
-| **6** | **[AutoPBI](https://docs-autopbi.vercel.app)** | C#, Avalonia UI, Power BI Service REST APIs | Enterprise automation tool streamlining bulk dataset synchronization, scanning, and desktop `.pbix` management | `0.78` |
-| **7** | **[TekNotes](https://github.com/Wetooa/TekNotes)** | Django, PostgreSQL, Redis, WebSockets | Asynchronous note-taking & real-time collaboration platform with WebSocket messaging | `0.72` |
-| **8** | **[Sprout](https://github.com/Wetooa/sprout)** | Next.js, ASP.NET, Google Earth Engine, Azure | Satellite remote-sensing platform providing NDVI vegetation forecasting and drought early-warning models | `0.67` |
-| **9** | **[Pawductive](https://github.com/simon-escano/Pawductive_2)** | Android (Kotlin/Java), Firebase | Gamified habit & productivity tracker leveraging psychological intrinsic drivers and virtual pet mechanics | `0.60` |
-| **10**| **[Fashion MNIST](https://simon-escano.github.io/Fashion-MNIST-Classifier/)** | TensorFlow.js, WebGL, Tailwind CSS | Zero-server-cost client-side apparel classification utilizing browser-native WebGL hardware acceleration | `0.52` |
-| **11**| **[Fasaar](https://github.com/simon-escano/Fasaar)** | Java, LibGDX, KryoNet, MySQL | 2.5D multiplayer game showcasing custom low-level TCP/UDP socket networking and multi-threading concurrency | `0.42` |
-| **12**| **[Night Shift at Freddy's](https://simonescano.itch.io/night-shift-at-freddys)** | Java Swing, AWT | 2D retro survival horror game engineered from scratch with A* node pathfinding and proximity audio attenuation | `0.35` |
-| **13**| **[Dittobase](https://youtu.be/E1VfazO4wmw)** | PHP 8, AWS RDS MySQL, Apache | Relational database portal and community cataloging system with normalized SQL architectures | `0.24` |
-| **14**| **[Seizuki](https://simon-escano.github.io/Seizuki/)** | JavaScript, HTML5/CSS3, Web3.js | Streetwear-inspired Web3 frontend simulation and interactive minting experience on the SEI Network | `0.15` |
+See them on the live site: **[simon-escano.pages.dev/projects](https://simon-escano.pages.dev/projects)**. Projects, their order and every other fact come from [career-vault](https://github.com/simon-escano/career-vault), so this README doesn't list them.
 
 ---
 
@@ -78,7 +59,7 @@ simon-escano/
 ├── functions/                     # Cloudflare Pages Functions
 │   └── api/
 │       └── contact.ts             # Contact form handler + Turnstile verification
-├── public/                        # Static assets served at root
+├── public/                        # Static assets served at root (sitemap.xml is generated at build from vault.json, see vite.config.ts)
 │   ├── _headers                   # Security headers (CSP, HSTS, X-Frame-Options)
 │   ├── _redirects                 # SPA routing fallback rules
 │   ├── favicon.svg                # Vector brand favicon
@@ -186,8 +167,7 @@ When connected to GitHub via Cloudflare Pages:
 **Simon Escaño**  
 - **Portfolio**: [https://simon-escano.pages.dev](https://simon-escano.pages.dev)  
 - **GitHub**: [@simon-escano](https://github.com/simon-escano)  
-- **LinkedIn**: [linkedin.com/in/simon-escano](https://www.linkedin.com/in/simon-escano/)  
-- **Email**: `escanosimonlyster@gmail.com`
+- Contact details are on the site's [Contact page](https://simon-escano.pages.dev/contact).
 
 ---
 
