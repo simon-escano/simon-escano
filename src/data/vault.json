@@ -3173,7 +3173,13 @@
       "visibility": "public",
       "tags": [],
       "links": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/vault/images/certifications/codechum-java/01.webp",
+          "caption": "CodeChum Java Programming Certification 2024 - CIT University: score 89%, acquired 31 May 2024",
+          "cover": true
+        }
+      ],
       "highlights": [],
       "title": "CodeChum Java Certification",
       "issuer": "CodeChum",
