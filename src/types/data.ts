@@ -89,6 +89,8 @@ export interface Achievement {
   description: string;
   verifiable: boolean;
   image?: string;
+  /** CSS object-position for the image when cropped (the vault image's `focus`) */
+  imageFocus?: string;
   /** announcement posts, news coverage, paper pages: every public link on the vault entry */
   links: AchievementLink[];
 }

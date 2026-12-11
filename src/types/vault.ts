@@ -7,6 +7,8 @@ export interface VaultImage {
   caption?: string;
   alt?: string;
   cover?: boolean;
+  /** CSS object-position for crops, e.g. "center 80%" */
+  focus?: string;
 }
 
 export interface VaultLink {

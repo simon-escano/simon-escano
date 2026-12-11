@@ -168,6 +168,7 @@ export function adaptVault(vault: VaultExport): PortfolioData {
       description: a.description ?? '',
       verifiable: a.verifiable,
       image: coverImage(a.images)?.src ?? FALLBACK_IMAGE,
+      imageFocus: coverImage(a.images)?.focus,
       links: a.links.map(achievementLink),
     }));
 

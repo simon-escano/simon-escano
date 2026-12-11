@@ -105,11 +105,12 @@ export const Home: React.FC = () => {
   }, []);
 
   // All featured achievements split into 2 rows for AccordionGallery; each image is the vault entry's cover.
-  // The panels crop to a wide strip, so the focus sits a little above centre to keep people's faces in frame.
+  // The panels crop to a wide strip: by default the focus sits a little above centre to keep people's faces in frame;
+  // a vault image can set its own `focus` when its faces are elsewhere.
   const allAccordionAwards = achievements.map((a) => ({
     id: a.id,
     image: a.image || '/images/Escano_Business-Profile-Image_Transparent.png',
-    objectPosition: 'center 35%',
+    objectPosition: a.imageFocus ?? 'center 35%',
     label: a.title.split('|')[0]?.trim() || a.title,
     fullTitle: a.title,
     description: a.description,
