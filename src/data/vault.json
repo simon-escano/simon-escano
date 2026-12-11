@@ -2730,7 +2730,8 @@
         {
           "src": "/vault/images/achievements/2025-dict-philippine-startup-challenge/03.webp",
           "caption": "On stage as 1st Runner-Up, Philippine Startup Challenge X Central Visayas, 22 November 2025 (cropped from the CCS announcement)",
-          "cover": true
+          "cover": true,
+          "focus": "center bottom"
         },
         {
           "src": "/vault/images/achievements/2025-dict-philippine-startup-challenge/02.webp",
