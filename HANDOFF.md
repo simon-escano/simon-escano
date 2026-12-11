@@ -42,10 +42,11 @@ All UI enhancements, layout refinements, interactive Captcha, transparent Chroma
   - `src/pages/Contact.tsx` — "Open to work" badge, clean Contact Information card, interactive Cloudflare Turnstile Captcha widget, copy buttons for email & mobile, and form submission to `/api/contact`.
 - **Serverless**:
   - `functions/api/contact.ts` — Cloudflare Pages Function handling POST requests with input validation and Turnstile verification.
-- **Data**:
-  - `src/data/vault.json`: the career-vault's public export, the site's only data source. Refresh it with `npm run sync-vault` (runs `build-public` in `../career-vault` or `$VAULT_DIR`, copies `vault.json` here and images to `public/vault/images/`), then commit both: Cloudflare Pages can't reach the vault.
-  - `src/services/dataService.ts` adapts it to the `PortfolioData` types. Projects shown = those with a `rating` (highest first); awards = achievements with a `featured` position. Edit content in the vault, not here.
-  - `src/data/data.json` and `public/images/` are the old copies, kept for now and no longer read.
+- **Data** (lives in career-vault; edit the vault, not this site):
+  - `src/data/vault.json` + `public/vault/images/`: the career-vault's public export. Merging to career-vault `main` commits a fresh copy here automatically (`chore: sync from career-vault <sha>`); don't edit them by hand. `npm run sync-vault` does the same locally against `../career-vault` or `$VAULT_DIR`.
+  - `src/services/dataService.ts` adapts it to the `PortfolioData` types. Projects shown = those with a `rating` (highest first); awards = achievements with a `featured` position.
+  - `public/images/` now holds only site assets: the profile photo and `icon-pattern.png`.
+- **Deploys**: GitHub Actions (`.github/workflows/deploy.yml`) — push to `main` → production; pull requests → a preview linked in a PR comment. The Pages project is Direct Upload (not connected to Git), so there's no other deploy path.
 - **Design System & Components**:
   - `src/components/reactbits/` — ColorBends, DotField, ProfileCard, CardSwap, AccordionGallery, ChromaGrid, LogoLoop, Magnet, CountUp, CurvedLoop, GradientText, ScrambledText, ShinyText, StrokeText, SpecularButton, BorderGlow, CurvedInput, MagicBento.
   - `src/components/common/` — `RatingBars.tsx` (10-bar horizontal skill widget), `ArchitectureDiagram.tsx` (interactive Mermaid with zoom/pan controls).
