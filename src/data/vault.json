@@ -8,7 +8,6 @@
     "location": "Cebu, Philippines",
     "contact": {
       "email": "escanosimonlyster@gmail.com",
-      "phone": "+63 9984120656",
       "github": "https://github.com/simon-escano",
       "linkedin": "https://www.linkedin.com/in/simon-escano/",
       "website": "https://simon-escano.pages.dev"
@@ -114,6 +113,7 @@
           "role": "supporting"
         }
       ],
+      "rating": 0.76,
       "architecture_mermaid": "graph LR\nU[\"Farmer's phone\"] -->|trigger flight| D[\"Drone\"]\nD -->|images via IoTDA| O[\"OBS storage\"]\nO --> C[\"CANN: pest and disease detection\"]\nC --> L[\"MindSpore LLM: forecasts and recommendations\"]\nG[\"GeoGenius satellite climate data\"] --> L\nL --> O\nO -->|insights via IoTDA| U",
       "results": [
         {
@@ -1035,6 +1035,7 @@
         }
       ],
       "stack_reason": "Native SwiftUI because the app should feel like Apple made it. Cloudflare's free plan because the cost target is $0. The money rules exist twice, in Swift for the iPhone and in TypeScript for the server and web, because one Swift core compiled to Wasm would likely exceed the Workers free plan's 3 MB limit, Embedded Swift has no Foundation, and a Rust core would have meant rewriting the Swift one; shared JSON fixtures keep the two identical.",
+      "rating": 0.87,
       "architecture_mermaid": "graph TD\nI[\"iPhone app (SwiftUI)\"] <-->|reads and writes| L[(\"Local SQLite (SQLiteData)\")]\nL -->|triggers fill the outbox in the same write| O[\"Sync outbox (HLC-stamped change sets)\"]\nO -->|push| S[\"Cloudflare Worker\"]\nS -->|pull since cursor| I\nW[\"Web app (Preact, served by the Worker)\"] <-->|session cookie| S\nA[\"AI clients (Claude, ...)\"] <-->|\"MCP over HTTP + OAuth 2.1\"| S\nS -->|\"every write checked by @ihap/core rules + roles\"| D[(\"Cloudflare D1\")]\nC[\"IhapCore (Swift)\"] --- F[\"Shared JSON fixtures\"] --- T[\"@ihap/core (TypeScript)\"]\nC -.-> I\nT -.-> S\nT -.-> W",
       "results": [
         {
@@ -1109,6 +1110,7 @@
       ],
       "title": "KaagapAI",
       "one_liner": "An offline-first rural health platform with algorithmic triage matrices, inventory forecasting and trilingual referral automation, built for rural communities and frontline care.",
+      "role": "Lead Full-Stack Architect & Systems Developer",
       "team": "Team Simon Says: Simon Escaño, Thomas Manulat, Malt Solon; mentor Dr. William Tiu",
       "problem": "Barangay Health Workers (BHWs) and Rural Health Units (RHUs) in underserved Philippine communities face critical challenges with paper-bound records, manual triage errors, delayed emergency hospital handoffs, and unexpected medication stockouts due to spotty connectivity.",
       "goal": "To engineer an accessible, offline-first digital healthcare workstation that empowers frontline workers with structured 5-step AI clinical triage, automated multilingual referral handoffs (English, Cebuano, Filipino), predictive pharmaceutical inventory forecasting, and an intelligent context-aware copilot (Maya).",
@@ -1253,12 +1255,40 @@
       ],
       "tech_stack": [
         {
-          "name": "iOS (iPhone app)",
+          "name": "React 19 + TypeScript (Vite)",
           "role": "primary"
+        },
+        {
+          "name": "Supabase (Postgres + Storage)",
+          "role": "primary"
+        },
+        {
+          "name": "Gradio client (hosted Swin-SNN model)",
+          "role": "primary"
+        },
+        {
+          "name": "Tailwind CSS v4 + shadcn/ui",
+          "role": "supporting"
+        },
+        {
+          "name": "Zustand + TanStack Query",
+          "role": "supporting"
+        },
+        {
+          "name": "Recharts",
+          "role": "supporting"
+        },
+        {
+          "name": "iOS (iPhone app)",
+          "role": "supporting"
         },
         {
           "name": "CAD + 3D printing",
           "role": "supporting"
+        },
+        {
+          "name": "Vercel",
+          "role": "infrastructure"
         }
       ],
       "stack_reason": "The React 19 and Vite architecture paired with Tailwind CSS v4 and Zustand delivers high-throughput client-side canvas image manipulation and instant state updates, while the HuggingFace Gradio client connects to the hosted Swin-SNN fusion model for explainable AI inference, backed by Supabase for secure patient record and retinal scan storage.",
@@ -1911,6 +1941,7 @@
         }
       ],
       "stack_reason": "The app has to work in a market with bad reception and in a kitchen with wet hands, so the data lives on the phone first (IndexedDB) and the server only syncs. One Cloudflare Worker keeps hosting, API and database in one deploy with no server to babysit.",
+      "rating": 0.86,
       "architecture_mermaid": "graph TD\nU[\"React 19 PWA (Workbox service worker, precached shell)\"] -->|derive| E[\"Pure TS domain engines: roller, scaling, packaging, pricing, mise en place\"]\nU -->|repos| D[(\"Dexie / IndexedDB\")]\nD -->|\"writeTx: entity + outbox row + HLC in one transaction\"| O[\"Outbox\"]\nO -->|\"push / pull (HLC-stamped mutations)\"| W[\"Cloudflare Worker (Hono)\"]\nA[\"Cloudflare Access\"] -->|\"Cf-Access-Jwt-Assertion (RS256)\"| W\nW -->|\"LWW upsert: ON CONFLICT ... WHERE hlc is newer\"| DB[(\"Cloudflare D1\")]\nDB -->|\"change_log (winners only)\"| W\nW -->|static assets| U",
       "results": [],
       "slides": [],
@@ -2752,6 +2783,7 @@
       "mentors": [],
       "verifiable": false,
       "project": "pixcell",
+      "featured": 10,
       "body": ""
     },
     {
@@ -3218,6 +3250,11 @@
         {
           "name": "AJAX",
           "proficiency": 8
+        },
+        {
+          "name": "Angular",
+          "proficiency": 5,
+          "source": "Trellis"
         }
       ]
     },
@@ -3239,7 +3276,8 @@
         },
         {
           "name": "C#",
-          "proficiency": 7
+          "proficiency": 9,
+          "source": "AutoPBI at AMCS (Avalonia)"
         },
         {
           "name": "Java",
@@ -3264,6 +3302,26 @@
         {
           "name": "Django",
           "proficiency": 8
+        },
+        {
+          "name": "TypeScript",
+          "proficiency": 10,
+          "source": "Yaay, ihap, pundo, Gitlore"
+        },
+        {
+          "name": "Rust",
+          "proficiency": 4,
+          "source": "Yaay (GraphQL services), Trellis"
+        },
+        {
+          "name": "GraphQL",
+          "proficiency": 8,
+          "source": "Yaay, Trellis"
+        },
+        {
+          "name": "FastAPI",
+          "proficiency": 6,
+          "source": "PixCell"
         }
       ]
     },
@@ -3298,8 +3356,19 @@
           "proficiency": 8
         },
         {
-          "name": "Cloudflare",
-          "proficiency": 7
+          "name": "Cloudflare Workers + D1",
+          "proficiency": 10,
+          "source": "Yaay, ihap, pundo, Gitlore"
+        },
+        {
+          "name": "AWS (Lambda, SQS)",
+          "proficiency": 8,
+          "source": "Yaay; AWS Academy badges"
+        },
+        {
+          "name": "PowerShell",
+          "proficiency": 9,
+          "source": "AutoPBI at AMCS"
         }
       ]
     },
@@ -3318,6 +3387,11 @@
         {
           "name": "MySQL",
           "proficiency": 8
+        },
+        {
+          "name": "PostgreSQL",
+          "proficiency": 9,
+          "source": "Yaay, Trellis, PixCell"
         }
       ]
     },
@@ -3328,6 +3402,31 @@
         {
           "name": "Cerebras",
           "proficiency": 7
+        },
+        {
+          "name": "Large Language Models / AI agents",
+          "proficiency": 10,
+          "source": "Yaay (taste profiles, AI travel agent), Gitlore"
+        },
+        {
+          "name": "Model Context Protocol (MCP)",
+          "proficiency": 10,
+          "source": "ihap"
+        },
+        {
+          "name": "Gemini API",
+          "proficiency": 9,
+          "source": "Yaay, PixCell, Gitlore"
+        },
+        {
+          "name": "YOLO (computer vision)",
+          "proficiency": 7,
+          "source": "PixCell"
+        },
+        {
+          "name": "Azure OpenAI",
+          "proficiency": 4,
+          "source": "Yaay"
         }
       ]
     },
@@ -3338,6 +3437,11 @@
         {
           "name": "Android Studio",
           "proficiency": 9
+        },
+        {
+          "name": "Swift + SwiftUI",
+          "proficiency": 9,
+          "source": "ihap"
         }
       ]
     },
@@ -3352,72 +3456,6 @@
         {
           "name": "Adobe Suite",
           "proficiency": 9
-        }
-      ]
-    },
-    {
-      "name": "Current stack (unrated)",
-      "icon": "Layers",
-      "items": [
-        {
-          "name": "TypeScript",
-          "source": "Yaay, ihap, pundo, Gitlore"
-        },
-        {
-          "name": "Rust",
-          "source": "Yaay (GraphQL services), Trellis"
-        },
-        {
-          "name": "PostgreSQL",
-          "source": "Yaay, Trellis, PixCell"
-        },
-        {
-          "name": "GraphQL",
-          "source": "Yaay, Trellis"
-        },
-        {
-          "name": "AWS (Lambda, SQS)",
-          "source": "Yaay; AWS Academy badges"
-        },
-        {
-          "name": "Large Language Models / AI agents",
-          "source": "Yaay (taste profiles, AI travel agent), Gitlore"
-        },
-        {
-          "name": "Azure OpenAI",
-          "source": "Yaay"
-        },
-        {
-          "name": "Gemini API",
-          "source": "Yaay, PixCell, Gitlore"
-        },
-        {
-          "name": "Model Context Protocol (MCP)",
-          "source": "ihap"
-        },
-        {
-          "name": "Cloudflare Workers + D1",
-          "source": "Yaay, ihap, pundo, Gitlore"
-        },
-        {
-          "name": "Swift + SwiftUI",
-          "source": "ihap"
-        },
-        {
-          "name": "Angular",
-          "source": "Trellis"
-        },
-        {
-          "name": "FastAPI",
-          "source": "PixCell"
-        },
-        {
-          "name": "YOLO (computer vision)",
-          "source": "PixCell"
-        },
-        {
-          "name": "C# (Avalonia), PowerShell",
-          "source": "AutoPBI at AMCS"
         }
       ]
     }
