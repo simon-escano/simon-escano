@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import { LEGACY_PROJECT_IDS, shownProjects } from './src/services/projectSelection';
-import { rotatingTitles } from './src/services/profileTitles';
+import { pageTitle, rotatingTitles } from './src/services/profileTitles';
 
 const SITE_URL = 'https://simon-escano.pages.dev';
 
@@ -75,6 +75,8 @@ interface HeadRoute {
   path: string;
   canonical: string;
   description: string;
+  /** "Projects", "About", a project's title…; null for the home page */
+  page: string | null;
 }
 
 /** Cuts at the last word boundary within `max` characters and adds "…" (only when it had to cut). */
@@ -96,19 +98,20 @@ function headRoutes(): HeadRoute[] {
   const vault = readVault();
   const p: HeadProfile | null = vault.profile;
   const siteDescription = trimDescription(p?.seo_description ?? p?.philosophy ?? p?.headline ?? '');
-  const page = (path: string): HeadRoute => ({ path, canonical: path, description: siteDescription });
-  const projects = shownProjects<{ slug: string; rating?: number; one_liner?: string }>(vault.projects);
+  const page = (path: string, name: string | null): HeadRoute => ({ path, canonical: path, description: siteDescription, page: name });
+  const projects = shownProjects<{ slug: string; title: string; rating?: number; one_liner?: string }>(vault.projects);
   const projectRoute = (path: string, pr: (typeof projects)[number]): HeadRoute => ({
     path,
     canonical: `/projects/${encodeURIComponent(pr.slug)}`,
     description: pr.one_liner ? trimDescription(pr.one_liner) : siteDescription,
+    page: pr.title,
   });
   const bySlug = new Map(projects.map((pr) => [pr.slug, pr]));
   return [
-    page('/'),
-    page('/projects'),
-    page('/about'),
-    page('/contact'),
+    page('/', null),
+    page('/projects', 'Projects'),
+    page('/about', 'About'),
+    page('/contact', 'Contact'),
     ...projects.map((pr) => projectRoute(`/projects/${encodeURIComponent(pr.slug)}`, pr)),
     ...Object.entries(LEGACY_PROJECT_IDS)
       .filter(([, slug]) => bySlug.has(slug))
@@ -118,7 +121,8 @@ function headRoutes(): HeadRoute[] {
 
 /**
  * <title>, description, canonical, Open Graph, Twitter and JSON-LD tags for one page, from the vault profile:
- * title = "<display_name> | <headline>", image = the profile's cover image (else its first),
+ * title = "<page> | <display_name>" ("<display_name> | <headline>" on home; og:title on home is "<name> | <headline>"),
+ * JSON-LD description = `seo_description` (else `philosophy`), image = the profile's cover image (else its first),
  * canonical and og:url = the page's canonical address, description = the route's.
  */
 function headHtml(route: HeadRoute): string {
@@ -126,8 +130,11 @@ function headHtml(route: HeadRoute): string {
   const p: HeadProfile | null = vault.profile;
   if (!p) throw new Error('vault-head: src/data/vault.json has no public profile');
   const titles = rotatingTitles(p);
-  const title = `${p.display_name ?? p.name} | ${p.headline}`;
-  const socialTitle = `${p.name} | ${p.headline}`;
+  const handle = p.display_name ?? p.name;
+  const title = pageTitle(route.page, handle, p.headline);
+  // home keeps the full name for link previews; other pages share their page title
+  const socialTitle = route.page ? title : `${p.name} | ${p.headline}`;
+  const siteDescription = p.seo_description ?? p.philosophy ?? p.headline;
   const url = route.canonical === '/' ? SITE_URL : `${SITE_URL}${route.canonical}`;
   const img = p.images.find((i) => i.cover) ?? p.images[0];
   const image = img ? `${SITE_URL}${img.src}` : undefined;
@@ -138,7 +145,7 @@ function headHtml(route: HeadRoute): string {
     '@type': 'Person',
     name: p.name,
     jobTitle: p.headline,
-    description: p.philosophy ?? p.headline,
+    description: siteDescription,
     url: SITE_URL,
     ...(image ? { image } : {}),
     ...(p.location ? { homeLocation: { '@type': 'Place', name: p.location } } : {}),

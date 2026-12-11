@@ -16,3 +16,21 @@ export function marqueeText(titles: string[], handle: string): string {
     .map((t) => t.toUpperCase())
     .join(' ✦ ') + ' ✦ ';
 }
+
+/**
+ * The browser title for a page: "<page> | <handle>" (e.g. "PixCell | simon-escano"), or "<handle> | <headline>"
+ * for the home page (page null). Shared by the build's per-page HTML (vite.config.ts) and the app's tab title.
+ */
+export function pageTitle(page: string | null, handle: string, headline: string): string {
+  return page ? `${page} | ${handle}` : `${handle} | ${headline}`;
+}
+
+/** The page name for a path: "Projects", "About", "Contact", a project's title, or null for home and unknown pages. */
+export function pageName(pathname: string, projectTitle: (idOrSlug: string) => string | undefined): string | null {
+  const path = pathname.replace(/\/+$/, '') || '/';
+  if (path === '/projects') return 'Projects';
+  if (path === '/about') return 'About';
+  if (path === '/contact') return 'Contact';
+  const m = /^\/projects\/([^/]+)$/.exec(path);
+  return m ? projectTitle(decodeURIComponent(m[1])) ?? null : null;
+}
