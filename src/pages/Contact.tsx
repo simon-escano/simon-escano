@@ -224,32 +224,34 @@ export const Contact: React.FC = () => {
                     </button>
                   </div>
 
-                  {/* Mobile Phone */}
-                  <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-white/5">
-                    <div className="flex items-center gap-3 overflow-hidden">
-                      <div className="p-2.5 rounded-lg bg-brand-cobalt/10 text-brand-cobalt dark:text-blue-400 flex-shrink-0">
-                        <Phone className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                          Mobile
+                  {/* Mobile Phone (only when the vault exports a number) */}
+                  {profile.mobile && (
+                    <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-white/5">
+                      <div className="flex items-center gap-3 overflow-hidden">
+                        <div className="p-2.5 rounded-lg bg-brand-cobalt/10 text-brand-cobalt dark:text-blue-400 flex-shrink-0">
+                          <Phone className="w-4 h-4" />
                         </div>
-                        <a
-                          href={`tel:${profile.mobile.replace(/\s+/g, '')}`}
-                          className="text-xs sm:text-sm font-mono text-slate-800 dark:text-slate-200 hover:text-brand-orange transition-colors"
-                        >
-                          {profile.mobile}
-                        </a>
+                        <div>
+                          <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                            Mobile
+                          </div>
+                          <a
+                            href={`tel:${profile.mobile.replace(/\s+/g, '')}`}
+                            className="text-xs sm:text-sm font-mono text-slate-800 dark:text-slate-200 hover:text-brand-orange transition-colors"
+                          >
+                            {profile.mobile}
+                          </a>
+                        </div>
                       </div>
+                      <button
+                        onClick={handleCopyMobile}
+                        className="p-2 rounded-lg bg-slate-200 dark:bg-slate-700/60 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors flex-shrink-0"
+                        title="Copy Mobile"
+                      >
+                        {copiedMobile ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
+                      </button>
                     </div>
-                    <button
-                      onClick={handleCopyMobile}
-                      className="p-2 rounded-lg bg-slate-200 dark:bg-slate-700/60 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors flex-shrink-0"
-                      title="Copy Mobile"
-                    >
-                      {copiedMobile ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
-                    </button>
-                  </div>
+                  )}
 
                   {/* Location */}
                   <div className="flex items-center gap-3 p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-white/5">
